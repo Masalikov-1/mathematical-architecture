@@ -1,0 +1,162 @@
+
+<section class="band chap" id="tensor">
+<div class="wrap prose">
+<h2>Bab 8. Aljabar tensor</h2>
+<p class="pre"><b>Prasyarat:</b> Bab 5.2 (titik dan garis bertransformasi berbeda), Bab 6 (ruang vektor), matriks Jacobi.</p>
+<div class="intu"><p><b class="lab">Intuisi.</b> Vektor adalah panah; kovektor adalah tumpukan garis level, seperti kontur di peta. Bila basis diperbesar dua kali, komponen panah mengecil dua kali (<em>kontravarian</em>), sedangkan komponen kovektor membesar dua kali (<em>kovarian</em>). Bilangan "berapa garis level yang ditembus panah" tidak berubah sama sekali. Tensor adalah mesin multilinear; mesinnya invarian, angka-angka komponennya tidak.</p></div>
+
+<div class="def"><p><b class="lab">Definisi 8.1 (Ruang dual).</b> \(V^*=\{\alpha:V\to\mathbb R\ \text{linear}\}\). Untuk basis \(e_i\) dari \(V\), basis dual \(\varepsilon^i\) didefinisikan oleh \(\varepsilon^i(e_j)=\delta^i_j\).</p></div>
+<div class="def"><p><b class="lab">Definisi 8.2 (Tensor).</b> Tensor tipe \((p,q)\) pada \(V\) adalah peta multilinear \(T:\underbrace{V^*\times\dots\times V^*}_{p}\times\underbrace{V\times\dots\times V}_{q}\to\mathbb R\), setara dengan unsur \(V^{\otimes p}\otimes V^{*\otimes q}\). Komponennya \(T^{i_1\dots i_p}{}_{j_1\dots j_q}=T(\varepsilon^{i_1},\dots,e_{j_1},\dots)\). Ordenya \(p+q\).</p></div>
+<p>Hati-hati dengan kata "rank": di fisika sering berarti orde \(p+q\); di aljabar multilinear, <em>rank tensor</em> adalah banyaknya minimum tensor sederhana \(v_1\otimes\dots\otimes v_k\) yang dijumlahkan. Hasil kali tensor: \((S\otimes T)(\dots)=S(\dots)\,T(\dots)\), dengan orde yang dijumlahkan.</p>
+
+<h3>8.1 Hukum transformasi</h3>
+<p><b>Derivasi.</b> Basis baru \(f_j=e_i\,P^i{}_j\) (kolom \(P\) adalah \(f_j\) dalam koordinat lama). Vektor \(v\) tidak berubah, jadi \(v=v^ie_i=v'^jf_j=v'^jP^i{}_je_i\), sehingga \(v^i=P^i{}_jv'^j\):</p>
+\[v'^j=(P^{-1})^j{}_i\,v^i\quad\text{(kontravarian)},\qquad \alpha'_j=\alpha(f_j)=\alpha_i\,P^i{}_j\quad\text{(kovarian)}.\]
+<p>Secara umum, setiap indeks atas membawa satu \(P^{-1}\) dan setiap indeks bawah satu \(P\):</p>
+\[T'^{i}{}_{j}=(P^{-1})^i{}_k\,P^l{}_j\,T^k{}_l .\]
+<p>Di manifold, untuk perubahan koordinat \(x\mapsto x'(x)\), \(P\) diganti matriks Jacobi: \(v'^i=\frac{\partial x'^i}{\partial x^j}v^j\) dan \(\alpha'_i=\frac{\partial x^j}{\partial x'^i}\alpha_j\).</p>
+<div class="thm"><p><b class="lab">Proposisi 8.3 (Kontraksi invarian).</b> <span class="st">Kontraksi \(T^i{}_i\) (jumlah satu indeks atas dengan satu indeks bawah) tidak bergantung pada basis. Khususnya \(\alpha(v)=\alpha_iv^i\) dan \(\operatorname{tr}A=A^i{}_i\) invarian.</span></p></div>
+<div class="prf"><p><b class="lab">Bukti.</b> \(T'^i{}_i=(P^{-1})^i{}_kP^l{}_iT^k{}_l=(PP^{-1})^l{}_kT^k{}_l=\delta^l_kT^k{}_l=T^k{}_k\).</p></div>
+<p>Sebaliknya, "jumlah diagonal" \(T_{ii}\) dari tensor \((0,2)\) <em>tidak</em> invarian tanpa metrik: dengan \(P=\mathrm{diag}(2,1)\), \(T'_{11}=4T_{11}\). Invariansi menuntut pasangan indeks atas-bawah.</p>
+
+<h3>8.2 Tensor metrik</h3>
+<div class="def"><p><b class="lab">Definisi 8.4.</b> Metrik adalah tensor \((0,2)\) simetris tak merosot \(g_{ij}\). Ia menurunkan indeks \(v_i=g_{ij}v^j\), dan inversnya \(g^{ij}\) menaikkan. Panjang \(|v|^2=g_{ij}v^iv^j\) invarian karena \(g'_{ij}=P^k{}_iP^l{}_jg_{kl}\).</p></div>
+<p><b>Contoh: koordinat polar.</b> \(x=r\cos\theta,\ y=r\sin\theta\). Jacobi \(J=\begin{psmallmatrix}\cos\theta&-r\sin\theta\\ \sin\theta&r\cos\theta\end{psmallmatrix}\); \(g'=J^{\mathsf T}J=\mathrm{diag}(1,r^2)\), jadi \(ds^2=dr^2+r^2d\theta^2\). Komponen metrik berubah; elemen garis \(ds^2\) tidak.</p>
+<p><b>Invarian tensor.</b> Untuk tensor \((1,1)\) \(A\): \(\operatorname{tr}A\), \(\det A\), nilai eigen; invarian utama \(I_1=\operatorname{tr}A\), \(I_2=\tfrac12[(\operatorname{tr}A)^2-\operatorname{tr}A^2]\), \(I_3=\det A\) (dipakai untuk tensor tegangan dalam mekanika kontinum). Untuk tensor \((0,2)\) \(T\), invariannya adalah invarian dari \(g^{-1}T\).</p>
+
+<figure class="tafel wide" id="viz-tensor">
+<h3>Tafel 9. Satu vektor, satu kovektor, dua basis</h3>
+<p class="cap">Ubah basis baru \(f_1,f_2\). Panah hitam \(v\) dan garis level kuning \(\alpha\) tidak bergerak; komponennya berubah dengan aturan yang berlawanan, dan \(\alpha(v)\) tetap.</p>
+<div class="ctl">
+<label class="rng"><span>|f₁|</span><input type="range" id="tn-s1" min="0.4" max="2" step="0.02" value="1.4"><output id="tn-s1o"></output></label>
+<label class="rng"><span>sudut f₁</span><input type="range" id="tn-a1" min="-70" max="70" step="1" value="-15"><output id="tn-a1o"></output></label>
+<label class="rng"><span>|f₂|</span><input type="range" id="tn-s2" min="0.4" max="2" step="0.02" value="0.8"><output id="tn-s2o"></output></label>
+<label class="rng"><span>sudut f₂</span><input type="range" id="tn-a2" min="20" max="160" step="1" value="70"><output id="tn-a2o"></output></label>
+</div>
+<div class="cv"><canvas id="tn-cv" aria-label="Vektor, kovektor sebagai garis level, dan dua basis"></canvas></div>
+<div class="scroll"><table class="inv" id="tn-tab"><thead><tr><th>Besaran</th><th class="n">basis lama e</th><th class="n">basis baru f</th><th>Aturan</th></tr></thead><tbody></tbody></table></div>
+<dl class="spec">
+<dt>Objek awal</dt><dd>Vektor \(v=(1.6,0.9)\), kovektor \(\alpha=(1,0.5)\), basis baku <span class="c-b">biru</span> \(e_1,e_2\).</dd>
+<dt>Parameter</dt><dd>Panjang dan arah \(f_1,f_2\); \(P=[f_1\ f_2]\).</dd>
+<dt>Hasil</dt><dd>Basis <span class="c-r">merah</span> dan kisi koordinatnya; komponen baru di tabel.</dd>
+<dt>Persamaan</dt><dd>\(v'=P^{-1}v\), \(\alpha'=\alpha P\), \(g'=P^{\mathsf T}gP\) dengan \(g=I\).</dd>
+<dt>Invarian</dt><dd><span class="c-y">Kuning</span>: \(\alpha(v)=\alpha_iv^i\) (banyaknya garis level yang ditembus panah) dan \(|v|^2=g_{ij}v^iv^j\).</dd>
+<dt>Yang berubah</dt><dd>Semua komponen: vektor kebalikan dari basis, kovektor searah basis, metrik secara kuadratik.</dd>
+</dl>
+</figure>
+
+<h3>8.3 Bentuk diferensial</h3>
+<div class="def"><p><b class="lab">Definisi 8.5.</b> \(k\)-form adalah tensor \((0,k)\) yang antisimetris total. Hasil kali baji \(\alpha\wedge\beta\) antisimetris untuk 1-form; turunan luar \(d\) memetakan \(k\)-form ke \((k+1)\)-form dengan \(d^2=0\) dan aturan Leibniz bertanda.</p></div>
+<p>Dua sifat menjadikan bentuk diferensial alat invarian yang ideal: (i) <em>naturalitas</em>, \(F^*(d\omega)=d(F^*\omega)\) untuk setiap peta mulus \(F\), sehingga \(d\) tidak bergantung pada koordinat sama sekali; (ii) <em>teorema Stokes</em> \(\int_M d\omega=\int_{\partial M}\omega\). Di \(\mathbb R^3\), \(d\) pada 0-, 1-, 2-form adalah gradien, curl, divergensi, dan \(d^2=0\) adalah \(\nabla\times\nabla f=0\) serta \(\nabla\cdot(\nabla\times F)=0\).</p>
+
+<h3>8.4 Tensor kelengkungan dan tensor tegangan-energi</h3>
+<p>Simbol Christoffel \(\Gamma^k_{ij}=\tfrac12g^{kl}(\partial_ig_{jl}+\partial_jg_{il}-\partial_lg_{ij})\) <em>bukan</em> tensor: di bawah perubahan koordinat ia mendapat suku tak homogen \(\frac{\partial x'^k}{\partial x^m}\frac{\partial^2x^m}{\partial x'^i\partial x'^j}\). Namun kombinasinya</p>
+\[R^\rho{}_{\sigma\mu\nu}=\partial_\mu\Gamma^\rho_{\nu\sigma}-\partial_\nu\Gamma^\rho_{\mu\sigma}+\Gamma^\rho_{\mu\lambda}\Gamma^\lambda_{\nu\sigma}-\Gamma^\rho_{\nu\lambda}\Gamma^\lambda_{\mu\sigma}\]
+<p>adalah tensor sejati, karena \([\nabla_\mu,\nabla_\nu]V^\rho=R^\rho{}_{\sigma\mu\nu}V^\sigma\) untuk koneksi bebas torsi, dan ruas kiri jelas tensorial. Kontraksi memberi tensor Ricci \(R_{\sigma\nu}=R^\rho{}_{\sigma\rho\nu}\) dan skalar \(R=g^{\sigma\nu}R_{\sigma\nu}\). Untuk bola berjari-jari \(a\): kelengkungan Gauss \(K=1/a^2\) dan \(R=2/a^2\). Tanda dan urutan indeks berbeda antarbuku (MTW, Wald, Weinberg); periksa konvensi sebelum membandingkan rumus.</p>
+<p>Tensor tegangan-energi \(T^{\mu\nu}\): \(T^{00}\) rapat energi, \(T^{0i}\) fluks energi (rapat momentum kali \(c\)), \(T^{ij}\) tegangan. Untuk fluida sempurna, dengan signatur \((+,-,-,-)\) dan \(u^\mu u_\mu=c^2\):</p>
+\[T^{\mu\nu}=\Big(\rho+\frac{p}{c^2}\Big)u^\mu u^\nu-p\,g^{\mu\nu},\]
+<p>sehingga dalam kerangka diam \(T^{00}=\rho c^2\) dan \(T^{ii}=p\). Hukum kekekalan lokal \(\nabla_\mu T^{\mu\nu}=0\), dan persamaan Einstein \(R_{\mu\nu}-\tfrac12Rg_{\mu\nu}=\frac{8\pi G}{c^4}T_{\mu\nu}\) adalah persamaan tensor: benar di satu sistem koordinat berarti benar di semua.</p>
+
+<div class="ex"><p><b class="lab">Latihan 8</b></p><ol>
+<li>Basis baru \(f_1=2e_1,\ f_2=e_2\); \(v=(2,3)\), \(\alpha=(1,1)\). Hitung komponen baru dan periksa \(\alpha(v)\).
+<details><summary>Solusi</summary><div><p>\(P=\mathrm{diag}(2,1)\). \(v'=P^{-1}v=(1,3)\); \(\alpha'=\alpha P=(2,1)\). \(\alpha(v)=2+3=5=2\cdot1+1\cdot3\).</p></div></details></li>
+<li>Tunjukkan bahwa \(\delta^i_j\) invarian di bawah semua \(\mathrm{GL}(n)\), sedangkan simbol Levi-Civita \(\varepsilon_{ijk}\) invarian hanya di bawah \(\mathrm{SL}(3)\).
+<details><summary>Solusi</summary><div><p>\(\delta'^i{}_j=(P^{-1})^i{}_kP^l{}_j\delta^k_l=(P^{-1}P)^i{}_j=\delta^i_j\). \(\varepsilon'_{ijk}=P^a{}_iP^b{}_jP^c{}_k\varepsilon_{abc}=\det(P)\,\varepsilon_{ijk}\), invarian tepat bila \(\det P=1\).</p></div></details></li>
+<li>Turunkan \(g=\mathrm{diag}(1,r^2)\) untuk koordinat polar.
+<details><summary>Solusi</summary><div><p>\(g'_{ij}=\frac{\partial x^k}{\partial x'^i}\frac{\partial x^l}{\partial x'^j}\delta_{kl}=(J^{\mathsf T}J)_{ij}\). Kolom \(J\): \((\cos\theta,\sin\theta)\) dan \((-r\sin\theta,r\cos\theta)\), saling tegak lurus, panjang kuadrat \(1\) dan \(r^2\).</p></div></details></li>
+<li>Uraikan matriks \(3\times3\) sembarang menjadi bagian jejak, antisimetris, dan simetris tanpa jejak. Berapa dimensi masing-masing?
+<details><summary>Solusi</summary><div><p>\(T=\frac{\operatorname{tr}T}{3}I+\frac{T-T^{\mathsf T}}{2}+\Big(\frac{T+T^{\mathsf T}}{2}-\frac{\operatorname{tr}T}{3}I\Big)\); dimensi \(1+3+5=9\). Di bawah rotasi \(T\mapsto RTR^{\mathsf T}\), ketiga bagian tidak bercampur (Tafel 12, Bab 11).</p></div></details></li>
+</ol></div>
+<aside class="side"><h4>Hubungan</h4><p>Hukum transformasi tensor adalah representasi \(\mathrm{GL}(n)\) pada \(V^{\otimes p}\otimes V^{*\otimes q}\) (Bab 11). Metrik adalah tensor yang dipertahankan \(\mathrm O(n)\); bentuk volume dipertahankan \(\mathrm{SL}(n)\); bentuk simplektik dipertahankan \(\mathrm{Sp}(2n)\).</p></aside>
+<aside class="side"><h4>Aplikasi</h4><p>Relativitas umum, mekanika kontinum (tegangan, regangan), elektromagnetisme (tensor medan \(F_{\mu\nu}\)), pembelajaran mesin (tensor sebagai larik, dalam arti yang berbeda).</p></aside>
+<aside class="side"><h4>Bacaan lanjut</h4><p>Lee 2013, bab 12–14; Misner, Thorne &amp; Wheeler, <i>Gravitation</i> (1973), bab 2–3; Schutz, <i>A First Course in General Relativity</i> (2nd ed., 2009); Needham, <i>Visual Differential Geometry and Forms</i> (2021).</p></aside>
+</div>
+</section>
+
+<section class="band chap" id="kuaternion">
+<div class="wrap prose">
+<h2>Bab 9. Aljabar kuaternion</h2>
+<p class="pre"><b>Prasyarat:</b> Bab 3 (SO(3)), Bab 7 (Rodrigues), bilangan kompleks, hasil kali titik dan silang.</p>
+<div class="intu"><p><b class="lab">Intuisi.</b> Mengalikan dengan \(e^{i\theta}\) memutar bidang kompleks. Tidak ada sistem bilangan 3-dimensi yang memutar ruang dengan cara serupa, tetapi ada sistem 4-dimensi yang bisa, asalkan vektor "diapit": \(v\mapsto qv\bar q\).</p></div>
+<aside class="side"><h4>Catatan historis</h4><p>Hamilton menemukan relasinya pada 16 Oktober 1843 dan menggoreskannya di Jembatan Broom, Dublin. Frobenius (1877) membuktikan bahwa aljabar pembagian asosiatif riil berdimensi hingga hanyalah \(\mathbb R\), \(\mathbb C\), dan \(\mathbb H\).</p></aside>
+
+<div class="def"><p><b class="lab">Definisi 9.1.</b> \(\mathbb H=\{a+bi+cj+dk: a,b,c,d\in\mathbb R\}\) dengan</p>
+\[i^2=j^2=k^2=ijk=-1 .\]
+<p>Akibatnya \(ij=k=-ji\), \(jk=i=-kj\), \(ki=j=-ik\): perkalian tidak komutatif.</p></div>
+<p><b>Bentuk skalar-vektor.</b> Tulis \(q=(s,\mathbf u)\). Untuk dua vektor murni, tabel perkalian memberi \(\mathbf u\mathbf v=-\mathbf u\cdot\mathbf v+\mathbf u\times\mathbf v\). Dengan distributivitas:</p>
+\[(s,\mathbf u)(t,\mathbf v)=(st-\mathbf u\cdot\mathbf v,\ s\mathbf v+t\mathbf u+\mathbf u\times\mathbf v).\]
+<p>Ketakkomutatifan hidup sepenuhnya di suku \(\mathbf u\times\mathbf v\). Konjugat \(\bar q=(s,-\mathbf u)\), \(\overline{pq}=\bar q\,\bar p\); norma \(|q|^2=q\bar q=s^2+|\mathbf u|^2\); invers \(q^{-1}=\bar q/|q|^2\). Norma multiplikatif, \(|pq|=|p||q|\), karena \(pq\,\overline{pq}=p\,q\bar q\,\bar p=|q|^2|p|^2\); ini identitas empat-kuadrat Euler.</p>
+<p>Kuaternion satuan membentuk grup \(\mathrm{Sp}(1)\), yang sebagai manifold adalah \(S^3\).</p>
+
+<div class="thm"><p><b class="lab">Teorema 9.2.</b> <span class="st">Untuk \(q=\cos\frac\theta2+\sin\frac\theta2\,\hat n\) dengan \(|\hat n|=1\), peta \(v\mapsto qv\bar q\) pada kuaternion murni adalah rotasi sudut \(\theta\) terhadap sumbu \(\hat n\).</span></p></div>
+<div class="prf"><p><b class="lab">Bukti.</b> Uraikan \(v=v_\parallel+v_\perp\) terhadap \(\hat n\). Bagian sejajar komut dengan \(q\), jadi \(qv_\parallel\bar q=v_\parallel q\bar q=v_\parallel\). Untuk bagian tegak lurus, \(\hat nv_\perp=-\hat n\cdot v_\perp+\hat n\times v_\perp=\hat n\times v_\perp=-v_\perp\hat n\), sehingga \(v_\perp\bar q=qv_\perp\). Maka \(qv_\perp\bar q=q^2v_\perp=(\cos\theta+\sin\theta\,\hat n)v_\perp=\cos\theta\,v_\perp+\sin\theta\,\hat n\times v_\perp\), tepat rumus Rodrigues.</p></div>
+<div class="thm"><p><b class="lab">Akibat 9.3.</b> <span class="st">\(\mathrm{Sp}(1)\to\mathrm{SO}(3),\ q\mapsto(v\mapsto qv\bar q)\) adalah homomorfisme surjektif 2-ke-1 dengan inti \(\{\pm1\}\). Jadi \(\mathrm{SO}(3)\cong S^3/\{\pm1\}\), yang secara topologis adalah \(\mathbb{RP}^3\).</span></p></div>
+<p>Rotasi \(360^\circ\) terhadap sumbu mana pun diwakili \(q=\cos\pi+\sin\pi\,\hat n=-1\), bukan \(+1\). Butuh \(720^\circ\) untuk kembali ke \(q=1\). Inilah benih spinor.</p>
+
+<h3>9.1 Kuaternion, SU(2), dan SO(3)</h3>
+<p>Peta \(a+bi+cj+dk\mapsto\begin{psmallmatrix}a+bi&c+di\\-c+di&a-bi\end{psmallmatrix}\) adalah isomorfisme \(\mathrm{Sp}(1)\cong\mathrm{SU}(2)\), dengan \(i\mapsto i\sigma_3\), \(j\mapsto i\sigma_2\), \(k\mapsto i\sigma_1\). Periksa: \((i\sigma_3)(i\sigma_2)=-\sigma_3\sigma_2=-(-i\sigma_1)=i\sigma_1\), citra \(k\).</p>
+<p><b>Matriks rotasi dari kuaternion</b> \(q=(w,x,y,z)\), \(|q|=1\):</p>
+\[R(q)=\begin{pmatrix}1-2(y^2+z^2)&2(xy-wz)&2(xz+wy)\\2(xy+wz)&1-2(x^2+z^2)&2(yz-wx)\\2(xz-wy)&2(yz+wx)&1-2(x^2+y^2)\end{pmatrix}.\]
+<p>Komposisi: rotasi \(q_1\) lalu \(q_2\) adalah \(q_2q_1\). Interpolasi geodesik di \(S^3\) (Shoemake 1985):</p>
+\[\mathrm{slerp}(q_0,q_1;t)=\frac{\sin((1-t)\Omega)}{\sin\Omega}q_0+\frac{\sin(t\Omega)}{\sin\Omega}q_1,\qquad\cos\Omega=q_0\cdot q_1\ge0\ \ (\text{ganti }q_1\to-q_1\text{ bila perlu}).\]
+
+<h3>9.2 Perbandingan representasi rotasi</h3>
+<div class="scroll"><table>
+<thead><tr><th>Representasi</th><th class="n">Bilangan</th><th>Kendala</th><th>Komposisi</th><th>Kelemahan</th></tr></thead>
+<tbody>
+<tr><td>Sudut Euler (ZYX)</td><td class="n">3</td><td>tidak ada</td><td>trigonometri rumit</td><td>gimbal lock; interpolasi tidak geodesik</td></tr>
+<tr><td>Matriks rotasi</td><td class="n">9</td><td>6 (ortonormal)</td><td>perkalian matriks</td><td>penyimpangan numerik; perlu ortonormalisasi ulang</td></tr>
+<tr><td>Sumbu-sudut</td><td class="n">3–4</td><td>\(|\hat n|=1\)</td><td>tidak langsung</td><td>tak terdefinisi di \(\theta=0\)</td></tr>
+<tr><td>Kuaternion satuan</td><td class="n">4</td><td>\(|q|=1\)</td><td>perkalian kuaternion</td><td>tanda ganda \(\pm q\)</td></tr>
+</tbody></table></div>
+<div class="thm"><p><b class="lab">Proposisi 9.4 (Gimbal lock).</b> <span class="st">Untuk sudut Euler ZYX, \(R_z(\psi)R_y(\tfrac\pi2)R_x(\phi)=R_z(\psi-\phi)R_y(\tfrac\pi2)\): pada pitch \(90^\circ\) hanya selisih \(\psi-\phi\) yang berpengaruh, dan satu derajat kebebasan hilang.</span></p></div>
+<div class="prf"><p><b class="lab">Bukti.</b> \(R_y(\tfrac\pi2)\) membawa sumbu \(x\) ke \(-z\), jadi \(R_y(\tfrac\pi2)R_x(\phi)R_y(\tfrac\pi2)^{-1}=R_{-z}(\phi)=R_z(-\phi)\). Kalikan dari kiri dengan \(R_z(\psi)\). Ini singularitas <em>peta koordinat</em>, bukan singularitas \(\mathrm{SO}(3)\); kuaternion menghindarinya karena tidak memakai peta koordinat tunggal.</p></div>
+
+<figure class="tafel wide" id="viz-rot">
+<h3>Tafel 10. Rotasi: matriks, Euler, kuaternion</h3>
+<p class="cap">Atur orientasi lewat sumbu-sudut atau sudut Euler; seret kanvas untuk memutar kamera. "Interpolasi" membandingkan lintasan ujung hidung pesawat di bawah slerp dan di bawah interpolasi linear sudut Euler.</p>
+<div class="ctl">
+<div class="seg" id="rt-mode" role="group" aria-label="Parameterisasi">
+<button class="btn" type="button" data-m="aa" aria-pressed="true">sumbu-sudut</button>
+<button class="btn" type="button" data-m="eu" aria-pressed="false">Euler ZYX</button>
+</div>
+<button class="btn" type="button" id="rt-play">Interpolasi dari identitas</button>
+<button class="btn" type="button" id="rt-gl">Contoh gimbal lock</button>
+</div>
+<div class="ctl" id="rt-aa">
+<label class="rng"><span>azimut sumbu</span><input type="range" id="rt-az" min="0" max="360" step="1" value="40"><output></output></label>
+<label class="rng"><span>elevasi sumbu</span><input type="range" id="rt-el" min="-90" max="90" step="1" value="35"><output></output></label>
+<label class="rng"><span>sudut θ</span><input type="range" id="rt-th" min="0" max="360" step="1" value="120"><output></output></label>
+</div>
+<div class="ctl" id="rt-eu" hidden>
+<label class="rng"><span>yaw ψ (z)</span><input type="range" id="rt-ya" min="-180" max="180" step="1" value="0"><output></output></label>
+<label class="rng"><span>pitch θ (y)</span><input type="range" id="rt-pi" min="-90" max="90" step="1" value="0"><output></output></label>
+<label class="rng"><span>roll φ (x)</span><input type="range" id="rt-ro" min="-180" max="180" step="1" value="0"><output></output></label>
+</div>
+<div class="cv drag"><canvas id="rt-cv" aria-label="Pesawat tiga dimensi yang diputar"></canvas></div>
+<div class="grid2 ro" id="rt-out"></div>
+<dl class="spec">
+<dt>Objek awal</dt><dd><span class="c-b">Pesawat garis biru</span> pada orientasi identitas, hidung di \(+x\).</dd>
+<dt>Parameter</dt><dd>Sumbu \(\hat n\) (azimut, elevasi) dan sudut \(\theta\), atau yaw-pitch-roll \(R=R_z(\psi)R_y(\theta)R_x(\phi)\).</dd>
+<dt>Hasil</dt><dd><span class="c-r">Pesawat merah</span>; lintasan hidung: garis penuh = slerp, garis putus = Euler linear.</dd>
+<dt>Persamaan</dt><dd>\(q=\big(\cos\frac\theta2,\sin\frac\theta2\hat n\big)\), \(v'=qv\bar q=R(q)v\).</dd>
+<dt>Invarian</dt><dd><span class="c-y">Kuning</span>: sumbu rotasi (titik tetapnya), panjang dan sudut, \(\det R=1\), \(|q|=1\).</dd>
+<dt>Yang berubah</dt><dd>Orientasi; parameter Euler melompat di dekat gimbal lock walau orientasi berubah mulus; \(q\) berganti tanda setelah \(360^\circ\).</dd>
+</dl>
+</figure>
+
+<div class="ex"><p><b class="lab">Latihan 9</b></p><ol>
+<li>Putar \(v=(1,0,0)\) sebesar \(90^\circ\) terhadap sumbu \(z\) dengan kuaternion.
+<details><summary>Solusi</summary><div><p>\(q=\tfrac1{\sqrt2}(1+k)\), \(v=i\). \(qi=\tfrac1{\sqrt2}(i+ki)=\tfrac1{\sqrt2}(i+j)\). Lalu \(\tfrac1{\sqrt2}(i+j)\cdot\tfrac1{\sqrt2}(1-k)=\tfrac12(i+j-ik-jk)=\tfrac12(i+j+j-i)=j\). Hasil \((0,1,0)\).</p></div></details></li>
+<li>Tunjukkan \(|pq|=|p||q|\), lalu simpulkan bahwa kuaternion satuan membentuk grup.
+<details><summary>Solusi</summary><div><p>\(|pq|^2=pq\overline{pq}=pq\bar q\bar p=p|q|^2\bar p=|q|^2|p|^2\) (skalar riil komut dengan semuanya). Jadi hasil kali dua kuaternion satuan satuan; inversnya \(\bar q\), juga satuan.</p></div></details></li>
+<li>Kuaternion mana yang mewakili rotasi \(360^\circ\)? Apa artinya bagi peta \(\mathrm{Sp}(1)\to\mathrm{SO}(3)\)?
+<details><summary>Solusi</summary><div><p>\(q=-1\). Ia memetakan ke identitas, jadi \(-1\in\ker\); bersama \(+1\), intinya \(\{\pm1\}\).</p></div></details></li>
+<li>Di Tafel 10, pilih "Contoh gimbal lock" lalu geser yaw dan roll. Jelaskan apa yang terlihat.
+<details><summary>Solusi</summary><div><p>Dengan pitch \(90^\circ\), menggeser yaw dan roll memutar pesawat terhadap sumbu yang sama, sehingga hanya \(\psi-\phi\) yang berpengaruh (Proposisi 9.4).</p></div></details></li>
+</ol></div>
+<aside class="side"><h4>Hubungan</h4><p>\(\mathrm{Sp}(1)\cong\mathrm{SU}(2)\cong\mathrm{Spin}(3)\): tiga nama untuk satu grup, yang akan menjadi penutup ganda di Bab 10. Pasangan \((p,q)\) kuaternion satuan memberi rotasi \(x\mapsto px\bar q\) pada \(\mathbb H=\mathbb R^4\), asal mula \(\mathrm{Spin}(4)\cong\mathrm{SU}(2)\times\mathrm{SU}(2)\).</p></aside>
+<aside class="side"><h4>Aplikasi</h4><p>Orientasi wahana antariksa, animasi komputer dan gim, robotika, sensor IMU di ponsel.</p></aside>
+<aside class="side"><h4>Bacaan lanjut</h4><p>Kuipers, <i>Quaternions and Rotation Sequences</i> (1999); Conway &amp; Smith, <i>On Quaternions and Octonions</i> (2003); Stillwell 2008, bab 1; Shoemake, "Animating rotation with quaternion curves", SIGGRAPH 1985.</p></aside>
+</div>
+</section>

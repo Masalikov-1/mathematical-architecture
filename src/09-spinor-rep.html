@@ -1,0 +1,143 @@
+
+<section class="band chap" id="spinor">
+<div class="wrap prose">
+<h2>Bab 10. Teori spinor</h2>
+<p class="pre"><b>Prasyarat:</b> Bab 6.3 (aljabar Clifford), Bab 7 (\(\mathfrak{su}(2)\cong\mathfrak{so}(3)\)), Bab 9 (penutup \(\mathrm{Sp}(1)\to\mathrm{SO}(3)\)).</p>
+<div class="intu"><p><b class="lab">Intuisi.</b> Vektor kembali ke dirinya setelah diputar \(360^\circ\). Spinor tidak: ia kembali dengan tanda terbalik, dan baru pulih setelah \(720^\circ\). Spinor bukan "vektor yang aneh", melainkan objek yang hidup di <em>penutup ganda</em> grup rotasi. Gambaran fisiknya: benda yang terikat pita ke dinding. Setelah satu putaran pita terpuntir dan tidak bisa diluruskan tanpa memutar benda; setelah dua putaran, pita bisa diluruskan (trik sabuk Dirac).</p></div>
+
+<h3>10.1 Dari aljabar Clifford ke grup Spin</h3>
+<p>Di \(\mathrm{Cl}(V,q)\) dengan \(uv+vu=2B(u,v)\), ambil vektor satuan \(u\) (\(q(u)=\pm1\)). Karena \(uvu^{-1}=-v+2\frac{B(u,v)}{q(u)}u\), peta \(v\mapsto-uvu^{-1}=v-2\frac{B(u,v)}{q(u)}u\) adalah pencerminan pada hiperbidang \(u^\perp\).</p>
+<div class="def"><p><b class="lab">Definisi 10.1.</b> \(\mathrm{Pin}(V)\) adalah grup hasil kali vektor satuan di \(\mathrm{Cl}(V,q)\); \(\mathrm{Spin}(V)\) adalah hasil kali sejumlah genap vektor satuan. Untuk \(s\in\mathrm{Spin}(V)\), \(\rho(s):v\mapsto svs^{-1}\).</p></div>
+<div class="thm"><p><b class="lab">Teorema 10.2.</b> <span class="st">\(\rho:\mathrm{Spin}(n)\to\mathrm{SO}(n)\) adalah homomorfisme surjektif dengan inti \(\{\pm1\}\). Untuk \(n\ge3\), \(\mathrm{Spin}(n)\) terhubung sederhana, sehingga ia penutup universal \(\mathrm{SO}(n)\).</span></p></div>
+<div class="prf"><p><b class="lab">Sketsa bukti.</b> Setiap unsur \(\mathrm{SO}(n)\) adalah hasil kali sejumlah genap pencerminan (Cartan–Dieudonné), jadi \(\rho\) surjektif. Hasil kali genap pencerminan \(-u v u^{-1}\) sama dengan \(svs^{-1}\) karena tanda minus berpasangan. Bila \(svs^{-1}=v\) untuk semua \(v\), maka \(s\) berada di pusat bagian genap aljabar, yang memaksa \(s\) skalar, dan norma satuan memberi \(s=\pm1\). Keterhubungan: lintasan \(t\mapsto(\cos t\,e_1+\sin t\,e_2)(-\cos t\,e_1+\sin t\,e_2)\) menghubungkan \(1\) dan \(-1\) di dalam \(\mathrm{Spin}(n)\). (Lawson &amp; Michelsohn 1989, bab I.)</p></div>
+<p>Untuk \(n=2\): \(\mathrm{Spin}(2)\cong\mathrm U(1)\to\mathrm{SO}(2)\) adalah \(z\mapsto z^2\), penutup ganda terhubung, tetapi bukan penutup universal (yang universal adalah \(\mathbb R\)).</p>
+<p><b>Isomorfisme dimensi rendah.</b> \(\mathrm{Spin}(3)\cong\mathrm{SU}(2)\cong\mathrm{Sp}(1)\); \(\mathrm{Spin}(4)\cong\mathrm{SU}(2)\times\mathrm{SU}(2)\) lewat \(x\mapsto px\bar q\) pada \(\mathbb H\); \(\mathrm{Spin}(5)\cong\mathrm{Sp}(2)\); \(\mathrm{Spin}(6)\cong\mathrm{SU}(4)\); komponen identitas \(\mathrm{Spin}(1,3)\) isomorfik dengan \(\mathrm{SL}(2,\mathbb C)\).</p>
+
+<h3>10.2 Matriks Pauli dan SU(2)</h3>
+\[\sigma_1=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad\sigma_2=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\quad\sigma_3=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad\sigma_i\sigma_j=\delta_{ij}I+i\,\varepsilon_{ijk}\sigma_k .\]
+<p>Karena \((\hat n\cdot\boldsymbol\sigma)^2=I\), deret eksponensial terpisah seperti \(e^{i\phi}\):</p>
+\[U(\hat n,\theta)=\exp\!\Big(-\frac{i\theta}{2}\,\hat n\cdot\boldsymbol\sigma\Big)=\cos\frac\theta2\,I-i\sin\frac\theta2\,\hat n\cdot\boldsymbol\sigma,\qquad U(\hat n,2\pi)=-I,\quad U(\hat n,4\pi)=I .\]
+<p>Vektor \(x\in\mathbb R^3\) disandikan sebagai matriks Hermite tanpa jejak \(x\cdot\boldsymbol\sigma\), dan \(U(x\cdot\boldsymbol\sigma)U^\dagger=(Rx)\cdot\boldsymbol\sigma\) dengan \(R\in\mathrm{SO}(3)\) rotasi \(\theta\) terhadap \(\hat n\). Dua faktor \(U\) di kiri dan kanan membuat tanda \(-I\) saling menghapus untuk vektor, tetapi tidak untuk <em>spinor</em> \(\psi\in\mathbb C^2\), yang bertransformasi dengan satu faktor saja: \(\psi\mapsto U\psi\).</p>
+
+<figure class="tafel wide" id="viz-spin">
+<h3>Tafel 11. Rotasi 360° dan 720°: penutup ganda</h3>
+<p class="cap">Geser \(\theta\) atau tekan putar. Kiri: kubus berputar terhadap sumbu vertikal, terikat pita ke lantai. Tengah: dua komponen spinor sebagai fasor. Kanan: lintasan di \(\mathrm{SU}(2)\) dan citranya di \(\mathrm{SO}(3)\).</p>
+<div class="ctl">
+<label class="rng"><span>Sudut θ</span><input type="range" id="sp-th" min="0" max="720" step="1" value="0"><output id="sp-tho">0°</output></label>
+<button class="btn" type="button" id="sp-play">Putar 0° → 720°</button>
+<button class="btn" type="button" data-th="360">Tepat 360°</button>
+<button class="btn" type="button" data-th="720">Tepat 720°</button>
+</div>
+<div class="trio">
+<div class="cv lo"><canvas id="sp-c1" aria-label="Kubus terikat pita yang terpuntir"></canvas><span class="cvlab">benda dan pita</span></div>
+<div class="cv lo"><canvas id="sp-c2" aria-label="Fasor komponen spinor"></canvas><span class="cvlab">ψ₁, ψ₂ di bidang kompleks</span></div>
+<div class="cv lo"><canvas id="sp-c3" aria-label="Lingkaran di SU(2) dan di SO(3)"></canvas><span class="cvlab">SU(2) → SO(3)</span></div>
+</div>
+<div class="grid2 ro" id="sp-ro"></div>
+<dl class="spec">
+<dt>Objek awal</dt><dd><span class="c-b">Biru</span>: spinor \(\psi_0=(\cos30^\circ,\ \sin30^\circ)\), vektor Bloch \(\mathbf n_0=\psi_0^\dagger\boldsymbol\sigma\psi_0\), kubus dan pita lurus.</dd>
+<dt>Parameter</dt><dd>\(\theta\in[0^\circ,720^\circ]\), rotasi terhadap \(z\).</dd>
+<dt>Hasil</dt><dd><span class="c-r">Merah</span>: \(\psi(\theta)=U\psi_0=(e^{-i\theta/2}\psi_{0,1},\ e^{i\theta/2}\psi_{0,2})\), vektor Bloch \(R_z(\theta)\mathbf n_0\), pita terpuntir \(\theta/360^\circ\) kali.</dd>
+<dt>Persamaan</dt><dd>\(U(\theta)=\mathrm{diag}(e^{-i\theta/2},e^{i\theta/2})\), \(\pi(U)=\pi(-U)=R_z(\theta)\).</dd>
+<dt>Invarian</dt><dd><span class="c-y">Kuning</span>: sumbu \(z\), norma \(\psi^\dagger\psi=1\), dan sudut polar vektor Bloch.</dd>
+<dt>Yang berubah</dt><dd>Fase komponen spinor (berputar setengah kecepatan, berlawanan arah); di \(360^\circ\) vektor Bloch dan kubus kembali, tetapi \(\psi=-\psi_0\); di \(720^\circ\) semuanya kembali.</dd>
+</dl>
+</figure>
+
+<p>Mengapa begitu? \(\pi_1(\mathrm{SO}(3))=\mathbb Z_2\): lingkar rotasi \(0\to2\pi\) di \(\mathrm{SO}(3)\) tidak dapat dikerutkan ke titik, sedangkan lingkar \(0\to4\pi\) dapat. Di \(\mathrm{SU}(2)\cong S^3\), yang terhubung sederhana, lintasan \(\theta\mapsto U(\theta)\) dari \(0\) ke \(2\pi\) bahkan tidak tertutup: ia berakhir di \(-I\). Spinor adalah representasi sejati \(\mathrm{SU}(2)\), tetapi hanya representasi "bernilai ganda" (proyektif) dari \(\mathrm{SO}(3)\). Tanda \(-1\) setelah \(2\pi\) teramati langsung dalam interferometri neutron (Rauch dkk. 1975; Werner dkk. 1975), sebab interferensi membandingkan satu berkas yang diputar dengan berkas yang tidak.</p>
+
+<h3>10.3 Lorentz, Weyl, dan Dirac</h3>
+<p><b>Derivasi \(\mathrm{SL}(2,\mathbb C)\to\mathrm{SO}^+(1,3)\).</b> Sandikan peristiwa \(x=(t,x,y,z)\) (dengan \(c=1\)) sebagai matriks Hermite</p>
+\[X=t\,I+x\sigma_1+y\sigma_2+z\sigma_3=\begin{pmatrix}t+z&x-iy\\x+iy&t-z\end{pmatrix},\qquad\det X=t^2-x^2-y^2-z^2 .\]
+<p>Untuk \(A\in\mathrm{SL}(2,\mathbb C)\), \(X\mapsto AXA^\dagger\) tetap Hermite dan \(\det(AXA^\dagger)=\det X\): sebuah transformasi Lorentz. \(A\) dan \(-A\) memberi transformasi yang sama. Contoh: \(A=\mathrm{diag}(e^{\eta/2},e^{-\eta/2})\) memberi \(t+z\mapsto e^{\eta}(t+z)\), \(t-z\mapsto e^{-\eta}(t-z)\), yaitu boost sepanjang \(z\) dengan rapiditas \(\eta\); \(A=e^{-i\theta\sigma_3/2}\) memberi rotasi terhadap \(z\).</p>
+<p><b>Spinor Weyl</b>: dua representasi 2-dimensi tak ekuivalen dari \(\mathrm{SL}(2,\mathbb C)\), kidal \((\tfrac12,0)\): \(\psi_L\mapsto A\psi_L\), dan kanan \((0,\tfrac12)\): \(\psi_R\mapsto(A^\dagger)^{-1}\psi_R\). <b>Spinor Dirac</b>: \(\psi=(\psi_L,\psi_R)\in(\tfrac12,0)\oplus(0,\tfrac12)\). Persamaan Dirac</p>
+\[(i\gamma^\mu\partial_\mu-m)\psi=0,\qquad\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu},\qquad\gamma^\mu=\begin{pmatrix}0&\sigma^\mu\\\bar\sigma^\mu&0\end{pmatrix}\ \text{(basis kiral)},\]
+<p>dengan \(\sigma^\mu=(I,\boldsymbol\sigma)\), \(\bar\sigma^\mu=(I,-\boldsymbol\sigma)\) dan \(\hbar=c=1\). Massa \(m\) mengopel \(\psi_L\) dan \(\psi_R\). Di bawah transformasi Lorentz \(\Lambda=\exp(\tfrac12\omega_{\mu\nu}M^{\mu\nu})\), spinor bertransformasi dengan \(S(\Lambda)=\exp\!\big(-\tfrac i4\omega_{\mu\nu}\sigma^{\mu\nu}\big)\), \(\sigma^{\mu\nu}=\tfrac i2[\gamma^\mu,\gamma^\nu]\), yang memenuhi \(S^{-1}\gamma^\mu S=\Lambda^\mu{}_\nu\gamma^\nu\). Konvensi tanda \(\omega\) berbeda antarbuku; yang invarian adalah relasi terakhir.</p>
+
+<div class="ex"><p><b class="lab">Latihan 10</b></p><ol>
+<li>Periksa \(\sigma_1\sigma_2=i\sigma_3\).
+<details><summary>Solusi</summary><div><p>\(\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}\begin{psmallmatrix}0&-i\\i&0\end{psmallmatrix}=\begin{psmallmatrix}i&0\\0&-i\end{psmallmatrix}=i\sigma_3\).</p></div></details></li>
+<li>Hitung \(U(\hat z,\pi)\) dan aksinya pada \(\psi=(1,0)\).
+<details><summary>Solusi</summary><div><p>\(U=\cos\frac\pi2I-i\sin\frac\pi2\sigma_3=-i\sigma_3=\mathrm{diag}(-i,i)\). \(U\psi=(-i,0)\): fase \(-i\), vektor Bloch tetap \(+\hat z\).</p></div></details></li>
+<li>Tunjukkan \(A=\mathrm{diag}(e^{\eta/2},e^{-\eta/2})\) memberi boost.
+<details><summary>Solusi</summary><div><p>\(AXA^\dagger=\begin{psmallmatrix}e^{\eta}(t+z)&x-iy\\x+iy&e^{-\eta}(t-z)\end{psmallmatrix}\). Jadi \(x,y\) tetap dan \(t'=t\cosh\eta+z\sinh\eta\), \(z'=t\sinh\eta+z\cosh\eta\).</p></div></details></li>
+<li>Mengapa \(-I\) berada di inti \(\mathrm{SL}(2,\mathbb C)\to\mathrm{SO}^+(1,3)\), dan apakah ada unsur lain?
+<details><summary>Solusi</summary><div><p>\((-A)X(-A)^\dagger=AXA^\dagger\). Bila \(AXA^\dagger=X\) untuk semua Hermite \(X\), ambil \(X=I\): \(AA^\dagger=I\); lalu \(A\) komut dengan semua \(\sigma_i\), sehingga skalar, dan \(\det A=1\) memberi \(A=\pm I\).</p></div></details></li>
+</ol></div>
+<aside class="side"><h4>Hubungan</h4><p>Representasi spinor adalah alasan teori representasi (Bab 11) harus bekerja dengan penutup universal, dan alasan fiber bundle spin (Bab 13) membutuhkan syarat topologis, kelas Stiefel–Whitney kedua yang nol.</p></aside>
+<aside class="side"><h4>Aplikasi</h4><p>Elektron dan semua fermion; qubit (bola Bloch); resonansi magnetik; teori twistor; geometri spin dan teorema indeks Atiyah–Singer.</p></aside>
+<aside class="side"><h4>Bacaan lanjut</h4><p>Lawson &amp; Michelsohn, <i>Spin Geometry</i> (1989); Lounesto 2001; Penrose &amp; Rindler, <i>Spinors and Space-Time</i>, vol. 1 (1984); Peskin &amp; Schroeder, <i>An Introduction to Quantum Field Theory</i> (1995), bab 3.</p></aside>
+</div>
+</section>
+
+<section class="band chap" id="representasi">
+<div class="wrap prose">
+<h2>Bab 11. Teori representasi</h2>
+<p class="pre"><b>Prasyarat:</b> Bab 6 (modul), Bab 7 (aljabar Lie), Bab 8 (hasil kali tensor), Bab 10 (SU(2)).</p>
+<div class="intu"><p><b class="lab">Intuisi.</b> Grup abstrak sulit dihitung; matriks mudah. Representasi menerjemahkan simetri menjadi matriks yang bekerja pada ruang vektor, lalu memecah ruang itu menjadi "atom" yang tak bisa dipecah lagi: representasi tak tereduksi. Hampir setiap objek di eksplorasi ini, dari skalar, vektor, tensor, sampai spinor, adalah satu atom atau gabungan atom.</p></div>
+
+<div class="def"><p><b class="lab">Definisi 11.1.</b> Representasi \((\rho,V)\) dari grup \(G\) adalah homomorfisme \(\rho:G\to\mathrm{GL}(V)\). Setelah memilih basis, ia menjadi representasi matriks. Dua representasi ekuivalen bila ada isomorfisme linear \(T\) dengan \(T\rho_1(g)=\rho_2(g)T\) untuk semua \(g\) (peta seperti \(T\), tidak harus bijektif, disebut <em>intertwiner</em>).</p></div>
+<div class="def"><p><b class="lab">Definisi 11.2.</b> Subruang \(W\subseteq V\) invarian bila \(\rho(g)W\subseteq W\) untuk semua \(g\). \(V\) tak tereduksi bila subruang invariannya hanya \(0\) dan \(V\); tereduksi bila tidak; tereduksi lengkap bila merupakan jumlah langsung subruang tak tereduksi.</p></div>
+<div class="thm"><p><b class="lab">Teorema 11.3 (Maschke; Weyl).</b> <span class="st">Representasi berdimensi hingga dari grup berhingga (atas field berkarakteristik yang tidak membagi \(|G|\)) atau dari grup kompak (kontinu, atas \(\mathbb C\) atau \(\mathbb R\)) tereduksi lengkap.</span></p></div>
+<div class="prf"><p><b class="lab">Sketsa bukti.</b> Rata-ratakan sebarang hasil kali dalam: \(\langle u,v\rangle_G=\int_G\langle\rho(g)u,\rho(g)v\rangle\,dg\) dengan ukuran Haar ternormalisasi (untuk grup berhingga, rata-rata biasa). Hasilnya invarian, jadi \(\rho\) uniter terhadapnya, dan komplemen ortogonal subruang invarian juga invarian. Induksi pada dimensi.</p></div>
+<p><b>Batas.</b> Tanpa kekompakan, kesimpulan bisa gagal. \(\mathbb R\) bertindak pada \(\mathbb R^2\) lewat \(t\mapsto\begin{psmallmatrix}1&t\\0&1\end{psmallmatrix}\): garis \(\mathrm{span}(e_1)\) invarian, tetapi tidak punya komplemen invarian.</p>
+<div class="thm"><p><b class="lab">Lema 11.4 (Schur).</b> <span class="st">Intertwiner antara dua representasi tak tereduksi adalah nol atau isomorfisme. Atas \(\mathbb C\), setiap intertwiner dari representasi tak tereduksi berdimensi hingga ke dirinya sendiri adalah skalar.</span></p></div>
+<div class="prf"><p><b class="lab">Bukti.</b> \(\ker T\) dan \(\operatorname{im}T\) invarian, jadi masing-masing \(0\) atau seluruh ruang. Atas \(\mathbb C\), \(T\) punya nilai eigen \(\lambda\), dan \(T-\lambda I\) intertwiner yang tak invertibel, jadi nol.</p></div>
+
+<h3>11.1 Karakter</h3>
+<p>Karakter \(\chi_\rho(g)=\operatorname{tr}\rho(g)\) adalah fungsi kelas, \(\chi(hgh^{-1})=\chi(g)\), dan untuk grup berhingga atas \(\mathbb C\) karakter tak tereduksi ortonormal: \(\frac1{|G|}\sum_g\overline{\chi_i(g)}\chi_j(g)=\delta_{ij}\). Contoh \(S_3\):</p>
+<div class="scroll"><table style="max-width:560px">
+<thead><tr><th>Kelas</th><th class="n">\(e\) (1)</th><th class="n">transposisi (3)</th><th class="n">siklus-3 (2)</th></tr></thead>
+<tbody>
+<tr><td>trivial</td><td class="n">1</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td>tanda</td><td class="n">1</td><td class="n">−1</td><td class="n">1</td></tr>
+<tr><td>baku (dim 2)</td><td class="n">2</td><td class="n">0</td><td class="n">−1</td></tr>
+<tr><td>permutasi \(\mathbb C^3\)</td><td class="n">3</td><td class="n">1</td><td class="n">0</td></tr>
+</tbody></table></div>
+<p>Ortogonalitas memecah representasi permutasi: kelipatan trivial \(\frac{3+3\cdot1+0}{6}=1\), kelipatan baku \(\frac{3\cdot2+0+0}{6}=1\). Jadi \(\mathbb C^3=\text{trivial}\oplus\text{baku}\): garis \((1,1,1)\) dan bidang \(x+y+z=0\). Perhatikan juga \(1^2+1^2+2^2=6=|S_3|\).</p>
+
+<h3>11.2 Representasi tensor, spinor, dan adjoin</h3>
+<p><b>Tensor.</b> Dari representasi dasar \(V\), representasi tensor adalah \(V^{\otimes p}\otimes V^{*\otimes q}\) dengan \(\rho(g)^{\otimes p}\otimes(\rho(g)^{-\mathsf T})^{\otimes q}\); inilah isi hukum transformasi Bab 8. Untuk \(\mathrm{SO}(3)\), representasi tak tereduksi berdimensi \(2\ell+1\), dan</p>
+\[V_1\otimes V_1=V_0\oplus V_1\oplus V_2,\qquad 9=1+3+5,\]
+<p>yaitu jejak (skalar), bagian antisimetris (vektor aksial), dan bagian simetris tanpa jejak.</p>
+<p><b>Spinor.</b> Representasi tak tereduksi \(\mathrm{SU}(2)\) adalah \(V_j\), \(j\in\{0,\tfrac12,1,\tfrac32,\dots\}\), berdimensi \(2j+1\). Unsur \(-I\) bertindak sebagai \((-1)^{2j}\), sehingga \(V_j\) turun ke \(\mathrm{SO}(3)\) tepat bila \(j\) bulat. Clebsch–Gordan: \(V_{j_1}\otimes V_{j_2}=\bigoplus_{j=|j_1-j_2|}^{j_1+j_2}V_j\); misalnya \(\tfrac12\otimes\tfrac12=0\oplus1\) (singlet dan triplet, \(4=1+3\)). Karakter untuk rotasi sudut \(\theta\):</p>
+\[\chi_j(\theta)=\frac{\sin\big((2j+1)\theta/2\big)}{\sin(\theta/2)},\qquad\chi_j(2\pi)=(-1)^{2j}(2j+1).\]
+<p><b>Adjoin.</b> \(\mathrm{Ad}:G\to\mathrm{GL}(\mathfrak g)\). Untuk \(\mathrm{SU}(2)\), \(\mathfrak{su}(2)\cong\mathbb R^3\) dan \(\mathrm{Ad}\) adalah persis penutup \(\mathrm{SU}(2)\to\mathrm{SO}(3)\) dari Bab 9–10, yaitu \(V_1\).</p>
+<p><b>Representasi aljabar Lie.</b> \(d\rho:\mathfrak g\to\mathfrak{gl}(V)\) dengan \(d\rho([X,Y])=[d\rho X,d\rho Y]\). Untuk grup terhubung sederhana, representasi aljabar Lie dan representasi grup berkorespondensi satu-satu. Untuk \(\mathfrak{sl}(2,\mathbb C)\) dengan basis \(H,E,F\) dan \([H,E]=2E,\ [H,F]=-2F,\ [E,F]=H\), representasi tak tereduksi berdimensi \(m+1\) punya bobot \(m,m-2,\dots,-m\), dan \(E\), \(F\) menaik-turunkan bobot sebesar 2.</p>
+
+<figure class="tafel wide" id="viz-rep">
+<h3>Tafel 12. Subruang invarian tidak bercampur: 9 = 1 + 3 + 5</h3>
+<p class="cap">Sebuah tensor \(3\times3\) diputar \(T\mapsto RTR^{\mathsf T}\). Komponen-komponennya bercampur, tetapi hanya di dalam masing-masing dari tiga subruang invarian.</p>
+<div class="ctl">
+<label class="rng"><span>Sudut rotasi</span><input type="range" id="rp-th" min="0" max="360" step="1" value="50"><output id="rp-tho">50°</output></label>
+<div class="seg" role="group" aria-label="Sumbu rotasi"><button class="btn" type="button" data-ax="z" aria-pressed="true">sumbu z</button><button class="btn" type="button" data-ax="x" aria-pressed="false">sumbu x</button><button class="btn" type="button" data-ax="d" aria-pressed="false">sumbu (1,1,1)</button></div>
+<button class="btn" type="button" id="rp-new">Tensor acak lain</button>
+</div>
+<div id="rp-out" class="ro"></div>
+<dl class="spec">
+<dt>Objek awal</dt><dd>Tensor \(T\) (orde 2) dengan sembilan komponen, ditampilkan <span class="c-b">biru</span>.</dd>
+<dt>Parameter</dt><dd>Sumbu dan sudut rotasi \(R\in\mathrm{SO}(3)\).</dd>
+<dt>Hasil</dt><dd><span class="c-r">Merah</span>: \(T'=RTR^{\mathsf T}\) dan ketiga bagiannya.</dd>
+<dt>Persamaan</dt><dd>\(T=\tfrac13(\operatorname{tr}T)I+A+S\), dengan \(A=\tfrac12(T-T^{\mathsf T})\leftrightarrow\mathbf w\), dan \(S\) simetris tanpa jejak; \(A'=RAR^{\mathsf T}\leftrightarrow R\mathbf w\), \(S'=RSR^{\mathsf T}\).</dd>
+<dt>Invarian</dt><dd><span class="c-y">Kuning</span>: \(\operatorname{tr}T\), \(|\mathbf w|\), \(\|S\|\); dan fakta bahwa setiap bagian tetap di subruangnya.</dd>
+<dt>Yang berubah</dt><dd>Komponen individual di setiap bagian; arah \(\mathbf w\).</dd>
+</dl>
+</figure>
+
+<p><b>Representasi dan geometri.</b> Fungsi pada ruang homogen membentuk representasi: \(\mathrm{SO}(3)\) bertindak pada \(L^2(S^2)\), dan dekomposisinya \(L^2(S^2)=\widehat{\bigoplus}_{\ell\ge0}V_\ell\) adalah harmonik bola \(Y_{\ell m}\), masing-masing \(V_\ell\) muncul tepat sekali (kasus teorema Peter–Weyl). Di fisika, Wigner (1939) mengklasifikasi partikel sebagai representasi uniter tak tereduksi penutup ganda grup Poincaré, berlabel massa dan spin atau helisitas.</p>
+
+<div class="ex"><p><b class="lab">Latihan 11</b></p><ol>
+<li>Tunjukkan karakter adalah fungsi kelas.
+<details><summary>Solusi</summary><div><p>\(\operatorname{tr}\rho(hgh^{-1})=\operatorname{tr}(\rho(h)\rho(g)\rho(h)^{-1})=\operatorname{tr}\rho(g)\) karena \(\operatorname{tr}(AB)=\operatorname{tr}(BA)\).</p></div></details></li>
+<li>Uraikan \(\tfrac12\otimes\tfrac12\otimes\tfrac12\) dan periksa dimensinya.
+<details><summary>Solusi</summary><div><p>\((\tfrac12\otimes\tfrac12)\otimes\tfrac12=(0\oplus1)\otimes\tfrac12=\tfrac12\oplus\tfrac12\oplus\tfrac32\); dimensi \(8=2+2+4\).</p></div></details></li>
+<li>Hitung \(\chi_{1/2}(2\pi)\) dan \(\chi_1(2\pi)\) dan jelaskan maknanya.
+<details><summary>Solusi</summary><div><p>\(\chi_{1/2}(2\pi)=-2\): \(-I\) bertindak sebagai \(-1\) pada spinor. \(\chi_1(2\pi)=3\): bertindak sebagai identitas pada vektor.</p></div></details></li>
+<li>Mengapa representasi \(t\mapsto\begin{psmallmatrix}1&t\\0&1\end{psmallmatrix}\) tidak bertentangan dengan Teorema 11.3?
+<details><summary>Solusi</summary><div><p>Karena \(\mathbb R\) tidak kompak; argumen rata-rata membutuhkan ukuran invarian berhingga. Memang, representasi ini tidak uniter terhadap hasil kali dalam mana pun.</p></div></details></li>
+</ol></div>
+<aside class="side"><h4>Hubungan</h4><p>Tensor = representasi tensor; spinor = representasi spin; kuaternion = \(\mathbb H\) sebagai representasi \(\mathrm{Sp}(1)\times\mathrm{Sp}(1)\); invarian = komponen trivial. Bab 14 memakai representasi isotropi untuk menjawab pertanyaan pemandu.</p></aside>
+<aside class="side"><h4>Aplikasi</h4><p>Spektroskopi dan aturan seleksi; orbital atom (\(Y_{\ell m}\)); fisika partikel (multiplet SU(3)); jaringan saraf ekuivarian; analisis harmonik.</p></aside>
+<aside class="side"><h4>Bacaan lanjut</h4><p>Fulton &amp; Harris, <i>Representation Theory: A First Course</i> (1991); Serre, <i>Linear Representations of Finite Groups</i> (1977); Hall 2015, bab 4–10; Wigner 1939; Sternberg, <i>Group Theory and Physics</i> (1994).</p></aside>
+</div>
+</section>

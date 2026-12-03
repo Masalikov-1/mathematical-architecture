@@ -1,0 +1,83 @@
+
+<section class="band chap" id="peta">
+<div class="wrap prose">
+<h2>Peta arsitektur: jaringan, bukan tangga</h2>
+<p class="lead">Seluruh eksplorasi ini bertumpu pada satu pengamatan: setiap kali kita menyebut dua figur "sama", kita diam-diam memilih sebuah grup transformasi. Pilih grupnya, dan geometrinya ikut terpilih.</p>
+<p>Peta di bawah menyusun komponen-komponen yang akan dibangun bab demi bab. Ia sengaja tidak berbentuk rantai. Ada tiga jenis hubungan: <em>konstruksi</em> (struktur A dipakai untuk membangun B), <em>dualitas</em> (A menentukan B dan B menentukan A, panah dua arah), dan <em>generalisasi</em> (B memperluas A sambil mempertahankan A sebagai kasus khusus). Ketuk sebuah simpul untuk melihat perannya dan hubungan-hubungannya.</p>
+
+<figure class="tafel wide" id="viz-map">
+<h3>Tafel 2. Peta besar arsitektur matematika</h3>
+<p class="cap">Simpul = struktur; panah = "dipakai untuk membangun"; panah dua arah = dualitas. Geser diagram ke samping di layar sempit.</p>
+<div class="scroll"><svg class="net" id="map-svg" viewBox="0 0 900 650" width="900" height="650" role="img" aria-label="Jaringan delapan belas struktur matematika dari fondasi sampai fisika matematis, dengan hubungan konstruksi dan dualitas"></svg></div>
+<div class="legend"><span><svg width="34" height="10"><line x1="2" y1="5" x2="26" y2="5" stroke="currentColor" stroke-width="1.4"/><path d="M26 1 L33 5 L26 9z" fill="currentColor"/></svg>dipakai untuk membangun</span><span><svg width="40" height="10"><path d="M8 1 L1 5 L8 9z" fill="currentColor"/><line x1="8" y1="5" x2="32" y2="5" stroke="currentColor" stroke-width="1.4"/><path d="M32 1 L39 5 L32 9z" fill="currentColor"/></svg>dualitas atau timbal balik</span><span><svg width="34" height="10"><line x1="2" y1="5" x2="26" y2="5" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 3"/><path d="M26 1 L33 5 L26 9z" fill="currentColor"/></svg>generalisasi</span></div>
+<div class="info" id="map-info" aria-live="polite"><h4>Ketuk sebuah simpul</h4><p>Misalnya <b>Grup transformasi</b>: hampir semua jalur melewatinya, tetapi ia sendiri dibangun dari aljabar linear dan struktur aljabar, dan ia "dibaca balik" oleh ruang yang ditindakinya.</p></div>
+<dl class="spec">
+<dt>Objek awal</dt><dd>Delapan belas struktur, dari fondasi himpunan sampai fisika matematis.</dd>
+<dt>Parameter</dt><dd>Simpul yang dipilih.</dd>
+<dt>Hasil</dt><dd>Hubungan yang menyentuh simpul itu ditebalkan; kotak info menjelaskan mekanismenya.</dd>
+<dt>Persamaan kunci</dt><dd>\(X\cong G/H\), \(\rho:G\to\mathrm{GL}(V)\), \(1\to\mathbb Z_2\to\mathrm{Spin}(n)\to\mathrm{SO}(n)\to1\), \(R=d\Gamma+\Gamma\wedge\Gamma\), \(\dot Q=0\).</dd>
+<dt>Invarian</dt><dd>Struktur jaringannya: tidak ada simpul yang menjadi "dasar tunggal"; misalnya ruang dan grup saling menentukan.</dd>
+<dt>Yang berubah</dt><dd>Sudut pandang: setiap simpul bisa menjadi pusat dan memperlihatkan jaringan dari sisinya.</dd>
+</dl>
+</figure>
+
+<h3>Delapan hubungan kunci</h3>
+<div class="scroll"><table>
+<thead><tr><th>Hubungan</th><th>Mekanisme singkat</th><th>Bab</th></tr></thead>
+<tbody>
+<tr><td>Ruang dan grup</td><td>Grup bertindak pada ruang; ruang homogen dipulihkan sebagai \(G/H\); grup dipulihkan sebagai automorfisme ruang.</td><td><a href="#erlangen">2</a></td></tr>
+<tr><td>Grup dan representasi</td><td>Homomorfisme \(\rho:G\to\mathrm{GL}(V)\) mengubah simetri abstrak menjadi matriks yang dapat dihitung.</td><td><a href="#representasi">11</a></td></tr>
+<tr><td>Representasi dan tensor</td><td>Tensor tipe \((p,q)\) adalah anggota \(V^{\otimes p}\otimes V^{*\otimes q}\), yaitu representasi yang dibangun dari representasi dasar.</td><td><a href="#tensor">8</a>, <a href="#representasi">11</a></td></tr>
+<tr><td>Grup spin dan grup ortogonal</td><td>Penutup ganda \(\mathrm{Spin}(n)\to\mathrm{SO}(n)\) berinti \(\{\pm1\}\); spinor hidup "di atas" rotasi.</td><td><a href="#spinor">10</a></td></tr>
+<tr><td>Kuaternion dan rotasi ruang</td><td>\(v\mapsto qv\bar q\) untuk \(|q|=1\) adalah rotasi; \(q\) dan \(-q\) memberi rotasi yang sama.</td><td><a href="#kuaternion">9</a></td></tr>
+<tr><td>Geometri proyektif dan aljabar linear</td><td>\(\mathbb{RP}^n\) adalah himpunan garis melalui titik asal di \(\mathbb R^{n+1}\); \(\mathrm{PGL}=\mathrm{GL}/\text{skalar}\).</td><td><a href="#proyektif">5</a></td></tr>
+<tr><td>Metrik dan kelengkungan</td><td>\(g\mapsto\Gamma(g)\mapsto R(g)\) lewat koneksi Levi-Civita; kelengkungan adalah invarian lokal metrik.</td><td><a href="#modern">13</a></td></tr>
+<tr><td>Simetri dan hukum kekekalan</td><td>Teorema Noether: simetri kontinu dari aksi memberi kuantitas kekal, dengan syarat-syarat yang jelas.</td><td><a href="#invariansi">12</a></td></tr>
+</tbody></table></div>
+
+<aside class="side"><h4>Urutan baca</h4><p>Bab disusun dari prasyarat ke lanjutan. Kuaternion (Bab 9) sengaja mendahului spinor (Bab 10), karena \(\mathrm{SU}(2)\), grup kuaternion satuan, adalah jembatan konkret menuju penutup ganda. Grup Lie (Bab 7) mendahului tensor karena hukum transformasi tensor paling bersih dinyatakan lewat aksi grup.</p></aside>
+<aside class="side"><h4>Batas peta</h4><p>Peta ini memuat hubungan yang benar secara matematis, bukan semua hubungan yang ada. Garis yang tidak digambar bukan berarti tidak ada; garis yang digambar selalu bisa ditunjuk mekanismenya di salah satu bab.</p></aside>
+</div>
+</section>
+
+<section class="band chap" id="prasyarat">
+<div class="wrap prose">
+<h2>Bab 1. Prasyarat: himpunan, relasi, grup</h2>
+<p class="pre"><b>Prasyarat:</b> aljabar sekolah menengah, perkalian dan determinan matriks \(2\times2\). Bab ini menyiapkan bahasa minimal; struktur yang lebih kaya (ring, field, modul, aljabar) menyusul di Bab 6.</p>
+
+<div class="intu"><p><b class="lab">Intuisi.</b> Simetri adalah operasi yang bisa dilakukan, dibatalkan, dan disusun. Memutar persegi 90° lalu 90° lagi sama dengan memutar 180°; setiap putaran bisa dibatalkan; "tidak berbuat apa-apa" juga terhitung. Kumpulan semua operasi seperti itu, beserta cara menyusunnya, adalah sebuah <em>grup</em>.</p></div>
+
+<div class="def"><p><b class="lab">Definisi 1.1 (Relasi ekuivalensi).</b> Relasi \(\sim\) pada himpunan \(X\) adalah ekuivalensi bila refleksif (\(x\sim x\)), simetris (\(x\sim y\Rightarrow y\sim x\)), dan transitif (\(x\sim y,\ y\sim z\Rightarrow x\sim z\)). Kelas \([x]=\{y: y\sim x\}\) mempartisi \(X\); himpunan kelas ditulis \(X/{\sim}\) dan disebut <em>himpunan kuosien</em>.</p></div>
+
+<div class="def"><p><b class="lab">Definisi 1.2 (Grup).</b> Grup adalah himpunan \(G\) dengan operasi \(G\times G\to G,\ (a,b)\mapsto ab\) yang memenuhi: (i) asosiatif \((ab)c=a(bc)\); (ii) ada identitas \(e\) dengan \(ea=ae=a\); (iii) setiap \(a\) punya invers \(a^{-1}\) dengan \(aa^{-1}=a^{-1}a=e\). Grup disebut <em>abelian</em> bila \(ab=ba\) untuk semua \(a,b\).</p></div>
+
+<p><b>Contoh.</b> \((\mathbb Z,+)\); \((\mathbb R^{\times},\cdot)\); \(\mathrm{GL}(2,\mathbb R)\), matriks \(2\times2\) dengan determinan tak nol; grup dihedral \(D_4\) berorde 8, yaitu simetri persegi (4 rotasi, 4 pencerminan); \(\mathrm{Sym}(X)\), semua bijeksi \(X\to X\) dengan komposisi.</p>
+
+<div class="def"><p><b class="lab">Definisi 1.3 (Subgrup, homomorfisme).</b> \(H\subseteq G\) tak kosong adalah subgrup (\(H\le G\)) bila \(a,b\in H\Rightarrow ab^{-1}\in H\). Peta \(\varphi:G\to K\) adalah homomorfisme bila \(\varphi(ab)=\varphi(a)\varphi(b)\). Intinya \(\ker\varphi=\{g:\varphi(g)=e\}\); isomorfisme adalah homomorfisme bijektif, ditulis \(G\cong K\).</p></div>
+
+<div class="thm"><p><b class="lab">Proposisi 1.4.</b> <span class="st">Inti homomorfisme adalah subgrup normal: \(g(\ker\varphi)g^{-1}=\ker\varphi\) untuk semua \(g\in G\).</span></p></div>
+<div class="prf"><p><b class="lab">Bukti.</b> Jika \(\varphi(n)=e\) maka \(\varphi(gng^{-1})=\varphi(g)\,e\,\varphi(g)^{-1}=e\), jadi \(g(\ker\varphi)g^{-1}\subseteq\ker\varphi\). Mengganti \(g\) dengan \(g^{-1}\) memberi inklusi sebaliknya. Bahwa \(\ker\varphi\) subgrup: \(\varphi(ab^{-1})=\varphi(a)\varphi(b)^{-1}=e\).</p></div>
+
+<p><b>Contoh kunci.</b> \(\det:\mathrm{GL}(n,\mathbb R)\to\mathbb R^{\times}\) adalah homomorfisme karena \(\det(AB)=\det A\det B\). Intinya adalah \(\mathrm{SL}(n,\mathbb R)\), grup matriks berdeterminan 1. Ini contoh pertama dari pola yang akan terus muncul: sebuah invarian (determinan) memotong grup menjadi subgrup.</p>
+
+<h3>Koset dan teorema Lagrange</h3>
+<p><b>Derivasi.</b> Untuk \(H\le G\), definisikan \(a\sim b\iff a^{-1}b\in H\). Relasi ini ekuivalensi: refleksif karena \(e\in H\), simetris karena \((a^{-1}b)^{-1}=b^{-1}a\in H\), transitif karena \((a^{-1}b)(b^{-1}c)=a^{-1}c\in H\). Kelasnya adalah koset kiri \(aH\). Perhatikan bahwa ketiga aksioma grup dipakai tepat satu kali masing-masing; pola yang sama akan menjelaskan mengapa Klein menuntut <em>grup</em>, bukan sekadar himpunan transformasi.</p>
+<div class="thm"><p><b class="lab">Teorema 1.5 (Lagrange).</b> <span class="st">Jika \(G\) berhingga dan \(H\le G\), maka \(|H|\) membagi \(|G|\), dan \(|G|=[G:H]\,|H|\), dengan \([G:H]\) banyaknya koset.</span></p></div>
+<div class="prf"><p><b class="lab">Bukti.</b> Koset mempartisi \(G\), dan \(h\mapsto ah\) adalah bijeksi \(H\to aH\), sehingga semua koset berukuran \(|H|\).</p></div>
+
+<div class="ex"><p><b class="lab">Latihan 1</b></p><ol>
+<li>Tunjukkan bahwa matriks rotasi \(R(\theta)=\begin{psmallmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{psmallmatrix}\) membentuk grup, dengan \(R(\alpha)R(\beta)=R(\alpha+\beta)\).
+<details><summary>Solusi</summary><div><p>Kalikan: entri (1,1) adalah \(\cos\alpha\cos\beta-\sin\alpha\sin\beta=\cos(\alpha+\beta)\), entri (2,1) adalah \(\sin\alpha\cos\beta+\cos\alpha\sin\beta=\sin(\alpha+\beta)\), dan seterusnya. Identitas \(R(0)=I\), invers \(R(-\theta)\), asosiativitas diwarisi dari perkalian matriks. Grup ini abelian dan isomorfik dengan \(\mathbb R/2\pi\mathbb Z\).</p></div></details></li>
+<li>Apakah himpunan matriks \(2\times2\) berdeterminan 2 adalah subgrup \(\mathrm{GL}(2,\mathbb R)\)?
+<details><summary>Solusi</summary><div><p>Bukan. Tidak memuat \(I\) (determinan 1), dan tidak tertutup: \(\det(AB)=4\).</p></div></details></li>
+<li>Berapa banyak subgrup berorde 2 di \(D_4\)?
+<details><summary>Solusi</summary><div><p>Subgrup berorde 2 berbentuk \(\{e,g\}\) dengan \(g^2=e,\ g\neq e\). Di \(D_4\) ada lima unsur seperti itu: rotasi 180° dan empat pencerminan. Jadi ada lima subgrup berorde 2, konsisten dengan Lagrange (2 membagi 8).</p></div></details></li>
+<li>Buktikan \(\mathrm{SL}(n,\mathbb R)\) normal di \(\mathrm{GL}(n,\mathbb R)\) dan \(\mathrm{GL}(n,\mathbb R)/\mathrm{SL}(n,\mathbb R)\cong\mathbb R^{\times}\).
+<details><summary>Solusi</summary><div><p>Normal karena inti homomorfisme \(\det\) (Proposisi 1.4). Karena \(\det\) surjektif (ambil \(\mathrm{diag}(\lambda,1,\dots,1)\)), teorema isomorfisme pertama (Bab 6) memberi \(\mathrm{GL}/\mathrm{SL}\cong\mathbb R^{\times}\).</p></div></details></li>
+</ol></div>
+
+<aside class="side"><h4>Hubungan</h4><p>Setiap bab berikutnya memakai bahasa ini: aksi grup (Bab 2) adalah homomorfisme \(G\to\mathrm{Sym}(X)\); kelas orbit adalah kelas ekuivalensi; ruang homogen adalah himpunan koset \(G/H\).</p></aside>
+<aside class="side"><h4>Aplikasi</h4><p>Kristalografi (230 grup ruang), kimia (grup titik molekul menentukan spektrum getaran), kriptografi (grup titik kurva eliptik), kode koreksi galat.</p></aside>
+<aside class="side"><h4>Bacaan lanjut</h4><p>Dummit &amp; Foote, <i>Abstract Algebra</i>, bab 1–3. Armstrong, <i>Groups and Symmetry</i> (Springer, 1988), sangat geometris.</p></aside>
+</div>
+</section>

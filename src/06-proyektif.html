@@ -1,0 +1,131 @@
+
+<section class="band chap" id="proyektif">
+<div class="wrap prose">
+<h2>Bab 5. Geometri proyektif sebagai studi kasus utama</h2>
+<p class="pre"><b>Prasyarat:</b> Bab 2–4; aljabar linear: rank, kernel, hasil kali silang di \(\mathbb R^3\), nilai eigen.</p>
+
+<div class="intu"><p><b class="lab">Intuisi.</b> Seorang pelukis berdiri di depan rel kereta. Di kanvasnya, dua rel yang sejajar bertemu di cakrawala; bantalan rel yang sama panjang tampak memendek. Jarak, sudut, dan kesejajaran hilang. Yang bertahan: garis tetap garis, titik yang segaris tetap segaris, dan satu bilangan yang tersembunyi dari empat titik segaris, cross-ratio.</p></div>
+
+<h3>5.1 Koordinat homogen dan titik di tak hingga</h3>
+<div class="def"><p><b class="lab">Definisi 5.1 (Ruang proyektif).</b> \(\mathbb{RP}^n=(\mathbb R^{n+1}\setminus\{0\})/\sim\), dengan \(x\sim\lambda x\) untuk \(\lambda\neq0\). Kelas \(x=(x_0,\dots,x_n)\) ditulis \([x_0:\dots:x_n]\). Jadi titik di \(\mathbb{RP}^n\) adalah <em>garis melalui titik asal</em> di \(\mathbb R^{n+1}\).</p></div>
+<p>Di bidang proyektif, tulis titik sebagai \([x:y:w]\). Bila \(w\neq0\), titik itu sama dengan \([x/w:y/w:1]\), titik biasa \((x/w,y/w)\) di \(\mathbb R^2\). Bila \(w=0\), \([x:y:0]\) tidak punya padanan di \(\mathbb R^2\): ia adalah <em>titik di tak hingga</em> berarah \((x,y)\). Maka</p>
+\[\mathbb{RP}^2=\mathbb R^2\ \sqcup\ \underbrace{\{[x:y:0]\}}_{\cong\,\mathbb{RP}^1\ \text{(garis di tak hingga)}}.\]
+<p>Garis \(ax+by+cw=0\) ditulis dengan koordinat garis \(\ell=[a:b:c]\). Insidensi titik dan garis adalah satu persamaan simetris: \(\ell^{\mathsf T}x=0\).</p>
+<div class="thm"><p><b class="lab">Proposisi 5.2.</b> <span class="st">Garis melalui titik \(p,q\) adalah \(\ell=p\times q\); titik potong garis \(\ell,m\) adalah \(x=\ell\times m\).</span></p></div>
+<div class="prf"><p><b class="lab">Bukti.</b> \(p\cdot(p\times q)=q\cdot(p\times q)=0\), jadi \(p\times q\) adalah garis yang memuat keduanya; \(p\times q\neq0\) karena \(p,q\) bebas linear (titik berbeda). Argumen yang sama untuk titik potong.</p></div>
+<p><b>Contoh.</b> Garis sejajar \(y=0\) dan \(y=1\): \(\ell=(0,1,0)\), \(m=(0,1,-1)\), \(\ell\times m=(-1,0,0)\sim[1:0:0]\), titik di tak hingga berarah sumbu \(x\). Dua garis sejajar <em>berpotongan</em>, dan titik potongnya menyimpan arah bersama mereka.</p>
+
+<figure class="tafel wide" id="viz-homog">
+<h3>Tafel 5. Koordinat homogen dan titik di tak hingga</h3>
+<p class="cap">Kiri: satu titik \(\mathbb{RP}^1\) adalah satu garis melalui titik asal di bidang \((x,w)\). Kanan: transformasi proyektif membawa rel-rel sejajar ke garis yang bertemu di titik hilang, dan semua titik hilang terletak pada cakrawala, citra garis di tak hingga.</p>
+<div class="ctl">
+<label class="rng"><span>Sudut garis φ</span><input type="range" id="hg-phi" min="1" max="179" step="0.5" value="55"><output id="hg-phio">55°</output></label>
+<label class="rng"><span>Kemiringan p</span><input type="range" id="hg-p" min="0" max="1.5" step="0.01" value="0.6"><output id="hg-po">0.60</output></label>
+<label class="rng"><span>Arah rel α</span><input type="range" id="hg-a" min="-60" max="60" step="1" value="25"><output id="hg-ao">25°</output></label>
+</div>
+<div class="duo">
+<div><div class="cv lo"><canvas id="hg-c1" aria-label="Garis melalui titik asal memotong garis w=1"></canvas><span class="cvlab">bidang (x, w)</span></div><div class="ro" id="hg-r1"></div></div>
+<div><div class="cv lo"><canvas id="hg-c2" aria-label="Rel sejajar di bawah transformasi proyektif"></canvas><span class="cvlab">citra bidang tanah</span></div><div class="ro" id="hg-r2"></div></div>
+</div>
+<dl class="spec">
+<dt>Objek awal</dt><dd>Kiri: <span class="c-b">titik-titik biru</span> \(\lambda(\cos\varphi,\sin\varphi)\), satu kelas ekuivalen. Kanan: bidang tanah \(y\ge0\) dengan dua keluarga garis sejajar.</dd>
+<dt>Parameter</dt><dd>\(\varphi\); \(p\) dalam \(H=\begin{psmallmatrix}1&0&0\\0&1&0\\0&p&1\end{psmallmatrix}\); arah rel \(\alpha\).</dd>
+<dt>Hasil</dt><dd>Kiri: <span class="c-r">titik merah</span> \((\cot\varphi,1)\) di peta afin \(w=1\). Kanan: <span class="c-r">titik hilang merah</span> \(H(d_1,d_2,0)^{\mathsf T}=(d_1,d_2,pd_2)^{\mathsf T}\).</dd>
+<dt>Persamaan</dt><dd>\([x:w]\mapsto x/w\); cakrawala \(\ell'=H^{-\mathsf T}(0,0,1)^{\mathsf T}=(0,-p,1)^{\mathsf T}\), yaitu \(v=1/p\).</dd>
+<dt>Invarian</dt><dd><span class="c-y">Kuning</span>: kelas \([x:w]\) (setengah lingkaran arah) dan cakrawala tempat semua titik hilang berkumpul. Insidensi rel dengan titik hilangnya tetap.</dd>
+<dt>Yang berubah</dt><dd>Koordinat afin titik (melesat ke tak hingga saat \(\varphi\to0^\circ\) atau \(180^\circ\)); jarak antarrel; untuk \(p=0\) transformasi menjadi afin dan titik hilang kembali ke tak hingga.</dd>
+</dl>
+</figure>
+
+<h3>5.2 Transformasi proyektif</h3>
+<div class="def"><p><b class="lab">Definisi 5.3.</b> Transformasi proyektif \(\mathbb{RP}^n\to\mathbb{RP}^n\) adalah peta \([x]\mapsto[Hx]\) untuk \(H\in\mathrm{GL}(n+1,\mathbb R)\). Peta ini terdefinisi baik karena \(H(\lambda x)=\lambda Hx\), dan \(H,\lambda H\) memberi peta yang sama; grupnya \(\mathrm{PGL}(n+1,\mathbb R)\).</p></div>
+<p>Dalam koordinat afin bidang:</p>
+\[\begin{pmatrix}x'\\y'\\w'\end{pmatrix}=\begin{pmatrix}h_{11}&h_{12}&h_{13}\\h_{21}&h_{22}&h_{23}\\h_{31}&h_{32}&h_{33}\end{pmatrix}\begin{pmatrix}x\\y\\1\end{pmatrix},\qquad (x,y)\mapsto\left(\frac{x'}{w'},\frac{y'}{w'}\right).\]
+<p>Transformasi itu afin tepat bila \(h_{31}=h_{32}=0\), dan Euklides bila lagi blok kiri atas, setelah dibagi \(h_{33}\), ortogonal. Pembagian dengan \(w'\) adalah satu-satunya sumber ketaklinearan, dan sumber seluruh "perspektif".</p>
+<div class="thm"><p><b class="lab">Proposisi 5.4 (Garis bertransformasi kontragredien).</b> <span class="st">Bila titik bertransformasi \(x\mapsto Hx\), garis bertransformasi \(\ell\mapsto H^{-\mathsf T}\ell\), dan insidensi dipertahankan.</span></p></div>
+<div class="prf"><p><b class="lab">Bukti.</b> \((H^{-\mathsf T}\ell)^{\mathsf T}(Hx)=\ell^{\mathsf T}H^{-1}Hx=\ell^{\mathsf T}x\). Jadi \(\ell^{\mathsf T}x=0\iff\ell'^{\mathsf T}x'=0\). Perhatikan: inilah kali pertama kita melihat perbedaan "vektor" dan "kovektor" (Bab 8): titik dan garis bertransformasi dengan matriks yang berbeda.</p></div>
+
+<div class="thm"><p><b class="lab">Teorema 5.5 (Kerangka proyektif).</b> <span class="st">Diberikan empat titik \(p_1,\dots,p_4\) di \(\mathbb{RP}^2\) tanpa tiga yang segaris, dan empat titik \(q_1,\dots,q_4\) dengan sifat yang sama, ada tepat satu \([H]\in\mathrm{PGL}(3,\mathbb R)\) dengan \([Hp_i]=[q_i]\).</span></p></div>
+<div class="prf"><p><b class="lab">Bukti.</b> Cukup memetakan kerangka baku \(e_1,e_2,e_3,e_1+e_2+e_3\) ke \(p_i\). Karena \(p_1,p_2,p_3\) bebas linear, tulis \(p_4=\lambda_1p_1+\lambda_2p_2+\lambda_3p_3\); semua \(\lambda_i\neq0\) karena tiga titik mana pun tak segaris. Matriks dengan kolom \(\lambda_1p_1,\lambda_2p_2,\lambda_3p_3\) memetakan kerangka baku ke \(p_i\). Bila \(H\) dan \(H'\) keduanya bekerja, \(H^{-1}H'\) menetapkan kerangka baku sebagai titik proyektif, sehingga diagonal dan mempunyai \(e_1+e_2+e_3\) sebagai vektor eigen, jadi skalar.</p></div>
+<p>Hitung derajat kebebasan: \(3\times3-1=8\) parameter, empat titik kali dua koordinat, juga 8. Inilah dasar algoritme DLT (<i>direct linear transform</i>) untuk menghitung homografi dari empat korespondensi titik dalam visi komputer.</p>
+
+<h3>5.3 Kolinearitas, konkurensi, dan cross-ratio</h3>
+<div class="def"><p><b class="lab">Definisi 5.6 (Cross-ratio).</b> Untuk empat titik berbeda pada satu garis dengan koordinat afin \(a,b,c,d\),</p>
+\[(A,B;C,D)=\frac{(c-a)(d-b)}{(c-b)(d-a)}.\]
+<p>Dalam koordinat homogen garis, \(A=(a,1)^{\mathsf T}\) dan seterusnya, ini sama dengan \(\dfrac{\det[A\ C]\,\det[B\ D]}{\det[B\ C]\,\det[A\ D]}\).</p></div>
+<div class="thm"><p><b class="lab">Teorema 5.7.</b> <span class="st">Cross-ratio invarian di bawah \(\mathrm{PGL}(2,\mathbb R)\) yang bertindak pada \(\mathbb{RP}^1\), yaitu di bawah \(x\mapsto\frac{\alpha x+\beta}{\gamma x+\delta}\) dengan \(\alpha\delta-\beta\gamma\neq0\).</span></p></div>
+<div class="prf"><p><b class="lab">Bukti.</b> Pertama, bentuk determinan tidak bergantung pada wakil homogen: mengganti \(A\) dengan \(\mu A\) mengalikan satu faktor pembilang dan satu faktor penyebut dengan \(\mu\). Kedua, \(\det[HA\ HC]=\det H\det[A\ C]\), dan \(\det H\) muncul dua kali di pembilang dan dua kali di penyebut.</p></div>
+<p><b>Contoh hitungan.</b> \(A,B,C,D=0,1,2,3\): \((A,B;C,D)=\frac{2\cdot2}{1\cdot3}=\frac43\). Terapkan \(x\mapsto\frac1{x+1}\): titiknya menjadi \(1,\tfrac12,\tfrac13,\tfrac14\), dan \(\frac{(\frac13-1)(\frac14-\frac12)}{(\frac13-\frac12)(\frac14-1)}=\frac{1/6}{1/8}=\frac43\). Jarak-jaraknya berubah semua; cross-ratio tidak.</p>
+<p>Ke-24 urutan empat titik hanya memberi enam nilai: \(\lambda,\ 1/\lambda,\ 1-\lambda,\ 1/(1-\lambda),\ (\lambda-1)/\lambda,\ \lambda/(\lambda-1)\). Nilai \(-1\) disebut konfigurasi <em>harmonik</em>.</p>
+
+<figure class="tafel wide" id="viz-cross">
+<h3>Tafel 6. Perspektivitas mempertahankan cross-ratio</h3>
+<p class="cap">Seret titik \(A,B,C,D\) di garis bawah atau pusat proyeksi \(O\). Putar garis sasaran. Jarak dan rasio sederhana berubah; cross-ratio tidak.</p>
+<div class="ctl"><label class="rng"><span>Sudut garis sasaran</span><input type="range" id="cr-a" min="-55" max="55" step="1" value="18"><output id="cr-ao">18°</output></label></div>
+<div class="cv drag"><canvas id="cr-cv" aria-label="Empat titik pada sebuah garis diproyeksikan dari pusat O ke garis lain"></canvas></div>
+<div class="grid2 ro" id="cr-ro"></div>
+<dl class="spec">
+<dt>Objek awal</dt><dd><span class="c-b">Biru</span>: \(A,B,C,D\) pada \(\ell_1:y=0\).</dd>
+<dt>Parameter</dt><dd>Posisi keempat titik, pusat \(O\), sudut garis sasaran \(\ell_2\) yang melalui \((0,1.1)\).</dd>
+<dt>Hasil</dt><dd><span class="c-r">Merah</span>: \(A',\dots,D'\), perpotongan sinar \(OA,\dots,OD\) dengan \(\ell_2\).</dd>
+<dt>Persamaan</dt><dd>\((A,B;C,D)=\frac{(c-a)(d-b)}{(c-b)(d-a)}\), dihitung dengan koordinat bertanda di sepanjang masing-masing garis.</dd>
+<dt>Invarian</dt><dd><span class="c-y">Kuning</span>: cross-ratio, sama di kedua garis sampai pembulatan.</dd>
+<dt>Yang berubah</dt><dd>Jarak \(|AD|\), rasio sederhana \(AB/BC\), bahkan urutan titik bila sebuah sinar sejajar \(\ell_2\) (citranya lewat titik di tak hingga).</dd>
+</dl>
+</figure>
+
+<h3>5.4 Dualitas dan struktur insidensi</h3>
+<div class="thm"><p><b class="lab">Teorema 5.8 (Prinsip dualitas).</b> <span class="st">Di bidang proyektif, setiap pernyataan benar tentang titik, garis, dan insidensi tetap benar bila "titik" dan "garis" ditukar, serta "terletak pada" dan "melalui" ditukar.</span></p></div>
+<div class="prf"><p><b class="lab">Bukti.</b> Insidensi \(\ell^{\mathsf T}x=0\) simetris dalam \(\ell\) dan \(x\). Peta \([v]\mapsto[v]\) dari titik ke garis (polaritas terhadap \(I\)) mengubah setiap konfigurasi menjadi konfigurasi dual dengan pola insidensi yang sama.</p></div>
+<p>Contoh: teorema Pascal (enam titik pada konik; tiga titik potong sisi-sisi berhadapan heksagon segaris) berdual dengan teorema Brianchon (heksagon yang menyinggung konik; tiga diagonal utamanya konkuren).</p>
+<div class="def"><p><b class="lab">Definisi 5.9 (Bidang proyektif abstrak).</b> Struktur insidensi titik-garis dengan (i) dua titik berbeda terletak pada tepat satu garis; (ii) dua garis berbeda bertemu di tepat satu titik; (iii) ada empat titik yang tiga mana pun tidak segaris.</p></div>
+<p>Contoh terkecil: bidang Fano, 7 titik dan 7 garis, yaitu \(\mathbb P^2(\mathbb F_2)\). Teorema Desargues berlaku tepat bila bidang itu dapat dikoordinatkan oleh sebuah gelanggang pembagian; teorema Pappus berlaku tepat bila gelanggang itu komutatif, yaitu sebuah field (Hilbert; Hessenberg: Pappus mengakibatkan Desargues). Ada bidang proyektif non-Desargues, misalnya bidang Moulton. Jadi aksioma insidensi saja tidak memaksa adanya koordinat; aljabar masuk tepat lewat teorema-teorema konfigurasi.</p>
+
+<h3>5.5 Konik dan kuadrik</h3>
+<p>Konik adalah \(\{x: x^{\mathsf T}Cx=0\}\) dengan \(C\) simetris \(3\times3\) tak singular. Bila \(x'=Hx\), maka \(x=H^{-1}x'\) dan</p>
+\[x'^{\mathsf T}\,\underbrace{H^{-\mathsf T}CH^{-1}}_{C'}\,x'=0 .\]
+<p>Menurut hukum inersia Sylvester, \(C\) dan \(C'\) bersignatur sama. Atas \(\mathbb R\), konik tak merosot dengan titik riil (signatur \((2,1)\) atau \((1,2)\)) <em>semuanya</em> ekuivalen secara proyektif. Pembedaan elips, parabola, hiperbola bersifat afin: konik memotong garis di tak hingga di 0, 1, atau 2 titik. Untuk \(C\) konik, garis singgung di titik \(x\) pada konik adalah \(Cx\), dan secara umum \(x\mapsto Cx\) adalah polaritas kutub-polar.</p>
+
+<figure class="tafel wide" id="viz-conic">
+<h3>Tafel 7. Satu lingkaran, tiga konik</h3>
+<p class="cap">Transformasi \(H\) mengirim garis kuning \(1+px=0\) ke tak hingga. Bila garis itu tidak menyentuh lingkaran, citranya elips; menyinggung, parabola; memotong di dua titik, hiperbola.</p>
+<div class="ctl"><label class="rng"><span>Parameter p</span><input type="range" id="cn-p" min="0" max="2" step="0.01" value="0.6"><output id="cn-po">0.60</output></label>
+<button class="btn" type="button" id="cn-1">Tepat parabola (p = 1)</button></div>
+<div class="duo">
+<div class="cv lo"><canvas id="cn-c1" aria-label="Lingkaran satuan dan garis yang akan dikirim ke tak hingga"></canvas><span class="cvlab">sebelum</span></div>
+<div class="cv lo"><canvas id="cn-c2" aria-label="Citra lingkaran: elips, parabola, atau hiperbola"></canvas><span class="cvlab">sesudah</span></div>
+</div>
+<div class="grid2 ro" id="cn-ro"></div>
+<dl class="spec">
+<dt>Objek awal</dt><dd><span class="c-b">Lingkaran biru</span> \(x^2+y^2=1\), matriks \(C=\mathrm{diag}(1,1,-1)\).</dd>
+<dt>Parameter</dt><dd>\(p\) dalam \(H=\begin{psmallmatrix}1&0&0\\0&1&0\\p&0&1\end{psmallmatrix}\): \((x,y)\mapsto\big(\tfrac{x}{1+px},\tfrac{y}{1+px}\big)\).</dd>
+<dt>Hasil</dt><dd><span class="c-r">Konik merah</span> \(C'=H^{-\mathsf T}CH^{-1}=\begin{psmallmatrix}1-p^2&0&p\\0&1&0\\p&0&-1\end{psmallmatrix}\), yaitu \((1-p^2)u^2+v^2+2pu-1=0\).</dd>
+<dt>Persamaan</dt><dd>Jenis afin dari tanda \(\det\begin{psmallmatrix}1-p^2&0\\0&1\end{psmallmatrix}=1-p^2\): positif elips, nol parabola, negatif hiperbola.</dd>
+<dt>Invarian</dt><dd><span class="c-y">Kuning</span>: signatur \(C'\) tetap \((2,1)\), jadi "menjadi konik tak merosot" bertahan; titik potong lingkaran dengan garis kuning menjadi titik di tak hingga, yaitu arah asimtot.</dd>
+<dt>Yang berubah</dt><dd>Jenis afin konik, keterbatasan, jumlah komponen di \(\mathbb R^2\).</dd>
+</dl>
+</figure>
+
+<h3>5.6 Teorema fundamental geometri proyektif</h3>
+<div class="thm"><p><b class="lab">Teorema 5.10.</b> <span class="st">Misalkan \(n\ge2\). Setiap bijeksi \(f:\mathbb{RP}^n\to\mathbb{RP}^n\) yang memetakan tiga titik segaris ke tiga titik segaris adalah transformasi proyektif, \(f\in\mathrm{PGL}(n+1,\mathbb R)\).</span></p></div>
+<p><b>Asumsi dan cakupan.</b> Syarat \(n\ge2\) esensial: di \(\mathbb{RP}^1\) semua titik segaris, sehingga setiap bijeksi memenuhi hipotesis. Atas field umum \(\mathbb K\), kesimpulannya: \(f\) diinduksi oleh peta <em>semilinear</em> \(v\mapsto A\sigma(v)\), dengan \(\sigma\) automorfisme field; grupnya \(\mathrm{P\Gamma L}(n+1,\mathbb K)\). Atas \(\mathbb R\), satu-satunya automorfisme field adalah identitas (ia mempertahankan kuadrat, maka urutan, maka kontinu), sehingga peta semilinear menjadi linear. Atas \(\mathbb C\), konjugasi kompleks memberi kolineasi yang <em>bukan</em> proyektif.</p>
+<div class="prf"><p><b class="lab">Sketsa bukti.</b> Normalisasi \(f\) dengan unsur PGL sehingga \(f\) menetapkan sebuah kerangka proyektif (Teorema 5.5). Konstruksi von Staudt menyatakan penjumlahan dan perkalian koordinat pada satu garis lewat titik potong garis-garis bantu; karena \(f\) mempertahankan insidensi, \(f\) mempertahankan operasi itu, jadi bertindak sebagai automorfisme field pada setiap garis koordinat. Atas \(\mathbb R\) automorfisme itu identitas. Uraian lengkap: Artin, <i>Geometric Algebra</i> (1957), bab II; Berger, <i>Geometry I</i>, §5.4.</p></div>
+
+<div class="ex"><p><b class="lab">Latihan 5</b></p><ol>
+<li>Cari titik potong \(x+y=2\) dan \(x-y=0\) dengan hasil kali silang.
+<details><summary>Solusi</summary><div><p>\(\ell=(1,1,-2)\), \(m=(1,-1,0)\). \(\ell\times m=(1\cdot0-(-2)(-1),\ (-2)(1)-1\cdot0,\ 1\cdot(-1)-1\cdot1)=(-2,-2,-2)\sim[1:1:1]\), titik \((1,1)\).</p></div></details></li>
+<li>Tunjukkan \(x=0\) dan \(x=1\) bertemu di tak hingga.
+<details><summary>Solusi</summary><div><p>\((1,0,0)\times(1,0,-1)=(0,1,0)\): titik di tak hingga berarah sumbu \(y\).</p></div></details></li>
+<li>Jenis apakah citra lingkaran satuan di bawah \((x,y)\mapsto\big(\frac{x}{1+2x},\frac{y}{1+2x}\big)\)?
+<details><summary>Solusi</summary><div><p>\(p=2\): \(1-p^2=-3\lt0\), hiperbola. Secara geometris, garis \(x=-\tfrac12\) memotong lingkaran di dua titik.</p></div></details></li>
+<li>Buktikan: transformasi proyektif bidang yang memetakan garis di tak hingga ke dirinya sendiri adalah afin.
+<details><summary>Solusi</summary><div><p>Garis bertransformasi lewat \(H^{-\mathsf T}\). Syarat \(H^{-\mathsf T}(0,0,1)^{\mathsf T}=\mu(0,0,1)^{\mathsf T}\) setara dengan \(H^{\mathsf T}(0,0,1)^{\mathsf T}=\mu^{-1}(0,0,1)^{\mathsf T}\), yaitu baris ketiga \(H\) adalah \((0,0,\mu^{-1})\). Jadi \(h_{31}=h_{32}=0\).</p></div></details></li>
+<li>Periksa dengan Tafel 6: letakkan \(D\) sehingga \((A,B;C,D)=-1\), lalu ubah sudut dan pusat. Apa yang terjadi?
+<details><summary>Solusi</summary><div><p>Nilai \(-1\) bertahan di garis mana pun: konfigurasi harmonik adalah invarian proyektif. Bila \(A,B,C\) di \(0,1,2\), harmonik tercapai di \(D\) dengan \(\frac{2(d-1)}{1\cdot d}=-1\), yaitu \(d=\tfrac23\).</p></div></details></li>
+</ol></div>
+
+<aside class="side"><h4>Hubungan</h4><p>Teorema 5.4 memperkenalkan dualitas vektor/kovektor yang menjadi inti Bab 8. Geometri Cayley–Klein (Bab 4) adalah geometri proyektif yang diperkaya kuadrik. Bidang proyektif kompleks \(\mathbb{CP}^1\) adalah bola Riemann, tempat \(\mathrm{PSL}(2,\mathbb C)\cong\mathrm{SO}^+(1,3)\) bertindak (Bab 10).</p></aside>
+<aside class="side"><h4>Aplikasi</h4><p>Kamera lubang jarum \(P=K[R\,|\,t]\) memetakan \(\mathbb P^3\to\mathbb P^2\); panorama dan realitas tertambah memakai homografi; perspektif Renaisans; kurva eliptik dalam kriptografi didefinisikan di \(\mathbb P^2\).</p></aside>
+<aside class="side"><h4>Bacaan lanjut</h4><p>Richter-Gebert 2011; Coxeter, <i>Projective Geometry</i> (2nd ed., 1987); Hartley &amp; Zisserman, <i>Multiple View Geometry in Computer Vision</i> (2nd ed., 2004).</p></aside>
+</div>
+</section>

@@ -1,0 +1,106 @@
+
+<section class="band chap" id="modern">
+<div class="wrap prose">
+<h2>Bab 13. Struktur geometris melampaui Erlangen</h2>
+<p class="pre"><b>Prasyarat:</b> Bab 7 (grup Lie), Bab 8 (tensor, bentuk diferensial), Bab 12. Manifold: ruang yang secara lokal tampak seperti \(\mathbb R^n\), dengan peta koordinat yang transisinya mulus.</p>
+<div class="intu"><p><b class="lab">Intuisi.</b> Program Erlangen bekerja paling baik untuk ruang yang "sama di mana-mana": grupnya memindahkan titik mana pun ke titik mana pun. Permukaan bumi yang bergunung tidak demikian; tidak ada simetri global. Geometri modern mengganti simetri global dengan aturan lokal: di setiap titik kita punya model Klein yang kecil, dan <em>kelengkungan</em> mengukur seberapa jauh model-model kecil itu gagal tersambung rapi.</p></div>
+<aside class="side"><h4>Catatan historis</h4><p>Riemann (1854) mendahului Klein dan bekerja secara lokal. Christoffel (1869) serta Ricci dan Levi-Civita (1900) membangun kalkulus tensor; Levi-Civita (1917) memperkenalkan transpor sejajar; Weyl (1918, 1929) gagasan gauge; Cartan (1920-an) "ruang tergeneralisasi"; Ehresmann (1950) koneksi pada fiber bundle; Yang dan Mills (1954) teori gauge non-abelian; Wu dan Yang (1975) kamus gauge–bundle. Semua ini bukan hasil Program Erlangen, walau Cartan secara sadar memperluasnya.</p></aside>
+
+<h3>13.1 Dari geometri Klein ke geometri Cartan</h3>
+<p>Geometri Klein adalah pasangan \((G,H)\) dengan ruang \(G/H\). Geometri Cartan bermodel \((G,H)\) pada manifold \(M\) adalah \(H\)-bundle utama \(P\to M\) dengan 1-form bernilai \(\mathfrak g\), \(\omega\), yang di setiap titik mengidentifikasi ruang singgung \(P\) dengan \(\mathfrak g\). Kelengkungannya \(\Omega=d\omega+\tfrac12[\omega,\omega]\); \(\Omega=0\) tepat bila \(M\) secara lokal adalah \(G/H\). Geometri Riemann adalah geometri Cartan bermodel \((\mathrm E(n),\mathrm O(n))\): di setiap titik, ruang singgung tampak seperti ruang Euklides, dan kelengkungan Riemann mengukur penyimpangannya (Sharpe 1997). Dengan cara ini Erlangen dan Riemann menyatu: Klein memberi model, Riemann memberi cara melengkungkannya.</p>
+
+<h3>13.2 Fiber bundle</h3>
+<div class="def"><p><b class="lab">Definisi 13.1.</b> Fiber bundle \((E,B,\pi,F)\): peta mulus surjektif \(\pi:E\to B\) dengan trivialisasi lokal \(\pi^{-1}(U)\cong U\times F\). Pada irisan \(U\cap V\), dua trivialisasi berbeda oleh fungsi transisi \(g_{UV}:U\cap V\to G\) bernilai di <em>grup struktur</em> \(G\), dengan kosiklus \(g_{UV}g_{VW}=g_{UW}\).</p></div>
+<ul>
+<li><b>Bundle vektor:</b> fiber ruang vektor \(\mathbb R^k\), grup struktur \(\mathrm{GL}(k)\). Seksi \(s:B\to E\) dengan \(\pi\circ s=\mathrm{id}\) adalah "medan".</li>
+<li><b>Bundle utama</b> \(P\to B\): fiber adalah \(G\) itu sendiri, dengan aksi kanan bebas. Dari \(P\) dan representasi \(V\) dibentuk bundle terasosiasi \(P\times_GV\).</li>
+<li><b>Bundle singgung</b> \(TM\) (fiber \(T_xM\)) dan <b>kotangen</b> \(T^*M\). Bundle bingkai \(FM\) adalah \(\mathrm{GL}(n)\)-bundle utama, dan \(TM=FM\times_{\mathrm{GL}(n)}\mathbb R^n\). Ruang fase mekanika adalah \(T^*M\), dengan 1-form kanonik \(\theta=p_i\,dq^i\) dan bentuk simplektik \(d\theta=dp_i\wedge dq^i\).</li>
+<li><b>Contoh tak trivial:</b> pita Möbius (bundle garis di atas \(S^1\), transisi \(-1\)); fibrasi Hopf \(S^1\to S^3\to S^2\).</li>
+</ul>
+
+<h3>13.3 Koneksi, turunan kovarian, kelengkungan, holonomi</h3>
+<p>Fiber di titik berbeda adalah ruang berbeda; tidak ada cara kanonik membandingkan vektor di \(x\) dengan vektor di \(y\). <b>Koneksi</b> adalah aturan tambahan untuk itu: setara dengan transpor sejajar sepanjang kurva, distribusi horizontal, atau turunan kovarian \(\nabla:\Gamma(E)\to\Gamma(T^*M\otimes E)\) dengan aturan Leibniz \(\nabla(fs)=df\otimes s+f\nabla s\).</p>
+<p>Dalam trivialisasi lokal, \(\nabla=d+A\), dengan \(A\) matriks 1-form bernilai di \(\mathfrak g\). Di bawah pergantian trivialisasi \(s\mapsto gs\), syarat \(\nabla(gs)=g\nabla s\) memaksa</p>
+\[A\ \mapsto\ gAg^{-1}-(dg)g^{-1},\qquad F=dA+A\wedge A\ \mapsto\ gFg^{-1}.\]
+<p>Potensial \(A\) bertransformasi secara afin (tidak tensorial), sedangkan kelengkungan \(F\) bertransformasi secara kovarian. Identitas Bianchi: \(dF+[A,F]=0\). Untuk bundle singgung dengan koneksi Levi-Civita, satu-satunya koneksi bebas torsi yang kompatibel dengan metrik (teorema fundamental geometri Riemann), \(A\) adalah simbol Christoffel dan \(F\) tensor Riemann.</p>
+<div class="def"><p><b class="lab">Definisi 13.2 (Holonomi).</b> Transpor sejajar mengelilingi lingkar tertutup di \(x\) adalah automorfisme fiber \(E_x\). Semua automorfisme itu membentuk grup holonomi \(\mathrm{Hol}_x(\nabla)\subseteq G\).</p></div>
+<p>Teorema Ambrose–Singer: aljabar Lie holonomi dibangkitkan oleh nilai kelengkungan (yang ditranspor). Klasifikasi Berger (1955): holonomi manifold Riemann terhubung sederhana, tak tereduksi, dan bukan simetris adalah salah satu dari \(\mathrm{SO}(n)\), \(\mathrm U(m)\), \(\mathrm{SU}(m)\), \(\mathrm{Sp}(m)\mathrm{Sp}(1)\), \(\mathrm{Sp}(m)\), \(G_2\) (\(n=7\)), atau \(\mathrm{Spin}(7)\) (\(n=8\)). Prinsip holonomi: medan tensor yang sejajar berkorespondensi dengan tensor yang invarian di bawah grup holonomi, versi lokal dari prinsip Klein.</p>
+
+<p><b>Derivasi holonomi pada bola satuan.</b> Pada lintang dengan kolatitude \(\theta_0\), gunakan bingkai ortonormal \(e_\theta,e_\varphi\). Dari \(\partial_\varphi e_\theta=\cos\theta\,e_\varphi\) dan bagian singgung \(\partial_\varphi e_\varphi\) yang sama dengan \(-\cos\theta\,e_\theta\), vektor \(V=\cos\psi\,e_\theta+\sin\psi\,e_\varphi\) sejajar tepat bila</p>
+\[\frac{d\psi}{d\varphi}=-\cos\theta_0\quad\Longrightarrow\quad\psi(2\pi)-\psi(0)=-2\pi\cos\theta_0\equiv2\pi(1-\cos\theta_0)\pmod{2\pi}.\]
+<p>Bingkai kembali ke dirinya, jadi vektor berotasi sebesar \(2\pi(1-\cos\theta_0)\), yaitu luas tudung kutub yang dilingkari. Di khatulistiwa (\(\theta_0=\pi/2\)), lintasannya geodesik dan holonominya nol.</p>
+
+<figure class="tafel wide" id="viz-bundle">
+<h3>Tafel 14. Fiber bundle dan koneksi</h3>
+<p class="cap">Mode pertama: bundle singgung bola dengan koneksi Levi-Civita; vektor ditranspor sejajar sepanjang lintang dan kembali terputar. Mode kedua: dua bundle garis di atas lingkaran, silinder trivial dan pita Möbius.</p>
+<div class="ctl">
+<div class="seg" id="bd-mode" role="group" aria-label="Mode"><button class="btn" type="button" data-m="hol" aria-pressed="true">holonomi pada bola</button><button class="btn" type="button" data-m="mob" aria-pressed="false">silinder dan Möbius</button></div>
+</div>
+<div class="ctl" id="bd-hc">
+<label class="rng"><span>kolatitude θ₀</span><input type="range" id="bd-t0" min="10" max="170" step="1" value="55"><output></output></label>
+<label class="rng"><span>transpor φ</span><input type="range" id="bd-ph" min="0" max="360" step="1" value="360"><output></output></label>
+</div>
+<div class="ctl" id="bd-mc" hidden>
+<div class="seg" role="group" aria-label="Jenis bundle"><button class="btn" type="button" data-b="mob" aria-pressed="true">Möbius</button><button class="btn" type="button" data-b="cyl" aria-pressed="false">silinder</button></div>
+<label class="rng"><span>nilai seksi s₀</span><input type="range" id="bd-s0" min="0.05" max="0.38" step="0.01" value="0.25"><output></output></label>
+</div>
+<div class="cv drag"><canvas id="bd-cv" aria-label="Bundle di atas bola atau lingkaran"></canvas></div>
+<div class="grid2 ro" id="bd-ro"></div>
+<dl class="spec">
+<dt>Objek awal</dt><dd>Holonomi: <span class="c-b">vektor biru</span> \(e_\theta\) di \(\varphi=0\). Möbius: titik awal seksi di fiber atas \(\varphi=0\).</dd>
+<dt>Parameter</dt><dd>\(\theta_0\) dan sudut transpor \(\varphi\); atau jenis bundle dan nilai awal seksi \(s_0\). Seret kanvas untuk memutar kamera.</dd>
+<dt>Hasil</dt><dd><span class="c-r">Merah</span>: vektor setelah ditranspor; atau titik akhir seksi setelah satu putaran.</dd>
+<dt>Persamaan</dt><dd>\(\psi(\varphi)=-\varphi\cos\theta_0\); holonomi \(=2\pi(1-\cos\theta_0)=\iint_{\text{tudung}}K\,dA\). Möbius: transisi \(g=-1\), \(s(2\pi)=-s_0\).</dd>
+<dt>Invarian</dt><dd><span class="c-y">Kuning</span>: panjang vektor dan sudutnya terhadap arah lintasan pada geodesik; seksi nol; kelas topologis bundle (silinder tetap trivial, Möbius tetap tak trivial).</dd>
+<dt>Yang berubah</dt><dd>Arah vektor relatif terhadap bingkai koordinat; apakah seksi tanpa nol dapat menutup.</dd>
+</dl>
+</figure>
+
+<h3>13.4 Metrik, kelengkungan, geodesik</h3>
+<p>Geodesik adalah titik kritis panjang: \(\ddot x^k+\Gamma^k_{ij}\dot x^i\dot x^j=0\). Persamaan Jacobi \(\frac{D^2J}{dt^2}+R(J,\dot\gamma)\dot\gamma=0\) menunjukkan kelengkungan mengendalikan menyebar atau menyatunya geodesik yang berdekatan: positif menyatukan, negatif menyebarkan. <b>Theorema Egregium</b> (Gauss 1827): kelengkungan Gauss \(K\) permukaan hanya bergantung pada metrik, jadi invarian di bawah isometri lokal; peta datar dunia tanpa distorsi mustahil karena \(K_{\text{bola}}\neq0=K_{\text{bidang}}\).</p>
+<p><b>Derivasi terpadu.</b> Untuk metrik \(ds^2=dr^2+f(r)^2d\varphi^2\), berlaku \(K=-f''/f\). Bola satuan \(f=\sin r\): \(K=1\). Bidang \(f=r\): \(K=0\). Bidang hiperbolik \(f=\sinh r\): \(K=-1\). Tiga geometri klasik adalah tiga solusi satu persamaan.</p>
+<div class="thm"><p><b class="lab">Teorema 13.3 (Gauss–Bonnet).</b> <span class="st">Untuk daerah kompak \(D\) pada permukaan, dengan batas mulus sepotong-sepotong dan sudut luar \(\epsilon_i\), \(\iint_DK\,dA+\int_{\partial D}k_g\,ds+\sum_i\epsilon_i=2\pi\chi(D)\). Untuk segitiga geodesik: \(\alpha+\beta+\gamma-\pi=\iint_TK\,dA\). Untuk permukaan tertutup: \(\iint_MK\,dA=2\pi\chi(M)\).</span></p></div>
+
+<figure class="tafel wide" id="viz-curv">
+<h3>Tafel 15. Metrik, kelengkungan, dan geodesik: segitiga di tiga dunia</h3>
+<p class="cap">Seret ketiga titik sudut. Sisi-sisinya adalah geodesik dari metrik yang dipilih. Sudut dihitung dari arah singgung geodesik; luas dihitung terpisah dari panjang sisi (rumus L'Huilier), sehingga persamaan Gauss–Bonnet di bawah adalah pemeriksaan sungguhan, bukan definisi.</p>
+<div class="ctl"><div class="seg" id="cu-k" role="group" aria-label="Kelengkungan"><button class="btn" type="button" data-k="1" aria-pressed="true">K = +1 bola</button><button class="btn" type="button" data-k="0" aria-pressed="false">K = 0 bidang</button><button class="btn" type="button" data-k="-1" aria-pressed="false">K = −1 cakram Poincaré</button></div></div>
+<div class="cv drag"><canvas id="cu-cv" aria-label="Segitiga geodesik dengan titik sudut yang dapat diseret"></canvas></div>
+<div class="grid2 ro" id="cu-ro"></div>
+<dl class="spec">
+<dt>Objek awal</dt><dd><span class="c-b">Titik biru</span> \(A,B,C\).</dd>
+<dt>Parameter</dt><dd>Posisi titik dan metrik: \(ds^2=d\theta^2+\sin^2\theta\,d\varphi^2\), \(dx^2+dy^2\), atau \(\frac{4(dx^2+dy^2)}{(1-x^2-y^2)^2}\).</dd>
+<dt>Hasil</dt><dd><span class="c-r">Sisi merah</span>: busur lingkaran besar, ruas garis, atau busur yang tegak lurus batas cakram.</dd>
+<dt>Persamaan</dt><dd>\(\alpha+\beta+\gamma-\pi=K\cdot\text{Luas}\); sudut di \(A\) dihitung dengan memindahkan \(A\) ke titik asal lewat isometri \(z\mapsto\frac{z-a}{1-\bar az}\) (untuk \(K=-1\)).</dd>
+<dt>Invarian</dt><dd><span class="c-y">Kuning</span>: \(K\) (konstan, invarian isometri) dan kesamaan \(\Sigma-\pi=K\cdot\text{Luas}\) untuk segitiga apa pun.</dd>
+<dt>Yang berubah</dt><dd>Sudut, panjang sisi, luas; tanda kelebihan sudut mengikuti tanda \(K\).</dd>
+</dl>
+</figure>
+
+<h3>13.5 Teori gauge</h3>
+<p>Kamus Wu–Yang: medan materi = seksi bundle vektor terasosiasi; potensial gauge = koneksi \(A\); kuat medan = kelengkungan \(F\); transformasi gauge = pergantian trivialisasi. Elektromagnetisme adalah teori \(\mathrm U(1)\): \(F=dA\), persamaan Maxwell \(dF=0\) dan \(d{\star}F={\star}J\) (dalam satuan yang sesuai). Fase Aharonov–Bohm \(\exp\!\big(\frac{iq}{\hbar}\oint A\big)\) adalah holonomi, teramati walau \(F=0\) di sepanjang lintasan partikel (1959). Teori Yang–Mills memakai \(\mathrm{SU}(N)\), dengan aksi sebanding \(\int\operatorname{tr}(F\wedge{\star}F)\). Model Standar memakai \(\mathrm{SU}(3)\times\mathrm{SU}(2)\times\mathrm U(1)\), secara global mungkin dibagi subgrup berhingga.</p>
+
+<h3>13.6 Aljabar luar, kohomologi, invarian topologis</h3>
+<p>\(\Lambda^kV\) berdimensi \(\binom nk\). Kohomologi de Rham \(H^k(M)=\ker d/\operatorname{im}d\): form tertutup modulo form eksak. Teorema de Rham menyatakan \(H^k(M)\) isomorfik dengan kohomologi singular berkoefisien riil, jadi invarian topologis walau didefinisikan dengan kalkulus.</p>
+<p><b>Contoh.</b> Di \(\mathbb R^2\setminus\{0\}\), \(\omega=\frac{x\,dy-y\,dx}{x^2+y^2}\) tertutup (\(d\omega=0\)) tetapi \(\oint_{S^1}\omega=2\pi\neq0\), jadi tidak eksak: \(H^1\cong\mathbb R\), yang mendeteksi "lubang". Bilangan Betti \(b_k=\dim H^k\) dan \(\chi=\sum(-1)^kb_k\): \(S^2\) punya \((1,0,1)\), \(\chi=2\); torus \((1,2,1)\), \(\chi=0\).</p>
+<p><b>Kelas karakteristik</b> menghubungkan kelengkungan dan topologi: untuk bundle \(\mathrm U(1)\) di atas \(S^2\), \(\frac1{2\pi}\int_{S^2}F\in\mathbb Z\) (bilangan Chern; kuantisasi monopol Dirac, 1931). Gauss–Bonnet adalah kasus kelas Euler: \(\frac1{2\pi}\iint K\,dA=\chi\). Kelengkungan lokal yang bisa diubah sesuka hati, bila diintegralkan, menghasilkan bilangan bulat yang hanya bergantung pada topologi.</p>
+
+<div class="ex"><p><b class="lab">Latihan 13</b></p><ol>
+<li>Hitung holonomi lintang \(\theta_0=60^\circ\) dan periksa di Tafel 14.
+<details><summary>Solusi</summary><div><p>\(2\pi(1-\cos60^\circ)=\pi\): vektor kembali menunjuk arah berlawanan.</p></div></details></li>
+<li>Periksa Gauss–Bonnet untuk bola berjari-jari \(a\).
+<details><summary>Solusi</summary><div><p>\(K=1/a^2\), luas \(4\pi a^2\), jadi \(\iint K\,dA=4\pi=2\pi\cdot2\), dan \(\chi(S^2)=2\). Hasilnya tidak bergantung pada \(a\).</p></div></details></li>
+<li>Tunjukkan \(\omega=\frac{x\,dy-y\,dx}{x^2+y^2}\) tertutup.
+<details><summary>Solusi</summary><div><p>\(d\omega=\Big[\partial_x\frac{x}{x^2+y^2}+\partial_y\frac{y}{x^2+y^2}\Big]dx\wedge dy=\frac{(y^2-x^2)+(x^2-y^2)}{(x^2+y^2)^2}\,dx\wedge dy=0\).</p></div></details></li>
+<li>Dengan \(K=-f''/f\), periksa kelengkungan metrik \(dr^2+\sinh^2r\,d\varphi^2\).
+<details><summary>Solusi</summary><div><p>\(f=\sinh r\), \(f''=\sinh r\), \(K=-1\).</p></div></details></li>
+<li>Buktikan pita Möbius tidak punya seksi yang tak pernah nol.
+<details><summary>Solusi</summary><div><p>Seksi kontinu dapat ditulis sebagai fungsi kontinu \(s:[0,2\pi]\to\mathbb R\) dengan \(s(2\pi)=-s(0)\) (transisi \(-1\)). Bila \(s(0)\neq0\), \(s\) berganti tanda, jadi menurut teorema nilai antara ada titik nol.</p></div></details></li>
+<li>Tunjukkan \(F=dA\) tidak berubah di bawah \(A\mapsto A+d\lambda\).
+<details><summary>Solusi</summary><div><p>\(d(A+d\lambda)=dA+d^2\lambda=dA\).</p></div></details></li>
+</ol></div>
+<aside class="side"><h4>Hubungan</h4><p>Bundle utama adalah "Erlangen yang dilokalkan": grup struktur memainkan peran grup Klein di setiap titik. Holonomi menggantikan grup simetri global; kelengkungan mengukur kegagalan simetri lokal untuk menyatu menjadi simetri global.</p></aside>
+<aside class="side"><h4>Aplikasi</h4><p>Relativitas umum, Model Standar, fase Berry dalam mekanika kuantum, isolator topologis, robotika (holonomi kendaraan nonholonomik), grafika (transpor sejajar pada mesh).</p></aside>
+<aside class="side"><h4>Bacaan lanjut</h4><p>Nakahara, <i>Geometry, Topology and Physics</i> (2nd ed., 2003); Baez &amp; Muniain, <i>Gauge Fields, Knots and Gravity</i> (1994); Frankel, <i>The Geometry of Physics</i> (3rd ed., 2011); Bott &amp; Tu, <i>Differential Forms in Algebraic Topology</i> (1982); do Carmo, <i>Riemannian Geometry</i> (1992); Sharpe 1997.</p></aside>
+</div>
+</section>

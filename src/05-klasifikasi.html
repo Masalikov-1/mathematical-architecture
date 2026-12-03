@@ -1,0 +1,80 @@
+
+<section class="band chap" id="klasifikasi">
+<div class="wrap prose">
+<h2>Bab 4. Klasifikasi geometri berdasarkan invarian</h2>
+<p class="pre"><b>Prasyarat:</b> Bab 2–3. Untuk baris Riemann, simplektik, dan diferensial, cukup gagasan intuitif manifold; detailnya di Bab 13.</p>
+
+<div class="intu"><p><b class="lab">Intuisi.</b> Bayangkan setiap geometri sebagai sebuah "kacamata" yang membuat sebagian perbedaan tak terlihat. Kacamata Euklides membedakan segitiga kecil dan besar; kacamata kesebangunan tidak; kacamata afin menganggap semua segitiga sama; kacamata proyektif bahkan tidak lagi melihat kesejajaran.</p></div>
+
+<h3>4.1 Tabel induk</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Geometri</th><th>Grup</th><th>Ruang</th><th>Invarian utama</th><th>Struktur tambahan</th><th>Hubungan</th></tr></thead>
+<tbody>
+<tr><td>Proyektif</td><td>\(\mathrm{PGL}(n+1,\mathbb R)\)</td><td>\(\mathbb{RP}^n\)</td><td>insidensi, cross-ratio</td><td>hanya struktur proyektif</td><td>induk geometri Cayley–Klein</td></tr>
+<tr><td>Afin</td><td>\(\mathrm{Aff}(n)\)</td><td>\(\mathbb R^n=\mathbb{RP}^n\setminus\text{hiperbidang}\)</td><td>paralelisme, rasio pada garis, rasio volume</td><td>hiperbidang di tak hingga</td><td>stabilizer di proyektif</td></tr>
+<tr><td>Kesebangunan</td><td>\(\mathrm{Sim}(n)\)</td><td>\(\mathbb R^n\)</td><td>sudut, rasio jarak</td><td>+ kuadrik mutlak imajiner di tak hingga</td><td>stabilizer di afin</td></tr>
+<tr><td>Euklides</td><td>\(\mathrm E(n)\)</td><td>\(\mathbb R^n\)</td><td>jarak</td><td>+ satuan panjang</td><td>\(\mathrm E(n)\lhd\mathrm{Sim}(n)\)</td></tr>
+<tr><td>Hiperbolik</td><td>\(\mathrm{PO}(n,1)\cong\mathrm O^+(n,1)\)</td><td>interior kuadrik riil di \(\mathbb{RP}^n\) (model Klein)</td><td>jarak hiperbolik, sudut</td><td>kuadrik mutlak riil</td><td>Cayley–Klein, \(K=-1\)</td></tr>
+<tr><td>Eliptik</td><td>\(\mathrm{PO}(n+1)=\mathrm O(n+1)/\{\pm I\}\)</td><td>\(\mathbb{RP}^n\)</td><td>jarak eliptik (sudut antara garis lewat 0)</td><td>kuadrik mutlak imajiner</td><td>Cayley–Klein, \(K=+1\)</td></tr>
+<tr><td>Sferis</td><td>\(\mathrm O(n+1)\)</td><td>\(S^n\)</td><td>jarak geodesik</td><td>metrik bola</td><td>menutupi ganda geometri eliptik</td></tr>
+<tr><td>Riemann</td><td>\(\mathrm{Isom}(M,g)\), umumnya trivial</td><td>manifold \(M\)</td><td>panjang kurva, sudut, kelengkungan</td><td>metrik \(g\) definit positif</td><td>bukan geometri Klein; geometri Cartan</td></tr>
+<tr><td>Pseudo-Riemann</td><td>\(\mathrm{Isom}(M,g)\)</td><td>manifold \(M\)</td><td>interval, kerucut cahaya, kelengkungan</td><td>metrik tak definit</td><td>relativitas umum; model lokal Minkowski</td></tr>
+<tr><td>Simplektik</td><td>\(\mathrm{Symp}(M,\omega)\), berdimensi tak hingga</td><td>\(M^{2n}\)</td><td>\(\omega\), volume \(\omega^n/n!\), kapasitas simplektik</td><td>2-form tertutup tak merosot</td><td>Darboux: tanpa invarian lokal</td></tr>
+<tr><td>Konformal</td><td>grup Möbius \(\mathrm{PO}(n+1,1)\) pada \(S^n\)</td><td>\(S^n=\mathbb R^n\cup\{\infty\}\)</td><td>sudut, lingkaran umum</td><td>kelas metrik \([g]\)</td><td>Liouville untuk \(n\ge3\)</td></tr>
+<tr><td>Diferensial</td><td>\(\mathrm{Diff}(M)\)</td><td>manifold mulus</td><td>invarian topologis dan diferensial</td><td>atlas mulus</td><td>"analysis situs" Klein, versi mulus</td></tr>
+</tbody></table></div>
+
+<h3>4.2 Apa yang dipertahankan, apa yang boleh berubah</h3>
+<p>Tabel berikut membandingkan grup yang bertindak pada figur bidang. "Möbius" adalah grup konformal \(z\mapsto(az+b)/(cz+d)\) (dan konjugatnya) pada \(\mathbb C\cup\{\infty\}\); "Homeo" adalah semua homeomorfisme.</p>
+<div class="scroll"><table>
+<thead><tr><th>Sifat</th><th class="tick">E</th><th class="tick">Sim</th><th class="tick">Aff</th><th class="tick">Proj</th><th class="tick">Möbius</th><th class="tick">Homeo</th></tr></thead>
+<tbody>
+<tr><td>Jarak</td><td class="tick ok">✓</td><td class="tick no">✗</td><td class="tick no">✗</td><td class="tick no">✗</td><td class="tick no">✗</td><td class="tick no">✗</td></tr>
+<tr><td>Sudut</td><td class="tick ok">✓</td><td class="tick ok">✓</td><td class="tick no">✗</td><td class="tick no">✗</td><td class="tick ok">✓</td><td class="tick no">✗</td></tr>
+<tr><td>Rasio dua jarak sembarang</td><td class="tick ok">✓</td><td class="tick ok">✓</td><td class="tick no">✗</td><td class="tick no">✗</td><td class="tick no">✗</td><td class="tick no">✗</td></tr>
+<tr><td>Lingkaran tetap lingkaran</td><td class="tick ok">✓</td><td class="tick ok">✓</td><td class="tick no">✗</td><td class="tick no">✗</td><td class="tick ok">✓*</td><td class="tick no">✗</td></tr>
+<tr><td>Paralelisme</td><td class="tick ok">✓</td><td class="tick ok">✓</td><td class="tick ok">✓</td><td class="tick no">✗</td><td class="tick no">✗</td><td class="tick no">✗</td></tr>
+<tr><td>Rasio ruas pada satu garis</td><td class="tick ok">✓</td><td class="tick ok">✓</td><td class="tick ok">✓</td><td class="tick no">✗</td><td class="tick no">✗</td><td class="tick no">✗</td></tr>
+<tr><td>Rasio luas</td><td class="tick ok">✓</td><td class="tick ok">✓</td><td class="tick ok">✓</td><td class="tick no">✗</td><td class="tick no">✗</td><td class="tick no">✗</td></tr>
+<tr><td>Kolinearitas</td><td class="tick ok">✓</td><td class="tick ok">✓</td><td class="tick ok">✓</td><td class="tick ok">✓</td><td class="tick no">✗</td><td class="tick no">✗</td></tr>
+<tr><td>Konik tetap konik</td><td class="tick ok">✓</td><td class="tick ok">✓</td><td class="tick ok">✓</td><td class="tick ok">✓</td><td class="tick no">✗</td><td class="tick no">✗</td></tr>
+<tr><td>Cross-ratio empat titik</td><td class="tick ok">✓</td><td class="tick ok">✓</td><td class="tick ok">✓</td><td class="tick ok">✓</td><td class="tick ok">✓†</td><td class="tick no">✗</td></tr>
+<tr><td>Keterhubungan, genus, \(\chi\)</td><td class="tick ok">✓</td><td class="tick ok">✓</td><td class="tick ok">✓</td><td class="tick ok">✓</td><td class="tick ok">✓</td><td class="tick ok">✓</td></tr>
+</tbody></table></div>
+<p style="font-size:15px;color:var(--mut)">* Lingkaran dan garis bersama-sama ("lingkaran umum") dipetakan ke lingkaran umum. † Cross-ratio kompleks \(\frac{(z_3-z_1)(z_4-z_2)}{(z_3-z_2)(z_4-z_1)}\) dari empat titik di \(\mathbb C\cup\{\infty\}\), tidak harus segaris. Pada kolom Proj, sifat topologis berlaku untuk figur di \(\mathbb{RP}^2\), sebab transformasi proyektif adalah homeomorfisme \(\mathbb{RP}^2\).</p>
+
+<h3>4.3 Dua belas geometri secara ringkas</h3>
+<p><b>1. Proyektif.</b> Ruang \(\mathbb{RP}^n\), grup \(\mathrm{PGL}(n+1,\mathbb R)\), invarian insidensi dan cross-ratio. Studi kasus penuh di Bab 5.</p>
+<p><b>2. Afin.</b> Pilih satu hiperbidang di \(\mathbb{RP}^n\) dan sebut "di tak hingga"; komplemennya \(\mathbb R^n\), stabilizernya \(\mathrm{Aff}(n)\). Garis sejajar adalah garis yang bertemu di hiperbidang itu.</p>
+<p><b>3. Kesebangunan</b> dan <b>4. Euklides.</b> Di bidang, pilih dua titik kompleks konjugat di garis tak hingga, titik siklik \(I=(1:i:0)\) dan \(J=(1:-i:0)\). Semua lingkaran melewati keduanya. Stabilizernya adalah grup kesebangunan. Memilih satuan panjang mempersempitnya menjadi \(\mathrm E(2)\).</p>
+<div class="thm"><p><b class="lab">Teorema 4.1 (Laguerre, 1853).</b> <span class="st">Sudut \(\varphi\) antara dua garis \(\ell,m\) yang berpotongan di \(p\) memenuhi \(\varphi=\frac{1}{2i}\log(\ell,m;pI,pJ)\), dengan \(pI,pJ\) garis isotropik dari \(p\) ke titik siklik dan cross-ratio diambil di berkas garis melalui \(p\).</span> (Richter-Gebert 2011, bab 18.)</p></div>
+<p>Teorema ini menunjukkan secara presisi bagaimana "sudut", besaran metrik, adalah invarian proyektif dari konfigurasi yang diperluas dengan bangun mutlak.</p>
+<p><b>5. Hiperbolik.</b> Model Klein: interior konik \(x^2+y^2\lt w^2\) di \(\mathbb{RP}^2\), grup = stabilizer konik itu di \(\mathrm{PGL}(3,\mathbb R)\), yaitu \(\mathrm{PO}(2,1)\). Jarak Cayley–Klein: bila garis \(pq\) memotong konik di \(a,b\), maka \(d(p,q)=\tfrac12\left|\log(p,q;a,b)\right|\). Model Poincaré pada cakram: \(ds^2=\dfrac{4|dz|^2}{(1-|z|^2)^2}\); geodesik adalah busur yang tegak lurus batas; jumlah sudut segitiga kurang dari \(\pi\).</p>
+<p><b>6. Eliptik</b> dan <b>7. Sferis.</b> Sferis: \(S^2\) dengan \(\mathrm O(3)\); dua lingkaran besar berpotongan di dua titik antipodal. Eliptik: identifikasi titik antipodal, \(\mathbb{RP}^2\) dengan \(\mathrm{PO}(3)\); dua garis berpotongan tepat di satu titik, tidak ada garis sejajar. Jumlah sudut segitiga lebih dari \(\pi\).</p>
+<p><b>8. Riemann.</b> Manifold dengan metrik \(g_{ij}(x)\) yang berubah dari titik ke titik. Grup isometri umumnya trivial, sehingga tidak ada grup transitif; Program Erlangen dalam bentuk aslinya tidak berlaku. Invarian utamanya lokal: tensor kelengkungan Riemann. Cartan menyatukan kedua pandangan (Bab 13).</p>
+<p><b>9. Pseudo-Riemann.</b> Metrik bersignatur \((p,q)\); kasus Lorentz \((1,3)\) adalah ruang-waktu relativitas umum. Model homogennya ruang Minkowski dengan grup Poincaré, ruang de Sitter, dan anti-de Sitter.</p>
+<p><b>10. Simplektik.</b> Manifold berdimensi genap dengan 2-form \(\omega\) yang tertutup (\(d\omega=0\)) dan tak merosot. Teorema Darboux: di sekitar setiap titik ada koordinat dengan \(\omega=\sum_i dp_i\wedge dq^i\). Akibatnya <em>tidak ada invarian lokal</em>, berbeda tajam dengan geometri Riemann, tempat kelengkungan adalah invarian lokal. Invarian simplektik bersifat global, misalnya teorema tak-terperas Gromov (1985): bola \(B^{2n}(r)\) masuk secara simplektik ke silinder \(B^2(R)\times\mathbb R^{2n-2}\) hanya bila \(r\le R\).</p>
+<p><b>11. Konformal.</b> Hanya sudut yang dipertahankan; strukturnya adalah kelas metrik \([g]=\{e^{2f}g\}\). Teorema Liouville: untuk \(n\ge3\), setiap peta konformal antara himpunan buka di \(\mathbb R^n\) adalah pembatasan transformasi Möbius; grupnya pada \(S^n\) adalah \(\mathrm{PO}(n+1,1)\), berdimensi \((n+1)(n+2)/2\). Untuk \(n=2\), setiap fungsi holomorfik dengan turunan tak nol konformal secara lokal, sehingga grup lokalnya berdimensi tak hingga.</p>
+<p><b>12. Diferensial.</b> Tanpa struktur tambahan, grupnya \(\mathrm{Diff}(M)\), dan yang tersisa adalah invarian topologis dan diferensial: dimensi, keterorientasian, karakteristik Euler, kohomologi, bahkan struktur mulus itu sendiri (Milnor 1956: ada bola-7 eksotik). Dalam praktik, "geometri diferensial" mempelajari manifold <em>beserta</em> struktur tambahan: metrik, bentuk simplektik, koneksi.</p>
+
+<h3>4.4 Derivasi: dari cross-ratio ke jarak hiperbolik</h3>
+<p>Di model Klein satu dimensi, ambil ruas \((-1,1)\) dengan "konik" dua titik \(a=-1,\ b=1\). Untuk \(p=0,\ q=x\):</p>
+\[(p,q;a,b)=\frac{(a-p)(b-q)}{(a-q)(b-p)}=\frac{(-1)(1-x)}{(-1-x)(1)}=\frac{1-x}{1+x},\qquad d(0,x)=\tfrac12\left|\log\frac{1-x}{1+x}\right|=\operatorname{artanh}|x|.\]
+<p>Jarak menuju tak hingga ketika \(x\to\pm1\): batas model tidak pernah tercapai. Aditivitas \(d(p,r)=d(p,q)+d(q,r)\) untuk \(q\) di antara \(p\) dan \(r\) mengikuti dari \((p,r;a,b)=(p,q;a,b)(q,r;a,b)\), sifat perkalian cross-ratio. Karena cross-ratio invarian proyektif, jarak ini otomatis invarian di bawah stabilizer konik.</p>
+
+<div class="ex"><p><b class="lab">Latihan 4</b></p><ol>
+<li>Geometri mana dalam tabel 4.2 yang memetakan lingkaran ke lingkaran, dan mengapa transformasi afin tidak?
+<details><summary>Solusi</summary><div><p>E, Sim, dan Möbius (sebagai lingkaran umum). Peta afin \(x\mapsto Ax+b\) membawa lingkaran \(|x|=1\) ke \(\{y:|A^{-1}(y-b)|=1\}\), sebuah elips, yang adalah lingkaran hanya bila \(A\) kelipatan matriks ortogonal.</p></div></details></li>
+<li>Di cakram Poincaré, hitung jarak dari \(0\) ke \(r\in(0,1)\).
+<details><summary>Solusi</summary><div><p>Sepanjang jari-jari, \(ds=2\,dt/(1-t^2)\), maka \(d=\int_0^r\frac{2\,dt}{1-t^2}=\log\frac{1+r}{1-r}=2\operatorname{artanh}r\). Perbedaannya dengan rumus di 4.4 hanya soal koordinat: titik berjari-jari \(r\) di model Poincaré terletak pada jari-jari \(x=2r/(1+r^2)\) di model Klein, dan \(\operatorname{artanh}\frac{2r}{1+r^2}=2\operatorname{artanh}r\). Kedua model berkelengkungan \(-1\).</p></div></details></li>
+<li>Segitiga sferis pada bola satuan dengan tiga sudut siku-siku: berapa luasnya? Bandingkan dengan seperdelapan luas bola.
+<details><summary>Solusi</summary><div><p>Teorema Girard: luas \(=\alpha+\beta+\gamma-\pi=3\pi/2-\pi=\pi/2\), tepat seperdelapan dari \(4\pi\). Segitiga ini adalah satu oktan.</p></div></details></li>
+<li>Jelaskan dengan kata-kata mengapa teorema Darboux berarti geometri simplektik tidak punya analog kelengkungan.
+<details><summary>Solusi</summary><div><p>Kelengkungan Riemann adalah besaran lokal yang dapat membedakan dua metrik di sekitar titik masing-masing (bola dan bidang tidak isometrik secara lokal). Darboux menyatakan semua bentuk simplektik berdimensi sama isomorfik secara lokal, sehingga besaran lokal apa pun yang invarian di bawah simplektomorfisme bernilai sama di mana-mana dan tidak membedakan apa pun.</p></div></details></li>
+</ol></div>
+
+<aside class="side"><h4>Hubungan</h4><p>Baris 1–7 adalah geometri Klein sejati (grup bertindak transitif). Baris 8–12 memperlihatkan di mana kerangka Klein mencapai batasnya, alasan munculnya Bab 13.</p></aside>
+<aside class="side"><h4>Aplikasi</h4><p>Geometri hiperbolik untuk penyematan graf hierarkis dalam pembelajaran mesin; geometri konformal di teori medan konformal; simplektik di mekanika dan integrator numerik yang menjaga energi jangka panjang.</p></aside>
+<aside class="side"><h4>Bacaan lanjut</h4><p>Richter-Gebert 2011, bagian III (geometri Cayley–Klein); Thurston, <i>Three-Dimensional Geometry and Topology</i>, vol. 1 (1997); McDuff &amp; Salamon, <i>Introduction to Symplectic Topology</i>.</p></aside>
+</div>
+</section>

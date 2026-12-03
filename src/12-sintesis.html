@@ -1,0 +1,112 @@
+
+<section class="band chap" id="sintesis">
+<div class="wrap prose">
+<h2>Bab 14. Sintesis: menjawab pertanyaan pemandu</h2>
+<p class="lead">Cabang-cabang geometri bukan kumpulan teori yang terpisah. Mereka adalah penampang berbeda dari satu arsitektur: ruang, grup yang bertindak padanya, representasi grup itu, dan struktur yang dipertahankan.</p>
+
+<h3>14.1 Struktur apa yang memungkinkan transformasi?</h3>
+<ol>
+<li><b>Himpunan dan fungsi</b> memungkinkan transformasi <em>didefinisikan</em>: bijeksi \(X\to X\).</li>
+<li><b>Aksioma grup</b> memungkinkan transformasi <em>disusun, dibatalkan, dan dijadikan ukuran kesamaan</em>: tanpa identitas, invers, dan ketertutupan, "kongruen" bukan relasi ekuivalensi (Proposisi 2.4).</li>
+<li><b>Aljabar linear</b> memungkinkan transformasi <em>dihitung</em>: grup klasik adalah grup matriks, dan geometri proyektif adalah aljabar linear modulo skalar (Bab 3, 5).</li>
+<li><b>Struktur Lie</b> memungkinkan transformasi <em>diturunkan</em>: generator infinitesimal, eksponensial, rumus BCH (Bab 7).</li>
+<li><b>Topologi grup</b> menentukan apa yang <em>bisa diangkat</em>: \(\pi_1(\mathrm{SO}(n))=\mathbb Z_2\) melahirkan spinor (Bab 10).</li>
+<li><b>Bundle dan koneksi</b> memungkinkan transformasi <em>dilokalkan</em>: simetri yang berbeda di setiap titik, disambung oleh transpor sejajar (Bab 13).</li>
+</ol>
+
+<h3>14.2 Struktur apa yang menentukan apa yang invarian?</h3>
+<p><b>Tingkat pertama, grupnya (Klein).</b> Invarian adalah fungsi pada ruang orbit \(X/G\). Grup lebih besar, orbit lebih besar, invarian lebih sedikit (Proposisi 2.9, Tafel 1).</p>
+<p><b>Tingkat kedua, stabilizer dan representasi isotropinya.</b> Ini jawaban yang paling tajam. Untuk ruang homogen \(X=G/H\), stabilizer \(H\) bertindak pada ruang singgung \(T_{x_0}X\cong\mathfrak g/\mathfrak h\) (representasi isotropi). Berlaku:</p>
+<div class="thm"><p><b class="lab">Proposisi 14.1.</b> <span class="st">Bila \(G\) bertindak transitif pada \(X=G/H\), medan tensor \(G\)-invarian pada \(X\) berkorespondensi satu-satu dengan tensor pada \(T_{x_0}X\) yang invarian di bawah representasi isotropi \(H\).</span></p></div>
+<div class="prf"><p><b class="lab">Bukti.</b> Medan invarian ditentukan oleh nilainya di \(x_0\), karena \(G\) transitif: \(T_{g\cdot x_0}=g_*T_{x_0}\). Agar terdefinisi baik, unsur \(h\in H\), yang menetapkan \(x_0\), harus menetapkan \(T_{x_0}\). Sebaliknya, tensor \(H\)-invarian di \(x_0\) dapat disebarkan dengan \(g_*\), dan hasilnya tidak bergantung pada pilihan \(g\) dalam koset \(gH\).</p></div>
+<p>Akibatnya langsung terbaca dari isotropi: \(H=\mathrm O(n)\) mempertahankan hasil kali dalam, jadi ruang Euklides, bola, dan ruang hiperbolik punya metrik invarian; \(H=\mathrm{GL}(n)\) (isotropi afin) hanya mempertahankan tensor yang dibangun dari \(\delta^i_j\), tidak ada bentuk bilinear simetris, jadi geometri afin tidak punya metrik; \(H=\mathrm{SL}(n)\) mempertahankan bentuk volume; \(H=\mathrm{Sp}(2n)\) mempertahankan \(\omega\). <em>Sifat yang invarian ditentukan oleh representasi isotropi stabilizer, dan teori representasi (Schur) memutuskan tensor mana yang dapat invarian.</em></p>
+<p><b>Tingkat ketiga, holonomi.</b> Pada ruang yang tidak homogen, simetri global hilang tetapi prinsip yang sama berlaku secara lokal: medan tensor sejajar berkorespondensi dengan tensor yang invarian di bawah grup holonomi (Bab 13). Kelengkungan adalah ukuran seberapa besar holonomi itu.</p>
+<p><b>Tingkat keempat, topologi.</b> Di bawah grup yang sangat besar (homeomorfisme, difeomorfisme), hanya invarian diskret yang bertahan: \(\chi\), kohomologi, bilangan Chern; dan Gauss–Bonnet menunjukkan bahwa sebagian dari mereka adalah integral kelengkungan.</p>
+<p><b>Tingkat kelima, dinamika.</b> Bila transformasi adalah simetri aksi, Noether mengubah invariansi menjadi kekekalan: invarian ruang menjadi kekal dalam waktu.</p>
+
+<h3>14.3 Delapan hubungan, satu tabel</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Hubungan</th><th>Rumus inti</th><th>Arah</th><th>Bab</th></tr></thead>
+<tbody>
+<tr><td>Ruang ↔ grup</td><td>\(X\cong G/H\); \(G\subseteq\mathrm{Aut}(X)\)</td><td>dualitas</td><td>2</td></tr>
+<tr><td>Grup → representasi</td><td>\(\rho:G\to\mathrm{GL}(V)\)</td><td>konstruksi</td><td>11</td></tr>
+<tr><td>Representasi → tensor</td><td>\(V^{\otimes p}\otimes V^{*\otimes q}\)</td><td>konstruksi</td><td>8, 11</td></tr>
+<tr><td>Spin → ortogonal</td><td>\(1\to\mathbb Z_2\to\mathrm{Spin}(n)\to\mathrm{SO}(n)\to1\)</td><td>penutup</td><td>10</td></tr>
+<tr><td>Kuaternion → rotasi</td><td>\(q\mapsto(v\mapsto qv\bar q)\), \(\pm q\mapsto R\)</td><td>penutup</td><td>9</td></tr>
+<tr><td>Aljabar linear → proyektif</td><td>\(\mathbb{RP}^n=\mathbb P(\mathbb R^{n+1})\), \(\mathrm{PGL}=\mathrm{GL}/\mathbb R^{\times}\)</td><td>kuosien</td><td>5</td></tr>
+<tr><td>Metrik → kelengkungan</td><td>\(g\mapsto\Gamma\mapsto R\); \(K=-f''/f\)</td><td>konstruksi</td><td>8, 13</td></tr>
+<tr><td>Simetri ↔ kekekalan</td><td>\(\delta L=\varepsilon\dot F\Rightarrow\dot Q=0\); \(\{Q,H\}=0\)</td><td>dualitas (Hamilton)</td><td>12</td></tr>
+</tbody></table></div>
+
+<h3>14.4 Apa yang berasal dari Klein, dan apa yang tidak</h3>
+<p>Kontribusi Klein: gagasan bahwa geometri diklasifikasikan oleh grup dan invariannya; susunan geometri menurut inklusi grup; prinsip adjungsi; penempatan geometri metrik di dalam geometri proyektif (melanjutkan Cayley). Bukan dari Erlangen: geometri Riemann (1854, lebih awal dan berangkat dari arah lain); kalkulus tensor (Ricci, Levi-Civita); teori grup Lie (Lie sendiri); spinor (Cartan 1913, Dirac 1928); teori representasi (Frobenius 1896, Schur, Weyl); teorema Noether (1918); fiber bundle (Whitney, Ehresmann, Steenrod); teori gauge (Weyl, Yang–Mills). Cartan secara sadar menggeneralisasi Erlangen; yang lain tumbuh berdampingan dan kemudian terbukti cocok dengan kerangkanya.</p>
+<p>Peta di awal (<a href="#peta">Tafel 2</a>) kini dapat dibaca ulang: setiap panah adalah salah satu mekanisme yang sudah diturunkan, dan tidak ada simpul yang berdiri sendiri.</p>
+
+<div class="ex"><p><b class="lab">Latihan penutup</b></p><ol>
+<li>Gunakan Proposisi 14.1 untuk menjelaskan mengapa \(S^2=\mathrm{SO}(3)/\mathrm{SO}(2)\) mempunyai metrik invarian yang tunggal sampai skala.
+<details><summary>Solusi</summary><div><p>Isotropi \(\mathrm{SO}(2)\) bertindak pada \(T_{x_0}S^2\cong\mathbb R^2\) sebagai rotasi. Bentuk bilinear simetris yang invarian rotasi di \(\mathbb R^2\) adalah kelipatan \(\delta_{ij}\) (Schur, atau hitung langsung). Jadi metrik \(\mathrm{SO}(3)\)-invarian tunggal sampai konstanta.</p></div></details></li>
+<li>Mengapa ruang afin tidak punya metrik invarian, tetapi punya "rasio volume" invarian?
+<details><summary>Solusi</summary><div><p>Isotropi \(\mathrm{GL}(n)\) tidak mempertahankan bentuk bilinear simetris tak nol apa pun (skalakan \(\lambda I\): \(g\mapsto\lambda^2g\)). Bentuk volume dikalikan \(\det A\), jadi volume sendiri tidak invarian, tetapi rasio dua volume invarian karena faktornya sama.</p></div></details></li>
+</ol></div>
+</div>
+</section>
+
+<section class="band chap" id="referensi">
+<div class="wrap prose">
+<h2>Referensi</h2>
+<p>Sumber primer dan buku teks yang dapat diverifikasi. Tahun adalah tahun terbit edisi yang dirujuk.</p>
+<h3>Sejarah dan Program Erlangen</h3>
+<ol class="refs">
+<li>F. Klein, <i>Vergleichende Betrachtungen über neuere geometrische Forschungen</i>, Erlangen: A. Deichert, 1872. Terjemahan Inggris M. W. Haskell, "A comparative review of recent researches in geometry", <i>Bull. New York Math. Soc.</i> 2 (1893) 215–249; juga arXiv:0807.3161.</li>
+<li>F. Klein, "Über die sogenannte Nicht-Euklidische Geometrie", <i>Math. Annalen</i> 4 (1871) 573–625.</li>
+<li>T. Hawkins, "The Erlanger Programm of Felix Klein: Reflections on its place in the history of mathematics", <i>Historia Mathematica</i> 11 (1984) 442–470.</li>
+<li>D. E. Rowe, "Felix Klein's 'Erlanger Antrittsrede': A transcription with English translation and commentary", <i>Historia Mathematica</i> 12 (1985) 123–141.</li>
+<li>E. Noether, "Invariante Variationsprobleme", <i>Nachr. Ges. Wiss. Göttingen, Math.-Phys. Kl.</i> (1918) 235–257; terj. M. A. Tavel, <i>Transport Theory and Statistical Physics</i> 1 (1971) 183–207.</li>
+<li>E. P. Wigner, "On unitary representations of the inhomogeneous Lorentz group", <i>Annals of Mathematics</i> 40 (1939) 149–204.</li>
+<li>C. N. Yang &amp; R. L. Mills, "Conservation of isotopic spin and isotopic gauge invariance", <i>Phys. Rev.</i> 96 (1954) 191–195.</li>
+<li>T. T. Wu &amp; C. N. Yang, "Concept of nonintegrable phase factors and global formulation of gauge fields", <i>Phys. Rev. D</i> 12 (1975) 3845–3857.</li>
+<li>Y. Aharonov &amp; D. Bohm, "Significance of electromagnetic potentials in the quantum theory", <i>Phys. Rev.</i> 115 (1959) 485–491.</li>
+<li>H. Rauch dkk., "Verification of coherent spinor rotation of fermions", <i>Phys. Lett. A</i> 54 (1975) 425–427; S. A. Werner dkk., "Observation of the phase shift of a neutron due to precession in a magnetic field", <i>Phys. Rev. Lett.</i> 35 (1975) 1053–1055.</li>
+<li>K. Shoemake, "Animating rotation with quaternion curves", <i>SIGGRAPH '85</i>, <i>Computer Graphics</i> 19(3) (1985) 245–254.</li>
+</ol>
+<h3>Buku teks</h3>
+<ol class="refs">
+<li>R. W. Sharpe, <i>Differential Geometry: Cartan's Generalization of Klein's Erlangen Program</i>, GTM 166, Springer, 1997.</li>
+<li>B. C. Hall, <i>Lie Groups, Lie Algebras, and Representations</i>, 2nd ed., GTM 222, Springer, 2015.</li>
+<li>J. Stillwell, <i>Naive Lie Theory</i>, UTM, Springer, 2008.</li>
+<li>J. M. Lee, <i>Introduction to Smooth Manifolds</i>, 2nd ed., GTM 218, Springer, 2013; <i>Introduction to Riemannian Manifolds</i>, 2nd ed., GTM 176, Springer, 2018.</li>
+<li>J. Richter-Gebert, <i>Perspectives on Projective Geometry</i>, Springer, 2011.</li>
+<li>H. S. M. Coxeter, <i>Projective Geometry</i>, 2nd ed., Springer, 1987.</li>
+<li>M. Berger, <i>Geometry I</i> dan <i>II</i>, Springer, 1987.</li>
+<li>E. Artin, <i>Geometric Algebra</i>, Interscience, 1957.</li>
+<li>R. Hartley &amp; A. Zisserman, <i>Multiple View Geometry in Computer Vision</i>, 2nd ed., Cambridge UP, 2004.</li>
+<li>D. S. Dummit &amp; R. M. Foote, <i>Abstract Algebra</i>, 3rd ed., Wiley, 2004.</li>
+<li>M. A. Armstrong, <i>Groups and Symmetry</i>, UTM, Springer, 1988.</li>
+<li>W. Fulton &amp; J. Harris, <i>Representation Theory: A First Course</i>, GTM 129, Springer, 1991.</li>
+<li>J.-P. Serre, <i>Linear Representations of Finite Groups</i>, GTM 42, Springer, 1977.</li>
+<li>S. Sternberg, <i>Group Theory and Physics</i>, Cambridge UP, 1994.</li>
+<li>H. B. Lawson &amp; M.-L. Michelsohn, <i>Spin Geometry</i>, Princeton UP, 1989.</li>
+<li>P. Lounesto, <i>Clifford Algebras and Spinors</i>, 2nd ed., LMS Lecture Note Series 286, Cambridge UP, 2001.</li>
+<li>R. Penrose &amp; W. Rindler, <i>Spinors and Space-Time</i>, vol. 1, Cambridge UP, 1984.</li>
+<li>M. E. Peskin &amp; D. V. Schroeder, <i>An Introduction to Quantum Field Theory</i>, Addison-Wesley, 1995.</li>
+<li>J. B. Kuipers, <i>Quaternions and Rotation Sequences</i>, Princeton UP, 1999.</li>
+<li>J. H. Conway &amp; D. A. Smith, <i>On Quaternions and Octonions</i>, A K Peters, 2003.</li>
+<li>C. W. Misner, K. S. Thorne &amp; J. A. Wheeler, <i>Gravitation</i>, W. H. Freeman, 1973.</li>
+<li>B. Schutz, <i>A First Course in General Relativity</i>, 2nd ed., Cambridge UP, 2009.</li>
+<li>T. Needham, <i>Visual Differential Geometry and Forms</i>, Princeton UP, 2021.</li>
+<li>V. I. Arnold, <i>Mathematical Methods of Classical Mechanics</i>, 2nd ed., GTM 60, Springer, 1989.</li>
+<li>Y. Kosmann-Schwarzbach, <i>The Noether Theorems</i>, Springer, 2011.</li>
+<li>P. J. Olver, <i>Applications of Lie Groups to Differential Equations</i>, 2nd ed., GTM 107, Springer, 1993; <i>Equivalence, Invariants, and Symmetry</i>, Cambridge UP, 1995; <i>Classical Invariant Theory</i>, LMS Student Texts 44, Cambridge UP, 1999.</li>
+<li>M. Nakahara, <i>Geometry, Topology and Physics</i>, 2nd ed., IOP, 2003.</li>
+<li>J. Baez &amp; J. P. Muniain, <i>Gauge Fields, Knots and Gravity</i>, World Scientific, 1994.</li>
+<li>T. Frankel, <i>The Geometry of Physics</i>, 3rd ed., Cambridge UP, 2011.</li>
+<li>R. Bott &amp; L. W. Tu, <i>Differential Forms in Algebraic Topology</i>, GTM 82, Springer, 1982.</li>
+<li>M. P. do Carmo, <i>Riemannian Geometry</i>, Birkhäuser, 1992.</li>
+<li>W. P. Thurston, <i>Three-Dimensional Geometry and Topology</i>, vol. 1, Princeton UP, 1997.</li>
+<li>D. McDuff &amp; D. Salamon, <i>Introduction to Symplectic Topology</i>, 3rd ed., Oxford UP, 2017.</li>
+<li>J. Gallier, <i>Geometric Methods and Applications</i>, 2nd ed., Springer, 2011.</li>
+</ol>
+</div>
+</section>
+</main>
+<footer class="band foot"><div class="wrap"><p>Rumus dirender KaTeX saat halaman disusun. Semua visualisasi dihitung langsung di peramban dari rumus yang tertulis di spesifikasinya; tidak ada data yang dimuat dari luar. Konvensi tanda (signatur metrik, urutan indeks Riemann, aljabar Clifford) mengikuti yang dinyatakan di tiap bab.</p></div></footer>

@@ -1,0 +1,9 @@
+{
+  "name": "mathematical-architecture",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The Mathematical Architecture of Transformation, Geometry & Invariance",
+  "scripts": { "build": "node build.mjs" },
+  "devDependencies": { "katex": "0.16.47" }
+}

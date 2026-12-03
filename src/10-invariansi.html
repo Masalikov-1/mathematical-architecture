@@ -1,0 +1,81 @@
+
+<section class="band chap" id="invariansi">
+<div class="wrap prose">
+<h2>Bab 12. Invarian, kovarian, ekuivarian; simetri dan kekekalan</h2>
+<p class="pre"><b>Prasyarat:</b> Bab 2 (aksi grup), Bab 8 (tensor), Bab 11 (representasi); mekanika Lagrange diperkenalkan di sini.</p>
+<div class="intu"><p><b class="lab">Intuisi.</b> Saat kamera berputar, panjang tongkat tidak berubah (invarian); arah tongkat berubah, tetapi dengan aturan yang bisa ditebak (kovarian); dan "menggambar bayangan lalu memutar" sama dengan "memutar lalu menggambar bayangan" (ekuivarian). Ketiganya berbeda, dan mencampuradukkannya adalah sumber kebingungan yang klasik.</p></div>
+
+<h3>12.1 Tiga konsep, dibedakan secara tegas</h3>
+<div class="def"><p><b class="lab">Definisi 12.1.</b> Misalkan \(G\) bertindak pada \(X\) dan \(Y\).</p>
+<ul>
+<li><b>Invarian:</b> \(f:X\to Y\) dengan \(f(g\cdot x)=f(x)\). Di sini \(Y\) tidak ditindaki.</li>
+<li><b>Ekuivarian:</b> \(\varphi:X\to Y\) dengan \(\varphi(g\cdot x)=g\cdot\varphi(x)\). Untuk representasi linear: intertwiner \(\varphi\rho_X(g)=\rho_Y(g)\varphi\).</li>
+<li><b>Kovarian</b> (makna fisika): besaran \(T\) yang komponennya, saat kerangka berganti oleh \(g\), bertransformasi lewat representasi tak trivial: \(T'=\rho(g)T\). Persamaan \(E(T)=0\) disebut kovarian bila \(E\) ekuivarian, sebab \(E(\rho(g)T)=\rho'(g)E(T)=0\): bentuknya sama di semua kerangka.</li>
+</ul></div>
+<p>Hubungan ketiganya dalam bahasa representasi: invarian adalah ekuivarian ke representasi trivial; besaran kovarian adalah unsur representasi tak trivial; persamaan kovarian adalah peta ekuivarian yang disamakan dengan nol. Kata "kovarian" punya dua makna lain yang perlu dipisahkan: indeks bawah tensor (Bab 8) dan funktor kovarian dalam teori kategori.</p>
+<p><b>Contoh.</b> \(|v|\) invarian di bawah \(\mathrm O(3)\); \(v\) kovarian (representasi vektor). Hasil kali silang \(\mathbb R^3\times\mathbb R^3\to\mathbb R^3\) ekuivarian terhadap \(\mathrm{SO}(3)\), tetapi di bawah \(\mathrm O(3)\) berlaku \((Ra)\times(Rb)=\det(R)\,R(a\times b)\): ia adalah vektor aksial. Konvolusi pada citra ekuivarian terhadap translasi, alasan arsitektur jaringan saraf konvolusional. Medan elektromagnetik \(F_{\mu\nu}\) kovarian di bawah Lorentz; \(F_{\mu\nu}F^{\mu\nu}=2(B^2-E^2/c^2)\) dan \(\mathbf E\cdot\mathbf B\) invarian.</p>
+
+<h3>12.2 Ragam invarian</h3>
+<p><b>Struktur orbit dan stabilizer.</b> Ruang orbit \(X/G\) dapat berstrata: titik dengan stabilizer bertipe sama (sampai konjugasi) membentuk satu stratum. Contoh \(D_n\) di Tafel 3: titik generik, titik di cermin, dan titik asal.</p>
+<p><b>Invarian diferensial.</b> Untuk kurva bidang di bawah \(\mathrm{SE}(2)\), invarian diferensial orde terendah adalah kelengkungan \(\kappa=\dfrac{x'y''-y'x''}{(x'^2+y'^2)^{3/2}}\), bersama panjang busur \(s\). Di bawah kesebangunan, \(\kappa\mapsto\kappa/\lambda\) dan \(s\mapsto\lambda s\), jadi \(\kappa\) tidak lagi invarian, tetapi \(\dfrac{d\kappa/ds}{\kappa^2}\) invarian. Grup lebih besar, invarian diferensial berorde lebih tinggi (Olver 1995).</p>
+<p><b>Invarian aljabar.</b> Teori invarian klasik (Cayley, Sylvester, Hilbert). Untuk bentuk biner \(ax^2+bxy+cy^2\), diskriminan \(b^2-4ac\) invarian di bawah \(\mathrm{SL}(2)\). Teorema basis Hilbert (1890) menjamin bahwa ring invarian grup reduktif dibangkitkan secara berhingga.</p>
+<p><b>Invarian geometris.</b> Jarak, sudut, luas, cross-ratio, kelengkungan Gauss.</p>
+<p><b>Invarian topologis.</b> Karakteristik Euler, grup fundamental, kohomologi: invarian di bawah grup homeomorfisme, yang sangat besar, sehingga invariannya sangat kasar (Bab 13).</p>
+
+<h3>12.3 Teorema Noether</h3>
+<p><b>Pengaturan.</b> Konfigurasi \(q(t)\in\mathbb R^n\), Lagrangian \(L(q,\dot q,t)\), aksi \(S=\int L\,dt\). Lintasan fisis memenuhi persamaan Euler–Lagrange \(\frac{d}{dt}\frac{\partial L}{\partial\dot q}-\frac{\partial L}{\partial q}=0\).</p>
+<div class="def"><p><b class="lab">Definisi 12.2 (Simetri variasional).</b> Keluarga satu-parameter \(q\mapsto q+\varepsilon K(q,t)+O(\varepsilon^2)\) adalah simetri variasional bila, untuk <em>setiap</em> lintasan (bukan hanya yang fisis), \(\delta L=\varepsilon\frac{dF}{dt}\) untuk suatu fungsi \(F(q,t)\).</p></div>
+<div class="thm"><p><b class="lab">Teorema 12.3 (Noether 1918, versi mekanika).</b> <span class="st">Bila ada simetri variasional seperti di atas, maka \(Q=\frac{\partial L}{\partial\dot q}\cdot K-F\) konstan sepanjang setiap solusi persamaan Euler–Lagrange.</span></p></div>
+<div class="prf"><p><b class="lab">Bukti.</b> Untuk \(K\) yang tidak bergantung eksplisit pada \(t\), \(\delta L=\varepsilon\big(\frac{\partial L}{\partial q}\cdot K+\frac{\partial L}{\partial\dot q}\cdot\dot K\big)\). Sepanjang solusi, ganti \(\frac{\partial L}{\partial q}\) dengan \(\frac{d}{dt}\frac{\partial L}{\partial\dot q}\):</p>
+<p>\(\dot Q=\big(\frac{d}{dt}\frac{\partial L}{\partial\dot q}\big)\cdot K+\frac{\partial L}{\partial\dot q}\cdot\dot K-\dot F=\frac{\delta L}{\varepsilon}-\dot F=0.\)</p></div>
+<p><b>Contoh.</b> Translasi \(K=\hat e\), \(F=0\): momentum \(p\cdot\hat e\). Rotasi \(K=\boldsymbol\omega\times q\): momentum sudut. Translasi waktu, bila \(\partial L/\partial t=0\): \(\delta q=\varepsilon\dot q\), \(\delta L=\varepsilon\frac{dL}{dt}\), jadi \(F=L\) dan \(Q=p\cdot\dot q-L=H\), energi. Boost Galileo pada partikel bebas \(L=\tfrac12m\dot x^2\): \(K=t\), \(\delta L=\varepsilon m\dot x=\varepsilon\frac{d}{dt}(mx)\), jadi \(Q=m\dot x\,t-mx\): pusat massa bergerak beraturan.</p>
+
+<h4>Asumsi dan batas penerapan</h4>
+<ol>
+<li><b>Kontinu.</b> Dibutuhkan keluarga satu-parameter (unsur aljabar Lie). Simetri diskret (paritas, pembalikan waktu) tidak memberi arus Noether klasik; di mekanika kuantum mereka memberi bilangan kuantum multiplikatif lewat mekanisme lain.</li>
+<li><b>Variasional.</b> Dinamika harus berasal dari prinsip aksi. Sistem disipatif biasanya tidak punya Lagrangian yang tak bergantung waktu.</li>
+<li><b>Simetri aksi, bukan persamaan gerak.</b> Penskalaan \(q\mapsto\lambda q\) adalah simetri persamaan osilator harmonik (persamaannya linear), tetapi mengalikan \(L\) dengan \(\lambda^2\), bukan menambah turunan total; Noether tidak memberi kuantitas kekal darinya.</li>
+<li><b>On-shell.</b> \(Q\) kekal hanya sepanjang solusi.</li>
+<li><b>Teori medan.</b> Simetri global kontinu memberi arus \(\partial_\mu j^\mu=0\); muatan \(\int j^0\,d^3x\) kekal bila medan meluruh cukup cepat di tak hingga.</li>
+<li><b>Simetri lokal (gauge).</b> Teorema kedua Noether: simetri yang bergantung pada fungsi sembarang memberi <em>identitas</em> antarpersamaan Euler–Lagrange, misalnya identitas Bianchi \(\nabla_\mu G^{\mu\nu}=0\). Di relativitas umum, energi global yang kekal hanya ada bila ruang-waktunya punya simetri tambahan, misalnya vektor Killing seperti waktu.</li>
+<li><b>Kuantum.</b> Anomali dapat merusak simetri klasik setelah kuantisasi (anomali aksial).</li>
+</ol>
+<p><b>Bentuk Hamilton dan kebalikannya.</b> \(\dot Q=\{Q,H\}+\partial_tQ\). Untuk \(Q\) tanpa ketergantungan waktu eksplisit, \(Q\) kekal tepat bila \(\{Q,H\}=0\), tepat bila \(H\) invarian di bawah aliran yang dibangkitkan \(Q\). Dalam formulasi Hamilton, korespondensi kuantitas kekal dan simetri menjadi dua arah. Contoh di luar geometri ruang: masalah Kepler terikat punya simetri dinamis \(\mathrm{SO}(4)\) yang menghasilkan vektor Laplace–Runge–Lenz.</p>
+
+<figure class="tafel wide" id="viz-noether">
+<h3>Tafel 13. Simetri rotasi dan momentum sudut</h3>
+<p class="cap">Partikel dalam potensial \(V=\tfrac12(1+\varepsilon)x^2+\tfrac12(1-\varepsilon)y^2\). Untuk \(\varepsilon=0\) potensialnya simetris rotasi dan \(L_z\) kekal; geser \(\varepsilon\) untuk memecah simetri itu. Translasi waktu tidak dipecah, jadi energi tetap kekal.</p>
+<div class="ctl">
+<label class="rng"><span>Anisotropi ε</span><input type="range" id="nt-e" min="0" max="0.6" step="0.01" value="0"><output id="nt-eo">0.00</output></label>
+<button class="btn" type="button" id="nt-play">Jalankan ulang</button>
+</div>
+<div class="duo">
+<div class="cv lo"><canvas id="nt-c1" aria-label="Lintasan partikel dengan kontur potensial"></canvas><span class="cvlab">lintasan dan kontur V</span></div>
+<div class="cv lo"><canvas id="nt-c2" aria-label="Grafik energi dan momentum sudut terhadap waktu"></canvas><span class="cvlab">E(t) dan L_z(t)</span></div>
+</div>
+<div class="grid2 ro" id="nt-ro"></div>
+<dl class="spec">
+<dt>Objek awal</dt><dd><span class="c-b">Titik biru</span>: \(q(0)=(1,0)\), \(\dot q(0)=(0,0.6)\).</dd>
+<dt>Parameter</dt><dd>\(\varepsilon\), yang menentukan apakah \(L\) invarian di bawah \(K=(-y,x)\).</dd>
+<dt>Hasil</dt><dd><span class="c-r">Lintasan merah</span> (integrator Verlet, \(\Delta t=0.01\), sampai \(t=40\)).</dd>
+<dt>Persamaan</dt><dd>\(L_z=x\dot y-y\dot x\); \(\dot L_z=-(x\partial_yV-y\partial_xV)=2\varepsilon xy\).</dd>
+<dt>Invarian</dt><dd><span class="c-y">Kuning</span>: energi \(E=\tfrac12|\dot q|^2+V\), untuk semua \(\varepsilon\); \(L_z\) hanya bila \(\varepsilon=0\).</dd>
+<dt>Yang berubah</dt><dd>Untuk \(\varepsilon\gt0\), \(L_z\) berosilasi dan lintasan mengisi persegi panjang (kurva Lissajous), bukan elips tetap.</dd>
+</dl>
+</figure>
+
+<div class="ex"><p><b class="lab">Latihan 12</b></p><ol>
+<li>Tunjukkan \((Ra)\times(Rb)=\det(R)\,R(a\times b)\) untuk \(R\in\mathrm O(3)\).
+<details><summary>Solusi</summary><div><p>Untuk sembarang \(c\): \(c\cdot(Ra\times Rb)=\det[c,Ra,Rb]=\det R\cdot\det[R^{\mathsf T}c,a,b]=\det R\,(R^{\mathsf T}c)\cdot(a\times b)=\det R\,c\cdot R(a\times b)\).</p></div></details></li>
+<li>Untuk \(L=\tfrac12m(\dot x^2+\dot y^2)-V(\sqrt{x^2+y^2})\), turunkan \(L_z\) lewat Noether.
+<details><summary>Solusi</summary><div><p>\(K=(-y,x)\). \(V\) bergantung hanya pada jari-jari, dan energi kinetik invarian di bawah rotasi, jadi \(\delta L=0\), \(F=0\). \(Q=m\dot x(-y)+m\dot y\,x=m(x\dot y-y\dot x)\).</p></div></details></li>
+<li>Periksa bahwa diskriminan \(b^2-4ac\) tidak berubah di bawah shear \((x,y)\mapsto(x+ty,y)\).
+<details><summary>Solusi</summary><div><p>Koefisien baru: \(a'=a\), \(b'=2at+b\), \(c'=at^2+bt+c\). \(b'^2-4a'c'=4a^2t^2+4abt+b^2-4a^2t^2-4abt-4ac=b^2-4ac\).</p></div></details></li>
+<li>Osilator teredam \(m\ddot x=-kx-\gamma\dot x\) tidak berubah bila \(t\) digeser, tetapi energinya tidak kekal. Mengapa ini tidak bertentangan dengan Noether?
+<details><summary>Solusi</summary><div><p>Persamaannya invarian translasi waktu, tetapi tidak ada Lagrangian tak bergantung waktu yang menghasilkannya. Lagrangian Caldirola–Kanai \(e^{\gamma t/m}\big(\tfrac12m\dot x^2-\tfrac12kx^2\big)\) bergantung eksplisit pada \(t\), jadi asumsi 2 dan 3 gagal.</p></div></details></li>
+</ol></div>
+<aside class="side"><h4>Hubungan</h4><p>Proposisi 7.5 adalah contoh mini: generator \(X\) dari aliran linear menghasilkan \(Q=\det[v,Xv]\). Di Bab 13, kekekalan lokal \(\nabla_\mu T^{\mu\nu}=0\) dan identitas Bianchi adalah wajah geometris Noether.</p></aside>
+<aside class="side"><h4>Catatan historis</h4><p>Emmy Noether membuktikan kedua teoremanya pada 1918 di Göttingen, sebagian untuk menjawab teka-teki kekekalan energi dalam relativitas umum yang diajukan Hilbert dan Klein.</p></aside>
+<aside class="side"><h4>Bacaan lanjut</h4><p>Noether 1918 (terj. Tavel 1971); Kosmann-Schwarzbach, <i>The Noether Theorems</i> (2011); Arnold, <i>Mathematical Methods of Classical Mechanics</i> (2nd ed., 1989); Olver, <i>Applications of Lie Groups to Differential Equations</i> (2nd ed., 1993) dan <i>Classical Invariant Theory</i> (1999).</p></aside>
+</div>
+</section>

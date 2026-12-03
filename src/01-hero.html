@@ -1,0 +1,53 @@
+<header class="band top">
+<div class="wrap">
+<div>
+<h1>The Mathematical Architecture of Transformation, Geometry &amp; Invariance</h1>
+<p class="sub">Penjelajahan bertahap dari Program Erlangen Felix Klein (1872) dan grup transformasi, melalui geometri proyektif, grup Lie, tensor, kuaternion, spinor dan teori representasi, sampai fiber bundle, kelengkungan, dan teori gauge.</p>
+</div>
+<p class="q"><b>Pertanyaan pemandu</b>Struktur matematis apa yang memungkinkan transformasi geometris, dan struktur yang lebih dalam apa yang menentukan sifat mana yang tetap invarian di bawah transformasi itu?</p>
+</div>
+</header>
+
+<main>
+<section class="band" id="mulai" style="padding-top:20px">
+<div class="wrap">
+<figure class="tafel" id="viz-hero" style="margin-top:0;border-top:0;padding-top:0">
+<h3>Tafel 1. Satu figur, empat grup</h3>
+<p class="cap">Persegi berkisi, lingkaran dalam, dan empat titik segaris \(P_1,\dots,P_4\) dikenai satu elemen dari empat grup yang makin besar. Geser \(t\) dari identitas (\(t=0\)) menuju elemen penuh (\(t=1\)). Tabel di bawah menghitung ulang, secara langsung, sifat mana yang masih bertahan.</p>
+
+<div class="quad">
+<div class="pl"><h4>E(2) <span>Euklides</span></h4><div class="cv sq"><canvas aria-label="Figur di bawah transformasi Euklides"></canvas></div><div class="ro" data-m></div></div>
+<div class="pl"><h4>Sim(2) <span>kesebangunan</span></h4><div class="cv sq"><canvas aria-label="Figur di bawah transformasi kesebangunan"></canvas></div><div class="ro" data-m></div></div>
+<div class="pl"><h4>Aff(2) <span>afin</span></h4><div class="cv sq"><canvas aria-label="Figur di bawah transformasi afin"></canvas></div><div class="ro" data-m></div></div>
+<div class="pl"><h4>PGL(3,ℝ) <span>proyektif</span></h4><div class="cv sq"><canvas aria-label="Figur di bawah transformasi proyektif"></canvas></div><div class="ro" data-m></div></div>
+</div>
+<div class="ctl">
+<label class="rng"><span>Parameter t</span><input type="range" id="h-t" min="0" max="1" step="0.01" value="0"><output id="h-to">0.00</output></label>
+<button class="btn" id="h-new" type="button">Ambil elemen grup lain</button>
+<button class="btn" id="h-play" type="button">Putar dari identitas</button>
+</div>
+<div class="scroll" style="margin-top:4px"><table class="inv" id="hero-tab">
+<thead><tr><th>Sifat yang diuji</th><th>Awal</th><th class="n">E(2)</th><th class="n">Sim(2)</th><th class="n">Aff(2)</th><th class="n">PGL(3,ℝ)</th></tr></thead>
+<tbody></tbody></table></div>
+<dl class="spec">
+<dt>Objek awal</dt><dd><span class="c-b">Biru</span>: persegi \([-0.75,0.75]^2\) berkisi \(4\times4\), lingkaran jari-jari \(0.75\), titik \(P_1,\dots,P_4\) pada garis \(y=\tfrac12x-0.1\).</dd>
+<dt>Parameter</dt><dd>\(t\in[0,1]\) dan satu elemen acak tiap grup: sudut \(\theta\), translasi \(b\), skala \(s\), shear \(k\), baris proyektif \((p_1,p_2)\). Elemen pada \(t\) dibentuk dari parameter yang dikali \(t\), sehingga tetap di dalam grupnya.</dd>
+<dt>Hasil</dt><dd><span class="c-r">Merah</span>: citra figur. Matriks \(3\times3\) di bawah tiap panel bekerja pada koordinat homogen.</dd>
+<dt>Persamaan</dt><dd>\(\tilde{\mathbf x}'\sim H\tilde{\mathbf x}\), dengan \(\tilde{\mathbf x}=(x,y,1)^{\mathsf T}\); E: \(H=\begin{psmallmatrix}R&b\\0&1\end{psmallmatrix}\), Sim: \(\begin{psmallmatrix}sR&b\\0&1\end{psmallmatrix}\), Aff: \(\begin{psmallmatrix}A&b\\0&1\end{psmallmatrix}\), proyektif: \(H\) sembarang dengan \(\det H\neq0\).</dd>
+<dt>Invarian</dt><dd><span class="c-y">Kuning</span> (✓) bila nilainya sama dengan nilai awal sampai \(10^{-6}\). Grup terkecil mempertahankan paling banyak; grup proyektif hanya mempertahankan kolinearitas dan cross-ratio.</dd>
+<dt>Yang berubah</dt><dd>Makin besar grup, makin banyak yang boleh berubah: jarak (Sim), sudut dan bentuk lingkaran (Aff), paralelisme, rasio luas, dan rasio pada garis (proyektif).</dd>
+</dl>
+</figure>
+<p class="q q-m"><b>Pertanyaan pemandu</b>Struktur matematis apa yang memungkinkan transformasi geometris, dan struktur yang lebih dalam apa yang menentukan sifat mana yang tetap invarian di bawah transformasi itu?</p>
+<div class="key" aria-label="Kode warna dan jenis kotak">
+<span><i class="sw" style="background:var(--blue)"></i>objek awal</span>
+<span><i class="sw" style="background:var(--red)"></i>objek hasil transformasi</span>
+<span><i class="sw" style="background:var(--yel)"></i>yang invarian</span>
+<span><b>Definisi</b> bergaris atas</span><span><b>Teorema</b> berlatar abu</span><span><b>Intuisi</b> berlatar kuning</span><span><b>Bukti</b> bergaris kiri, diakhiri ∎</span>
+</div>
+</div>
+</section>
+
+<nav class="toc" aria-label="Daftar bab">
+<a href="#peta">Peta</a><a href="#prasyarat">1 Prasyarat</a><a href="#erlangen">2 Erlangen</a><a href="#hierarki">3 Hierarki grup</a><a href="#klasifikasi">4 Klasifikasi</a><a href="#proyektif">5 Proyektif</a><a href="#struktur">6 Struktur aljabar</a><a href="#lie">7 Grup Lie</a><a href="#tensor">8 Tensor</a><a href="#kuaternion">9 Kuaternion</a><a href="#spinor">10 Spinor</a><a href="#representasi">11 Representasi</a><a href="#invariansi">12 Invarian &amp; Noether</a><a href="#modern">13 Melampaui Erlangen</a><a href="#sintesis">14 Sintesis</a><a href="#referensi">Referensi</a>
+</nav>
