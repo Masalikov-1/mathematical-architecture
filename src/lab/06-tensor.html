@@ -1,0 +1,29 @@
+
+<section class="band chap" id="tensor-lab">
+<div class="wrap">
+<h2>Panel tensor dan representasi</h2>
+<p class="lead" style="max-width:74ch">Satu matriks \(A\in\mathrm{GL}(2,\mathbb R)\), dua tafsiran. <b>Aktif</b>: objek dipindahkan, \(x\mapsto Ax\), koordinat tetap. <b>Pasif</b>: objek tetap, koordinat diganti, \(x'=Ax\). Rumus komponennya identik; yang berbeda adalah apa yang bergerak.</p>
+<div class="ctl"><span class="lbl">Tafsiran</span><div class="seg" id="tn2-mode" role="group" aria-label="Tafsiran"><button class="btn" type="button" data-m="act" aria-pressed="true">aktif</button><button class="btn" type="button" data-m="pas" aria-pressed="false">pasif</button></div></div>
+<div class="params">
+<label class="rng"><span>rotasi θ</span><input type="range" id="tn2-th" min="-180" max="180" step="1" value="25"><output></output></label>
+<label class="rng"><span>skala s₁</span><input type="range" id="tn2-s1" min="0.3" max="2" step="0.01" value="1.4"><output></output></label>
+<label class="rng"><span>skala s₂</span><input type="range" id="tn2-s2" min="0.3" max="2" step="0.01" value="0.8"><output></output></label>
+<label class="rng"><span>shear k</span><input type="range" id="tn2-k" min="-1.5" max="1.5" step="0.01" value="0.4"><output></output></label>
+</div>
+<div class="labg">
+<div><div class="cv sq2"><canvas id="tn2-cv" aria-label="Vektor, kovektor, dan elips metrik"></canvas><span class="cvlab" id="tn2-cvl"></span></div></div>
+<div><div class="ro" id="tn2-A"></div><div class="scroll"><table class="inv-tab stack" id="tn2-tab"><thead><tr><th>Objek dan hukum</th><th>Awal → sesudah</th></tr></thead><tbody></tbody></table></div></div>
+</div>
+<h3>Dari ρ: G → GL(V) ke representasi tensor</h3>
+<div class="scroll"><table class="inv-tab stack" id="tn2-rho"><thead><tr><th>Ruang</th><th>ρ(A)</th><th>Pemeriksaan</th><th class="n">Galat maks.</th></tr></thead><tbody></tbody></table></div>
+<p style="max-width:76ch">Representasi tensor dibangun dari dua bahan: representasi dasar \(\rho_V(A)=A\) pada vektor dan representasi dual \(\rho_{V^*}(A)=A^{-\mathsf T}\) pada kovektor, yang dipilih tepat supaya pasangan \(\alpha(v)\) invarian. Hasil kali tensor representasi adalah hasil kali Kronecker matriksnya: \(\rho_{V\otimes W}(A)=\rho_V(A)\otimes\rho_W(A)\). Tabel di atas memeriksa bahwa \(\rho(A)\,\mathrm{vec}(T)\) sama dengan hukum transformasi matriks, dan bahwa \(\rho\) homomorfisme: \(\rho(AB)=\rho(A)\rho(B)\). Relasi dengan Bab 8: perubahan koordinat pasif \(x'=Ax\) sama dengan pergantian basis \(f_j=e_iP^i{}_j\) dengan \(P=A^{-1}\).</p>
+<dl class="spec">
+<dt>Objek awal</dt><dd><span class="c-b">Biru</span>: vektor \(v=(1.2,0.5)\), kovektor \(\alpha=(0.8,-0.6)\) (garis level), metrik \(g=\begin{psmallmatrix}1&0.3\\0.3&0.6\end{psmallmatrix}\) (elips satuan \(g(x,x)=1\)).</dd>
+<dt>Parameter</dt><dd>\(A=R(\theta)\begin{psmallmatrix}s_1&k\\0&s_2\end{psmallmatrix}\), selalu invertibel.</dd>
+<dt>Hasil</dt><dd>Aktif: objek <span class="c-r">merah</span> berpindah. Pasif: objek tetap, kisi koordinat baru <span class="c-r">merah</span> \(x'_i=\text{konstan}\).</dd>
+<dt>Persamaan</dt><dd>\(v'=Av\), \(\alpha'=\alpha A^{-1}\), \(g'=A^{-\mathsf T}gA^{-1}\), \(S'=ASA^{\mathsf T}\), \(L'=ALA^{-1}\).</dd>
+<dt>Invarian</dt><dd><span class="c-y">Kuning</span>: \(\alpha(v)\), \(g(v,v)\), \(\operatorname{tr}L\), \(\det L\), dan pada tafsiran pasif: objek geometrisnya sendiri.</dd>
+<dt>Yang berubah</dt><dd>Semua komponen, dengan aturan kovarian atau kontravarian sesuai posisi indeks.</dd>
+</dl>
+</div>
+</section>

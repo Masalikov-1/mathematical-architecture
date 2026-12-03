@@ -1,0 +1,99 @@
+
+<template id="pf-metric"><dl>
+<dt>Definisi</dt><dd>Jarak \(d(x,y)=\|x-y\|=\sqrt{(x-y)^{\mathsf T}(x-y)}\). Hasil kali titik dihitung untuk vektor perpindahan \(u=B-A\), \(v=C-A\): \(u\cdot v=u^{\mathsf T}v\).</dd>
+<dt>Hukum transformasi</dt><dd>\(x'=Ax+b\). Perpindahan bertransformasi linear: \(u'=(AB+b)-(AA+b)=Au\); translasi \(b\) saling menghapus.</dd>
+<dt>Asumsi grup</dt><dd>\(A^{\mathsf T}A=I\), yaitu \(A\in\mathrm O(n)\). Berlaku untuk \(\mathrm E(n)\), \(\mathrm{SE}(n)\), \(\mathrm O(n)\), \(\mathrm{SO}(n)\).</dd>
+<dt>Derivasi</dt><dd>\[\|x'-y'\|^2=\|A(x-y)\|^2=(x-y)^{\mathsf T}A^{\mathsf T}A(x-y)=\|x-y\|^2,\qquad u'\cdot v'=u^{\mathsf T}A^{\mathsf T}Av=u\cdot v.\]</dd>
+<dt>Kesimpulan</dt><dd>Jarak dan hasil kali titik vektor perpindahan invarian di bawah grup Euklides dan subgrupnya. Ini teorema umum, tanpa syarat tambahan.</dd>
+<dt>Batas</dt><dd>Untuk \(\mathrm{Sim}(n)\), \(A=sQ\) memberi \(\|x'-y'\|=s\|x-y\|\). Untuk \(\mathrm{Aff}(n)\), contoh penyangkal \(A=\mathrm{diag}(2,1)\). Hasil kali titik vektor <em>posisi</em> tidak invarian terhadap translasi: \((x+b)\cdot(y+b)\neq x\cdot y\) umumnya.</dd>
+</dl></template>
+
+<template id="pf-sim"><dl>
+<dt>Definisi</dt><dd>Sudut \(\cos\angle(u,v)=\dfrac{u\cdot v}{\|u\|\,\|v\|}\); rasio panjang \(\|u\|/\|v\|\); bentuk segitiga = rasio sisinya (kriteria sisi-sisi-sisi); lingkaran \(\{x:\|x-c\|=r\}\).</dd>
+<dt>Hukum transformasi</dt><dd>\(x'=sQx+b\), perpindahan \(u'=sQu\).</dd>
+<dt>Asumsi grup</dt><dd>\(s\gt0\), \(Q^{\mathsf T}Q=I\): \(\mathrm{Sim}(n)\) dan subgrupnya \(\mathrm E(n)\), \(\mathrm{SE}(n)\), \(\mathrm O(n)\), \(\mathrm{SO}(n)\).</dd>
+<dt>Derivasi</dt><dd>\[\frac{u'\cdot v'}{\|u'\|\|v'\|}=\frac{s^2\,u^{\mathsf T}Q^{\mathsf T}Qv}{s\|u\|\cdot s\|v\|}=\frac{u\cdot v}{\|u\|\|v\|},\qquad\frac{\|u'\|}{\|v'\|}=\frac{s\|u\|}{s\|v\|}=\frac{\|u\|}{\|v\|},\qquad \|x'-c'\|=s\|x-c\|=sr.\]</dd>
+<dt>Kesimpulan</dt><dd>Sudut, rasio panjang, bentuk, dan sifat "menjadi lingkaran" (dengan jari-jari \(sr\)) invarian di bawah kesebangunan.</dd>
+<dt>Batas</dt><dd>Bila \(A^{\mathsf T}A\) bukan kelipatan \(I\), ada \(u\perp v\) dengan \(Au\not\perp Av\) (misalnya shear), dan lingkaran menjadi elips. Transformasi Möbius juga mempertahankan sudut, tetapi tidak afin; ia di luar katalog laboratorium ini.</dd>
+</dl></template>
+
+<template id="pf-det"><dl>
+<dt>Definisi</dt><dd>Luas bertanda \(\tfrac12\det[B-A,\ C-A]\); volume bertanda \(\tfrac16\det[B-A,\ C-A,\ D-A]\); orientasi = tandanya; determinan vektor \(\det[v_1\cdots v_n]\); empat titik sebidang bila volume bertandanya nol.</dd>
+<dt>Hukum transformasi</dt><dd>Perpindahan \(u\mapsto Au\), jadi \(\det[Au_1\cdots Au_n]=\det(A)\,\det[u_1\cdots u_n]\).</dd>
+<dt>Asumsi grup</dt><dd>Bertanda dan orientasi: \(\det A=1\) (\(\mathrm{SL}(n)\), \(\mathrm{SO}(n)\), \(\mathrm{SE}(n)\)) atau cukup \(\det A\gt0\) untuk tandanya. Tanpa tanda: \(|\det A|=1\) (tambah \(\mathrm E(n)\), \(\mathrm O(n)\)). Kesebidangan: cukup \(\det A\neq0\), jadi seluruh grup afin.</dd>
+<dt>Derivasi</dt><dd>\[\operatorname{luas}'=\tfrac12\det[A(B-A),A(C-A)]=\tfrac12\det A\,\det[B-A,C-A]=\det(A)\cdot\operatorname{luas}.\]</dd>
+<dt>Kesimpulan</dt><dd>Determinan adalah <em>invarian relatif</em>: ia dikalikan karakter \(\chi(A)=\det A\), sebuah representasi berdimensi satu. Ia invarian mutlak tepat di inti \(\chi\), yaitu \(\mathrm{SL}(n)\), dan "nol tetap nol" di seluruh grup afin.</dd>
+<dt>Batas</dt><dd>\(\mathrm{Sim}(n)\) mengalikan volume dengan \(s^n\). Pencerminan (\(\det A=-1\)) membalik orientasi. Untuk peta proyektif \(x'=(H\tilde x)/w\), faktor luas lokal \(\det H/w^3\) berubah dari titik ke titik.</dd>
+</dl></template>
+
+<template id="pf-ratio"><dl>
+<dt>Definisi</dt><dd>Rasio dua luas (di 3D: dua volume) \(\operatorname{luas}(T_1)/\operatorname{luas}(T_2)\).</dd>
+<dt>Hukum transformasi</dt><dd>Setiap luas dikalikan faktor yang sama \(\det A\) (Teorema determinan).</dd>
+<dt>Asumsi grup</dt><dd>\(x'=Ax+b\), \(\det A\neq0\): seluruh \(\mathrm{Aff}(n)\) dan subgrupnya.</dd>
+<dt>Derivasi</dt><dd>\[\frac{\operatorname{luas}(T_1')}{\operatorname{luas}(T_2')}=\frac{\det A\cdot\operatorname{luas}(T_1)}{\det A\cdot\operatorname{luas}(T_2)}=\frac{\operatorname{luas}(T_1)}{\operatorname{luas}(T_2)}.\]</dd>
+<dt>Kesimpulan</dt><dd>Rasio luas dan rasio volume invarian afin, walau luas itu sendiri tidak.</dd>
+<dt>Batas</dt><dd>Di bawah \(\mathrm{PGL}(3,\mathbb R)\) yang tidak afin, faktor \(\det H/w^3\) bergantung posisi, jadi rasio berubah: segitiga di dekat garis yang dikirim ke tak hingga membesar jauh lebih cepat.</dd>
+</dl></template>
+
+<template id="pf-parallel"><dl>
+<dt>Definisi</dt><dd>Dua garis sejajar bila titik potongnya berada di garis tak hingga \(\ell_\infty=(0,0,1)^{\mathsf T}\), yaitu arahnya sebanding.</dd>
+<dt>Hukum transformasi</dt><dd>Arah \(u\mapsto Au\). Secara proyektif, garis \(\ell\mapsto M^{-\mathsf T}\ell\).</dd>
+<dt>Asumsi grup</dt><dd>\(M\) afin. Tepat ini syaratnya: \(M\) afin \(\iff M^{-\mathsf T}\ell_\infty\sim\ell_\infty\) (Bab 5, Latihan 4).</dd>
+<dt>Derivasi</dt><dd>Bila \(u_2=\lambda u_1\) maka \(Au_2=\lambda Au_1\). Secara proyektif: titik potong \(x=\ell_1\times\ell_2\) memenuhi \(\ell_\infty^{\mathsf T}x=0\). Untuk \(M\) afin, baris terakhirnya \((0,\dots,0,c)\), jadi \(M^{\mathsf T}\ell_\infty=c\,\ell_\infty\) dan \[\ell_\infty^{\mathsf T}(Mx)=(M^{\mathsf T}\ell_\infty)^{\mathsf T}x=c\,\ell_\infty^{\mathsf T}x=0.\]</dd>
+<dt>Kesimpulan</dt><dd>Paralelisme invarian di seluruh grup afin, dan karakteristik bagi grup afin di dalam grup proyektif.</dd>
+<dt>Batas</dt><dd>Untuk \(H\) proyektif tak afin, \(\ell_\infty\) dikirim ke garis biasa (cakrawala), dan rel sejajar bertemu di titik hilang yang berhingga.</dd>
+</dl></template>
+
+<template id="pf-affcomb"><dl>
+<dt>Definisi</dt><dd>Kombinasi afin \(\sum\lambda_ip_i\) dengan \(\sum\lambda_i=1\): titik tengah, titik berat, titik pada garis. Rasio ruas berarah: bila \(P_2=P_1+t(P_3-P_1)\) maka \(P_1P_2:P_2P_3=t:(1-t)\).</dd>
+<dt>Hukum transformasi</dt><dd>\(f(x)=Ax+b\).</dd>
+<dt>Asumsi grup</dt><dd>Seluruh \(\mathrm{Aff}(n)\). Syarat \(\sum\lambda_i=1\) mutlak perlu.</dd>
+<dt>Derivasi</dt><dd>\[f\Big(\sum\lambda_ip_i\Big)=A\sum\lambda_ip_i+b=\sum\lambda_i(Ap_i+b)=\sum\lambda_if(p_i)\quad\text{karena }\textstyle\sum\lambda_i\,b=b.\]</dd>
+<dt>Kesimpulan</dt><dd>Peta afin <em>ekuivarian</em> terhadap kombinasi afin: titik berat dipetakan ke titik berat, titik tengah ke titik tengah, rasio pada satu garis tetap.</dd>
+<dt>Batas</dt><dd>Kombinasi dengan \(\sum\lambda_i\neq1\) tidak dipertahankan (suku translasi tersisa). Peta proyektif tak afin merusaknya: titik tengah rel tidak tampak di tengah dalam perspektif.</dd>
+</dl></template>
+
+<template id="pf-incidence"><dl>
+<dt>Definisi</dt><dd>Titik \(\tilde x\) pada garis \(\ell\) bila \(\ell^{\mathsf T}\tilde x=0\). Tiga titik segaris bila \(\det[\tilde x_1\ \tilde x_2\ \tilde x_3]=0\). Tiga garis konkuren bila \(\det[\ell_1\ \ell_2\ \ell_3]=0\).</dd>
+<dt>Hukum transformasi</dt><dd>\(\tilde x'=H\tilde x\) dan \(\ell'=H^{-\mathsf T}\ell\).</dd>
+<dt>Asumsi grup</dt><dd>\(H\) invertibel, jadi seluruh \(\mathrm{PGL}(3,\mathbb R)\) beserta semua subgrupnya. Wakil skalar \(\lambda H\) tidak berpengaruh karena nol tetap nol.</dd>
+<dt>Derivasi</dt><dd>\[\ell'^{\mathsf T}\tilde x'=\ell^{\mathsf T}H^{-1}H\tilde x=\ell^{\mathsf T}\tilde x,\qquad\det[H\tilde x_i]=\det H\cdot\det[\tilde x_i],\qquad\det[H^{-\mathsf T}\ell_i]=(\det H)^{-1}\det[\ell_i].\]</dd>
+<dt>Kesimpulan</dt><dd>Insidensi, kolinearitas, dan konkurensi invarian proyektif, juga bagi titik yang terpetakan ke tak hingga (perhitungan homogen tidak pernah membagi dengan \(w\)).</dd>
+<dt>Batas</dt><dd>Matriks singular bukan unsur grup: ia bisa meruntuhkan titik-titik berbeda menjadi satu, dan laboratorium menolaknya.</dd>
+</dl></template>
+
+<template id="pf-cross"><dl>
+<dt>Definisi</dt><dd>Untuk empat titik berbeda dan segaris, dengan \(O\) di luar garisnya: \[(A,B;C,D)=\frac{[A\,C\,O]\,[B\,D\,O]}{[B\,C\,O]\,[A\,D\,O]},\qquad [P\,Q\,R]=\det[\tilde P\ \tilde Q\ \tilde R].\] Dalam koordinat afin pada garis ini sama dengan \(\frac{(c-a)(d-b)}{(c-b)(d-a)}\).</dd>
+<dt>Hukum transformasi</dt><dd>\(\tilde X\mapsto H\tilde X\) untuk keempat titik dan untuk \(O\).</dd>
+<dt>Asumsi grup</dt><dd>\(H\in\mathrm{GL}(3,\mathbb R)\); titik berbeda dan segaris. Tidak perlu titik tetap berhingga.</dd>
+<dt>Derivasi</dt><dd>Setiap faktor \([\,\cdot\,\cdot\,\cdot\,]\) menjadi \(\det H\cdot[\,\cdot\,\cdot\,\cdot\,]\); ada dua faktor di atas dan dua di bawah, jadi \(\det H\) saling menghapus. Mengganti wakil \(\tilde A\) dengan \(\mu\tilde A\) mengalikan satu faktor di atas dan satu di bawah dengan \(\mu\). Nilainya tidak bergantung pada \(O\) di luar garis.</dd>
+<dt>Kesimpulan</dt><dd>Cross-ratio invarian di bawah seluruh grup proyektif; ia invarian proyektif paling dasar dari empat titik segaris.</dd>
+<dt>Batas</dt><dd>Tak terdefinisi bila dua titik berimpit. Tidak dipertahankan oleh peta yang tidak proyektif, misalnya \((x,y)\mapsto(x^3,y)\) pada sumbu \(x\).</dd>
+</dl></template>
+
+<template id="pf-conic"><dl>
+<dt>Definisi</dt><dd>Konik \(\{\tilde x:\tilde x^{\mathsf T}C\tilde x=0\}\) dengan \(C\) simetris (di 3D: kuadrik, \(4\times4\)). Kelas proyektifnya ditentukan signatur \(C\) (sampai tanda keseluruhan); jenis afinnya oleh tanda \(\det\) blok kiri atas \(B\).</dd>
+<dt>Hukum transformasi</dt><dd>\(C'=H^{-\mathsf T}CH^{-1}\), karena \(\tilde x'^{\mathsf T}C'\tilde x'=\tilde x^{\mathsf T}H^{\mathsf T}H^{-\mathsf T}CH^{-1}H\tilde x=\tilde x^{\mathsf T}C\tilde x\).</dd>
+<dt>Asumsi grup</dt><dd>Signatur: seluruh \(\mathrm{PGL}\). Jenis afin: \(H\) afin. Lingkaran/bola: \(\mathrm{Sim}(n)\).</dd>
+<dt>Derivasi</dt><dd>\(C'\) kongruen dengan \(C\), jadi hukum inersia Sylvester memberi signatur yang sama. Untuk \(H=\begin{psmallmatrix}A&b\\0&1\end{psmallmatrix}\), blok kiri atas menjadi \(B'=A^{-\mathsf T}BA^{-1}\) sehingga \(\det B'=\det B/(\det A)^2\) bertanda sama. Untuk \(A=sQ\), \(B=\beta I\) menjadi \(s^{-2}\beta I\).</dd>
+<dt>Kesimpulan</dt><dd>Konik riil tak merosot tetap konik riil tak merosot di bawah proyektif; elips, parabola, hiperbola dibedakan hanya oleh geometri afin; lingkaran hanya oleh kesebangunan.</dd>
+<dt>Batas</dt><dd>Peta proyektif yang memotong konik dengan garis yang dikirim ke tak hingga mengubah elips menjadi hiperbola (Tafel 7 di halaman arsitektur).</dd>
+</dl></template>
+
+<template id="pf-linear"><dl>
+<dt>Definisi</dt><dd>\(\operatorname{rank}V=\dim\operatorname{span}\{v_i\}\) untuk \(V=[v_1\cdots v_k]\); \(\dim\ker V=k-\operatorname{rank}V\) (rank–nulitas); \(\dim\operatorname{im}V=\operatorname{rank}V\).</dd>
+<dt>Hukum transformasi</dt><dd>Vektor (perpindahan) \(V\mapsto AV\); translasi bertindak trivial pada perpindahan.</dd>
+<dt>Asumsi grup</dt><dd>\(A\) invertibel: seluruh grup afin dan linear.</dd>
+<dt>Derivasi</dt><dd>\(AVc=0\iff Vc=0\) karena \(A\) injektif, jadi \(\ker(AV)=\ker V\); maka \(\operatorname{rank}(AV)=k-\dim\ker V=\operatorname{rank}V\). Kebergantungan linear \(\sum c_iv_i=0\) dipertahankan dengan koefisien yang sama.</dd>
+<dt>Kesimpulan</dt><dd>Rank, kebergantungan linear, dimensi kernel dan image invarian di bawah \(\mathrm{GL}(n)\), dan karena itu di bawah semua subgrup dan grup afin.</dd>
+<dt>Batas</dt><dd>Matriks singular dapat menurunkan rank; ia bukan unsur grup dan ditolak. Untuk peta proyektif tak afin, "vektor perpindahan" tidak terdefinisi.</dd>
+</dl></template>
+
+<template id="pf-origin"><dl>
+<dt>Definisi</dt><dd>Titik asal tetap: \(f(0)=0\).</dd>
+<dt>Hukum transformasi</dt><dd>\(f(x)=Ax+b\), jadi \(f(0)=b\).</dd>
+<dt>Asumsi grup</dt><dd>\(b=0\): grup linear \(\mathrm{GL}(n)\), \(\mathrm{SL}(n)\), \(\mathrm O(n)\), \(\mathrm{SO}(n)\).</dd>
+<dt>Derivasi</dt><dd>\(A\cdot0=0\).</dd>
+<dt>Kesimpulan</dt><dd>\(\mathrm{GL}(n)\) adalah stabilizer titik asal di \(\mathrm{Aff}(n)\) (Bab 3). Titik asal adalah struktur tambahan yang membedakan ruang vektor dari ruang afin.</dd>
+<dt>Batas</dt><dd>Grup dengan translasi (\(\mathrm E\), \(\mathrm{SE}\), \(\mathrm{Sim}\), \(\mathrm{Aff}\)) tidak menetapkan titik mana pun secara umum.</dd>
+</dl></template>

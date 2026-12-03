@@ -1,0 +1,25 @@
+
+<section class="band chap" id="komposisi">
+<div class="wrap">
+<h2>Eksperimen komposisi grup</h2>
+<p class="lead" style="max-width:74ch">Dua unsur \(g_1,g_2\), diterapkan berurutan. Aksioma aksi \(g_1\cdot(g_2\cdot x)=(g_1g_2)\cdot x\) diperiksa titik demi titik; urutan dibalik untuk menguji komutativitas; invers dihitung dan dikembalikan ke identitas.</p>
+<div class="ctl"><span class="lbl">Mode</span><div class="seg" id="cp-mode" role="group" aria-label="Mode komposisi"><button class="btn" type="button" data-m="2d" aria-pressed="true">transformasi bidang</button><button class="btn" type="button" data-m="3d" aria-pressed="false">rotasi 3D</button><button class="btn" type="button" data-m="q" aria-pressed="false">perkalian kuaternion</button></div></div>
+<div class="labg">
+<div>
+<div id="cp-g1" class="params"></div>
+<div id="cp-g2" class="params"></div>
+<div class="ctl"><button class="btn" type="button" id="cp-swap">Tukar g₁ dan g₂</button><button class="btn" type="button" id="cp-inv" aria-pressed="false">Terapkan (g₁g₂)⁻¹</button></div>
+<div class="cv drag sq2"><canvas id="cp-cv" aria-label="Objek di bawah g₁g₂ dan g₂g₁"></canvas><span class="cvlab" id="cp-cvl"></span></div>
+</div>
+<div><div class="ro" id="cp-out"></div></div>
+</div>
+<dl class="spec">
+<dt>Objek awal</dt><dd><span class="c-b">Biru</span>: huruf F (tanpa simetri, sehingga orientasi terlihat) atau bingkai 3D.</dd>
+<dt>Parameter</dt><dd>Jenis dan parameter \(g_1\), \(g_2\).</dd>
+<dt>Hasil</dt><dd><span class="c-r">Merah</span>: \(g_1g_2\cdot x\). Putus-putus: \(g_2g_1\cdot x\). Tipis: langkah antara \(g_2\cdot x\).</dd>
+<dt>Persamaan</dt><dd>\(M_{g_1g_2}=M_1M_2\); \([g_1,g_2]=0\iff M_1M_2=M_2M_1\); \((g_1g_2)^{-1}=g_2^{-1}g_1^{-1}\).</dd>
+<dt>Invarian</dt><dd><span class="c-y">Kuning</span>: kesamaan \(g_1(g_2x)=(g_1g_2)x\), yang selalu berlaku karena perkalian matriks asosiatif.</dd>
+<dt>Yang berubah</dt><dd>Hasil akhir bila urutan dibalik, kecuali kedua unsur komut.</dd>
+</dl>
+</div>
+</section>

@@ -1,0 +1,57 @@
+<style>
+.mx.c4{grid-template-columns:repeat(4,auto)}
+.inv-tab .vv{font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.45}
+.inv-tab small{color:var(--mut)}
+.labg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px 28px;align-items:start}
+@media(max-width:1020px){.labg{grid-template-columns:minmax(0,1fr)}}
+.lbl{font:14px "IBM Plex Mono",monospace;color:var(--mut);min-width:7.5em}
+.seg .btn{min-height:40px;padding:0 11px}
+.params{display:flex;flex-wrap:wrap;gap:4px 22px;margin:6px 0 10px}
+.params .rng{flex:1 1 230px}
+.mtx-in{display:inline-grid;gap:4px;padding:4px 8px;border-left:1.5px solid var(--ink);border-right:1.5px solid var(--ink);margin:4px 0}
+.mtx-in input{width:5.2em;font:16px "IBM Plex Mono",monospace;padding:6px 4px;border:1px solid var(--rule);border-radius:3px;background:var(--bg);color:var(--ink);text-align:right}
+.mtx-in input:focus-visible{outline:2px solid var(--blue)}
+.mtx-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font:14px "IBM Plex Mono",monospace}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:14px "IBM Plex Mono",monospace;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--ink)}
+.cv.sq2{height:auto;aspect-ratio:1/1;max-height:640px}
+.inv-tab td,.inv-tab th{font-size:13px;padding:6px 7px;vertical-align:middle}
+.inv-tab td.v{font-family:"IBM Plex Mono",monospace;text-align:right;white-space:nowrap}
+.inv-tab tbody tr{cursor:pointer}
+.inv-tab tbody tr:hover td{background:var(--panel)}
+.inv-tab tbody tr.sel td{background:var(--yelbg)}
+.inv-tab .pb{all:unset;cursor:pointer;font-family:"Libre Caslon Text",Georgia,serif;font-size:14px;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.inv-tab .pb:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.fam{display:inline-block;min-width:1.6em;text-align:center;font:12px "IBM Plex Mono",monospace;border:1px solid var(--rule);border-radius:3px;margin-right:6px;color:var(--mut)}
+.st{display:inline-block;font:12px "IBM Plex Mono",monospace;padding:2px 6px;border-radius:3px;white-space:nowrap}
+.st-inv{background:var(--yel);color:#141519}
+.st-el{border:1px solid var(--yel);color:var(--yelt)}
+.st-num{border:1px dashed var(--mut);color:var(--mut)}
+.st-chg{color:var(--mut);border:1px solid var(--rule)}
+.st-undef{color:var(--mut);font-style:italic}
+.st-bad{background:var(--red);color:#fff}
+.proof{background:var(--panel);border-radius:4px;padding:12px 16px;margin-top:12px;font-size:15px;min-height:6em}
+.proof h4{margin:0 0 .35em}
+.proof .pst{font:13px "IBM Plex Mono",monospace;margin:.2em 0 .6em}
+.proof dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:0}
+.proof dt{font-weight:700}
+.proof dd{margin:0}
+@media(max-width:600px){.proof dl{grid-template-columns:minmax(0,1fr)}.proof dd{margin-bottom:6px}}
+.msg{font:14px "IBM Plex Mono",monospace;padding:8px 10px;border-radius:3px;margin:6px 0}
+.msg.bad{background:var(--red);color:#fff}
+.msg.note{background:var(--panel)}
+.tests li{font:13px "IBM Plex Mono",monospace;margin:.25em 0}
+</style>
+<header class="band top">
+<div class="wrap">
+<div>
+<h1>The Universal Invariance Laboratory</h1>
+<p class="sub">Laboratorium interaktif untuk grup transformasi, struktur geometris, dan analisis invarian. Bagian kedua dari <a href="index.html">The Mathematical Architecture of Transformation, Geometry &amp; Invariance</a>.</p>
+</div>
+<p class="q"><b>Prinsip</b>Geometry is not merely the study of shapes. It is the study of structures, transformations, and the properties that survive them.</p>
+</div>
+</header>
+<nav class="toc" aria-label="Bagian laboratorium">
+<a href="index.html">← Arsitektur</a><a href="#cara">Cara kerja</a><a href="#lab2d">Lab 2D</a><a href="#lab3d">Lab 3D</a><a href="#komposisi">Komposisi grup</a><a href="#proyektif-lab">Proyektif</a><a href="#tensor-lab">Tensor &amp; representasi</a><a href="#kuaternion-lab">Kuaternion</a><a href="#spinor-lab">Spinor</a><a href="#validasi">Validasi</a>
+</nav>
+<main>

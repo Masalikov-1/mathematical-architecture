@@ -1,0 +1,35 @@
+
+<section class="band chap" id="lab3d">
+<div class="wrap">
+<h2>Lab 3D: grup transformasi ruang</h2>
+<p class="lead" style="max-width:72ch">Delapan grup bertindak pada titik, vektor, bingkai, polihedron, bola, dan kisi. Rotasi dapat diberikan lewat sumbu-sudut, sudut Euler, atau kuaternion satuan; ketiganya dibandingkan langsung. Seret kanvas untuk memutar kamera.</p>
+<div class="labg">
+<div>
+<div class="ctl"><span class="lbl">Objek</span><div class="seg" id="l3-obj" role="group" aria-label="Objek 3D"></div></div>
+<div class="ctl"><span class="lbl">Grup G</span><div class="seg" id="l3-grp" role="group" aria-label="Grup 3D"></div></div>
+<div class="ctl"><span class="lbl">Transformasi dasar</span><div class="seg" id="l3-pre" role="group" aria-label="Transformasi dasar 3D">
+<button class="btn" type="button" data-p="id">identitas</button><button class="btn" type="button" data-p="tr">translasi</button><button class="btn" type="button" data-p="rot">rotasi sumbu sembarang</button><button class="btn" type="button" data-p="ref">pencerminan</button><button class="btn" type="button" data-p="usc">skala seragam</button><button class="btn" type="button" data-p="nsc">skala tak seragam</button><button class="btn" type="button" data-p="sh">shear</button><button class="btn" type="button" data-p="rig">gerak tegar</button><button class="btn" type="button" data-p="gl">linear umum</button></div></div>
+<div class="ctl" id="l3-rmw"><span class="lbl">Rotasi lewat</span><div class="seg" id="l3-rm" role="group" aria-label="Representasi rotasi"><button class="btn" type="button" data-m="aa" aria-pressed="true">sumbu-sudut</button><button class="btn" type="button" data-m="eu" aria-pressed="false">Euler ZYX</button><button class="btn" type="button" data-m="q" aria-pressed="false">kuaternion</button></div></div>
+<div id="l3-par" class="params"></div>
+<div class="cv drag sq2"><canvas id="l3-cv" aria-label="Ruang tiga dimensi dengan objek awal dan hasil"></canvas><span class="cvlab">seret untuk memutar kamera</span></div>
+<div class="ro" id="l3-mx" style="margin-top:8px"></div>
+</div>
+<div>
+<div class="ro" id="l3-sum"></div>
+<div id="l3-rot"></div>
+<div class="scroll"><table class="inv-tab stack" id="l3-tab"><thead><tr><th>Sifat</th><th>Awal → sesudah</th><th>Teorema untuk G dan status</th></tr></thead><tbody></tbody></table></div>
+<div class="proof" id="l3-proof" aria-live="polite"></div>
+</div>
+</div>
+<h3>Tiga representasi rotasi, satu grup</h3>
+<p style="max-width:76ch">Matriks rotasi \(R\in\mathrm{SO}(3)\), sudut Euler \((\psi,\theta,\phi)\) dengan \(R=R_z(\psi)R_y(\theta)R_x(\phi)\), dan kuaternion satuan \(q\) dengan \(v\mapsto qv\bar q\) menggambarkan unsur grup yang sama. Bedanya ada pada peta koordinatnya. Sudut Euler adalah peta koordinat lokal yang singular di \(\theta=\pm90^\circ\) (gimbal lock: hanya \(\psi\mp\phi\) yang berpengaruh), sehingga dua tripel berbeda bisa memberi \(R\) yang sama. Kuaternion satuan menutupi \(\mathrm{SO}(3)\) secara ganda: \(q\) dan \(-q\) memberi \(R\) yang sama karena \((-q)v\overline{(-q)}=qv\bar q\), sedangkan matriks \(R\) itu sendiri tunggal. Panel di atas menghitung ketiganya dan memeriksa kesamaannya secara numerik.</p>
+<dl class="spec">
+<dt>Objek awal</dt><dd><span class="c-b">Biru</span>: objek 3D yang dipilih.</dd>
+<dt>Parameter</dt><dd>Grup dan parameter unsurnya; untuk grup berotasi, representasi rotasi yang dipakai.</dd>
+<dt>Hasil</dt><dd><span class="c-r">Merah</span>: objek hasil \(x\mapsto Ax+b\).</dd>
+<dt>Persamaan</dt><dd>\(\tilde x'=\begin{psmallmatrix}A&b\\0&1\end{psmallmatrix}\tilde x\); untuk kuaternion \(A=R(\hat q)\), \(\hat q=q/|q|\).</dd>
+<dt>Invarian</dt><dd><span class="c-y">Kuning</span>: struktur pada baris tabel yang dipilih, bila dipertahankan.</dd>
+<dt>Yang berubah</dt><dd>Putus-putus abu: struktur pada baris yang dipilih, bila berubah.</dd>
+</dl>
+</div>
+</section>

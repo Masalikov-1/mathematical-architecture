@@ -1,0 +1,32 @@
+
+<section class="band chap" id="lab2d">
+<div class="wrap">
+<h2>Lab 2D: transformasi dan invarian di bidang</h2>
+<p class="lead" style="max-width:72ch">Pilih objek, pilih grup, atur parameter unsurnya. Seret titik biru untuk mengubah konfigurasi awal. Ketuk baris tabel untuk membuka buktinya.</p>
+<div class="labg">
+<div>
+<div class="ctl"><span class="lbl">Objek</span><div class="seg" id="l2-obj" role="group" aria-label="Objek"></div></div>
+<div class="ctl" id="l2-kindw" hidden><span class="lbl">Jenis konik</span><div class="seg" id="l2-kind" role="group" aria-label="Jenis konik"><button class="btn" type="button" data-k="elips" aria-pressed="true">elips</button><button class="btn" type="button" data-k="hiperbola" aria-pressed="false">hiperbola</button><button class="btn" type="button" data-k="parabola" aria-pressed="false">parabola</button></div></div>
+<div class="ctl"><span class="lbl">Grup G</span><div class="seg" id="l2-grp" role="group" aria-label="Grup"></div></div>
+<div class="ctl"><span class="lbl">Transformasi dasar</span><div class="seg" id="l2-pre" role="group" aria-label="Transformasi dasar">
+<button class="btn" type="button" data-p="id">identitas</button><button class="btn" type="button" data-p="tr">translasi</button><button class="btn" type="button" data-p="rot">rotasi</button><button class="btn" type="button" data-p="ref">pencerminan</button><button class="btn" type="button" data-p="sc">skala</button><button class="btn" type="button" data-p="nsc">skala tak seragam</button><button class="btn" type="button" data-p="sh">shear</button><button class="btn" type="button" data-p="aff">afin umum</button><button class="btn" type="button" data-p="proj">proyektif</button><button class="btn" type="button" data-p="sing">matriks singular</button></div></div>
+<div id="l2-par" class="params"></div>
+<div class="cv drag sq2"><canvas id="l2-cv" aria-label="Bidang dengan objek awal dan hasil transformasi"></canvas><span class="cvlab">seret titik biru</span></div>
+<div class="ro" id="l2-mx" style="margin-top:8px"></div>
+</div>
+<div>
+<div class="ro" id="l2-sum"></div>
+<div class="scroll"><table class="inv-tab stack" id="l2-tab"><thead><tr><th>Sifat</th><th>Awal → sesudah</th><th>Teorema untuk G dan status</th></tr></thead><tbody></tbody></table></div>
+<div class="proof" id="l2-proof" aria-live="polite"></div>
+</div>
+</div>
+<dl class="spec">
+<dt>Objek awal</dt><dd><span class="c-b">Biru</span>: konfigurasi yang dipilih; titik kontrolnya dapat diseret.</dd>
+<dt>Parameter</dt><dd>Grup \(G\) dan parameter unsur \(g\): sudut, skala, shear, translasi, atau entri matriks. Masukan yang bukan anggota grup ditolak dengan alasannya.</dd>
+<dt>Hasil</dt><dd><span class="c-r">Merah</span>: \(g\cdot X\). Titik yang terpetakan ke tak hingga (\(w=0\)) digambar sebagai panah di tepi kanvas.</dd>
+<dt>Persamaan</dt><dd>\(\tilde x'\sim M\tilde x\); garis \(\ell'=M^{-\mathsf T}\ell\); konik \(C'=M^{-\mathsf T}CM^{-1}\); vektor perpindahan \(u'=Au\) (hanya untuk \(M\) afin).</dd>
+<dt>Invarian</dt><dd><span class="c-y">Kuning</span> di kanvas: struktur pada baris yang dipilih, bila dipertahankan. Tabel memisahkan jaminan teorema dari bukti numerik.</dd>
+<dt>Yang berubah</dt><dd>Putus-putus abu: struktur pada baris yang dipilih, bila berubah.</dd>
+</dl>
+</div>
+</section>

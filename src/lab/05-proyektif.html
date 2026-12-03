@@ -1,0 +1,26 @@
+
+<section class="band chap" id="proyektif-lab">
+<div class="wrap">
+<h2>Eksperimen geometri proyektif</h2>
+<p class="lead" style="max-width:74ch">Koordinat homogen, titik di tak hingga, transformasi garis dan konik, cross-ratio, dan dualitas dalam satu lingkungan. Seret empat titik segaris (biru) atau ujung garisnya. Matriks \(H\) dapat diubah manual; matriks singular ditolak.</p>
+<div class="ctl"><span class="lbl">Contoh H</span><div class="seg" id="pj-pre" role="group" aria-label="Contoh H"><button class="btn" type="button" data-p="id">identitas</button><button class="btn" type="button" data-p="aff">afin</button><button class="btn" type="button" data-p="persp">perspektif</button><button class="btn" type="button" data-p="inf">kirim P₂ ke tak hingga</button><button class="btn" type="button" data-p="sing">singular</button></div></div>
+<div class="labg">
+<div>
+<div class="mtx-wrap"><span>H =</span><div class="mtx-in" id="pj-H" style="grid-template-columns:repeat(3,auto)"></div><label class="chk"><input type="checkbox" id="pj-dual"> tampilkan dual</label></div>
+<div class="cv drag sq2"><canvas id="pj-cv" aria-label="Bidang proyektif: objek awal dan hasil"></canvas><span class="cvlab">bidang afin w = 1 (biru awal, merah hasil)</span></div>
+<div class="cv lo" id="pj-dualw" hidden><canvas id="pj-cv2" aria-label="Konfigurasi dual"></canvas><span class="cvlab">dual: titik ↔ garis</span></div>
+</div>
+<div><div class="ro" id="pj-out"></div><div class="scroll"><table class="inv-tab stack" id="pj-tab"><thead><tr><th>Objek</th><th>Homogen: awal → sesudah</th><th>Status</th></tr></thead><tbody></tbody></table></div></div>
+</div>
+<h3>Afin dan proyektif: perbedaannya di satu garis</h3>
+<p style="max-width:76ch">Geometri afin adalah geometri proyektif yang memilih satu garis istimewa, \(\ell_\infty=(0,0,1)^{\mathsf T}\). Transformasi proyektif \(H\) afin tepat bila \(H^{-\mathsf T}\ell_\infty\sim\ell_\infty\), yaitu baris terakhir \(H\) berbentuk \((0,0,c)\). Bila tidak, \(\ell_\infty\) dipetakan ke garis biasa (garis kuning putus-putus di kanvas: cakrawala), dan garis \(H^{\mathsf T}\ell_\infty\) di bidang awal (garis yang dikirim ke tak hingga) dipetakan ke \(\ell_\infty\). Titik pada garis itu memiliki \(w'=0\): laboratorium menuliskannya sebagai \([x:y:0]\) dan menggambarnya sebagai arah, bukan membagi dengan nol. Dualitas menukar titik \(\tilde x\) dengan garis \(\{\tilde y:\tilde x^{\mathsf T}\tilde y=0\}\): empat titik segaris menjadi empat garis konkuren dengan cross-ratio yang sama, dan garis bertransformasi kontragredien \(\ell\mapsto H^{-\mathsf T}\ell\).</p>
+<dl class="spec">
+<dt>Objek awal</dt><dd><span class="c-b">Biru</span>: \(P_1,\dots,P_4\) pada garis \(\ell\), lingkaran \(C\), garis kedua \(m\).</dd>
+<dt>Parameter</dt><dd>Sembilan entri \(H\); \(H\) dan \(\lambda H\) dianggap sama dan ditampilkan juga dalam bentuk normal.</dd>
+<dt>Hasil</dt><dd><span class="c-r">Merah</span>: \(H\tilde P_i\), \(H^{-\mathsf T}\ell\), \(H^{-\mathsf T}CH^{-1}\).</dd>
+<dt>Persamaan</dt><dd>\((A,B;C,D)=\frac{[ACO][BDO]}{[BCO][ADO]}\); titik di tak hingga: \(w=0\).</dd>
+<dt>Invarian</dt><dd><span class="c-y">Kuning</span>: cross-ratio, insidensi \(P_i\in\ell\), signatur konik.</dd>
+<dt>Yang berubah</dt><dd>Jarak, paralelisme (bila \(H\) tak afin), jenis afin konik, keberhinggaan titik.</dd>
+</dl>
+</div>
+</section>

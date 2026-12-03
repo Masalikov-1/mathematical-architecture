@@ -34,7 +34,7 @@ function netWidget(svgId,infoId,nodes,edges){
     edges.forEach(e=>{const on=inc.indexOf(e)>=0;e.g.classList.toggle('on',on);$$('.ed',e.g).forEach(z=>z.classList.toggle('on',on));if(e.tx)e.tx.classList.toggle('on',on);});
     svg.classList.add('dim');colorEdges();
     const li=inc.map(e=>{const o=e.a===n.id?byId[e.b]:byId[e.a];const dir=e.k==='two'?'↔':(e.a===n.id?'→':'←');return '<li><b>'+dir+' '+o.label+'</b>: '+e.d+'</li>';}).join('');
-    info.innerHTML='<h4>'+n.label+'</h4><p>'+n.d+'</p>'+(li?'<ul>'+li+'</ul>':'');
+    info.innerHTML='<h4>'+n.label+'</h4><p>'+n.d+'</p>'+(li?'<ul>'+li+'</ul>':'')+(n.lab?'<p><b>Coba di laboratorium:</b> '+n.lab.map(l=>'<a href="lab.html#'+l[0]+'">'+l[1]+'</a>').join(', ')+'</p>':'');
   }
   colorEdges();
   return colorEdges;
@@ -43,20 +43,21 @@ function netWidget(svgId,infoId,nodes,edges){
 widget('viz-map',()=>{
   const N=[
     {id:'F',x:450,y:40,label:'Fondasi: himpunan, relasi',d:'Himpunan, fungsi, relasi ekuivalensi, kuosien. Transformasi pertama-tama adalah bijeksi X → X; "sama" adalah kelas ekuivalensi (Bab 1).'},
-    {id:'A',x:270,y:130,label:'Struktur aljabar',d:'Grup, subgrup normal, kuosien, ring, field, modul, aljabar, aljabar Clifford (Bab 1, 6). Menyediakan cara menyusun, membatalkan, dan mengklasifikasi.'},
-    {id:'L',x:630,y:130,label:'Aljabar linear',d:'Ruang vektor atas field, peta linear, matriks, dual V*. Membuat transformasi dapat dihitung.'},
+    {id:'A',x:270,y:130,label:'Struktur aljabar',lab:[['komposisi','komposisi grup']],d:'Grup, subgrup normal, kuosien, ring, field, modul, aljabar, aljabar Clifford (Bab 1, 6). Menyediakan cara menyusun, membatalkan, dan mengklasifikasi.'},
+    {id:'L',x:630,y:130,label:'Aljabar linear',lab:[['lab2d','invarian aljabar linear (Lab 2D)'],['tensor-lab','panel tensor']],d:'Ruang vektor atas field, peta linear, matriks, dual V*. Membuat transformasi dapat dihitung.'},
     {id:'g',x:80,y:240,label:'Aljabar Lie',d:'Ruang singgung grup di identitas dengan kurung [X,Y]. Versi infinitesimal dan linear dari grup (Bab 7).'},
-    {id:'G',x:270,y:240,label:'Grup transformasi',d:'Grup G yang bertindak pada ruang: GL, O, Sp, Aff, PGL, Lorentz (Bab 3). Pusat jaringan: hampir semua jalur melewatinya.'},
-    {id:'R',x:470,y:240,label:'Representasi',d:'Homomorfisme ρ: G → GL(V). Memecah simetri menjadi atom tak tereduksi (Bab 11).'},
-    {id:'P',x:790,y:240,label:'Geometri proyektif',d:'ℝPⁿ, PGL(n+1,ℝ), insidensi, cross-ratio (Bab 5). Wadah geometri Cayley–Klein.'},
-    {id:'X',x:270,y:360,label:'Ruang X ≅ G/H',d:'Ruang homogen: ruang dan grup saling menentukan (Bab 2). Stabilizer H menentukan geometri lokal.'},
-    {id:'T',x:470,y:360,label:'Tensor',d:'Unsur V⊗…⊗V*⊗…: representasi yang dibangun dari representasi dasar (Bab 8).'},
-    {id:'S',x:630,y:360,label:'Spinor, Spin(n)',d:'Representasi penutup ganda Spin(n) → SO(n) yang tidak turun ke SO(n) (Bab 10).'},
-    {id:'Q',x:800,y:360,label:'Kuaternion ℍ',d:'Aljabar pembagian berdimensi 4; kuaternion satuan = Sp(1) ≅ SU(2) ≅ Spin(3) (Bab 9).'},
-    {id:'I',x:80,y:470,label:'Invarian, simetri',d:'Fungsi pada X/G; stabilizer; ekuivarian dan kovarian (Bab 2, 12).'},
+    {id:'G',x:270,y:240,label:'Grup transformasi',lab:[['lab2d','Lab 2D'],['lab3d','Lab 3D'],['komposisi','komposisi grup']],d:'Grup G yang bertindak pada ruang: GL, O, Sp, Aff, PGL, Lorentz (Bab 3). Pusat jaringan: hampir semua jalur melewatinya.'},
+    {id:'R',x:470,y:240,label:'Representasi',lab:[['tensor-lab','ρ: G → GL(V) dan representasi tensor']],d:'Homomorfisme ρ: G → GL(V). Memecah simetri menjadi atom tak tereduksi (Bab 11).'},
+    {id:'P',x:790,y:240,label:'Geometri proyektif',lab:[['proyektif-lab','eksperimen proyektif']],d:'ℝPⁿ, PGL(n+1,ℝ), insidensi, cross-ratio (Bab 5). Wadah geometri Cayley–Klein.'},
+    {id:'X',x:270,y:360,label:'Ruang X ≅ G/H',lab:[['lab2d','Lab 2D'],['lab3d','Lab 3D']],d:'Ruang homogen: ruang dan grup saling menentukan (Bab 2). Stabilizer H menentukan geometri lokal.'},
+    {id:'T',x:470,y:360,label:'Tensor',lab:[['tensor-lab','aktif dan pasif']],d:'Unsur V⊗…⊗V*⊗…: representasi yang dibangun dari representasi dasar (Bab 8).'},
+    {id:'S',x:630,y:360,label:'Spinor, Spin(n)',lab:[['spinor-lab','SU(2) → SO(3)']],d:'Representasi penutup ganda Spin(n) → SO(n) yang tidak turun ke SO(n) (Bab 10).'},
+    {id:'Q',x:800,y:360,label:'Kuaternion ℍ',lab:[['kuaternion-lab','eksperimen kuaternion'],['lab3d','tiga representasi rotasi']],d:'Aljabar pembagian berdimensi 4; kuaternion satuan = Sp(1) ≅ SU(2) ≅ Spin(3) (Bab 9).'},
+    {id:'I',x:80,y:470,label:'Teori invarian',lab:[['lab2d','deteksi invarian dan bukti'],['lab3d','invarian 3D']],d:'Invarian = fungsi pada X/G; invarian relatif (determinan), diferensial, aljabar, topologis; dibedakan dari kovarian dan ekuivarian (Bab 2, 12).'},
+    {id:'Act',x:80,y:360,label:'Aksi grup G×X→X',lab:[['lab2d','Lab 2D'],['komposisi','g₁(g₂x) = (g₁g₂)x']],d:'Homomorfisme G → Sym(X): e·x = x dan g·(h·x) = (gh)·x. Orbit dan stabilizer; aksi linear pada ruang vektor adalah representasi (Bab 2, 11).'},
     {id:'D',x:270,y:480,label:'Bundle, koneksi',d:'Fiber bundle, bundle utama, koneksi, holonomi: Erlangen yang dilokalkan (Bab 13).'},
-    {id:'M',x:470,y:470,label:'Metrik g',d:'Tensor (0,2) simetris tak merosot; struktur yang dipertahankan O(n) atau O(p,q).'},
-    {id:'O',x:630,y:470,label:'O(n), SO(n)',d:'Grup ortogonal dan rotasi: invarian hasil kali dalam; π₁(SO(n)) = ℤ₂ untuk n ≥ 3.'},
+    {id:'M',x:470,y:470,label:'Metrik g',lab:[['tensor-lab','metrik: komponen berubah, objek tetap']],d:'Tensor (0,2) simetris tak merosot; struktur yang dipertahankan O(n) atau O(p,q).'},
+    {id:'O',x:630,y:470,label:'O(n), SO(n)',lab:[['lab3d','Lab 3D']],d:'Grup ortogonal dan rotasi: invarian hasil kali dalam; π₁(SO(n)) = ℤ₂ untuk n ≥ 3.'},
     {id:'N',x:80,y:600,label:'Hukum kekekalan',d:'Kuantitas yang konstan sepanjang gerak: energi, momentum, momentum sudut, muatan (Bab 12).'},
     {id:'Phi',x:340,y:600,label:'Fisika matematis',d:'Relativitas, mekanika kuantum, teori gauge, mekanika klasik.'},
     {id:'K',x:560,y:600,label:'Kelengkungan',d:'Tensor Riemann, kelengkungan Gauss, kelengkungan koneksi F, holonomi (Bab 13).'}
@@ -72,7 +73,9 @@ widget('viz-map',()=>{
     {a:'G',b:'g',k:'two',lab:'exp',d:'turunan di identitas memberi aljabar Lie; exp dan BCH memulihkan grup di sekitar identitas.'},
     {a:'G',b:'X',k:'two',lab:'G/H',d:'grup bertindak pada ruang; ruang homogen X ≅ G/H; grup = automorfisme ruang.'},
     {a:'G',b:'R',k:'k',lab:'ρ',d:'ρ: G → GL(V) menerjemahkan simetri menjadi matriks.'},
-    {a:'X',b:'I',k:'k',lab:'f(g·x)=f(x)',lt:0.6,dx:-12,d:'invarian = fungsi yang konstan pada orbit.'},
+    {a:'G',b:'Act',k:'k',lab:'aksi',lt:0.45,d:'grup bertindak lewat homomorfisme G → Sym(X).'},
+    {a:'Act',b:'X',k:'k',lab:'orbit',d:'orbit dan stabilizer; aksi transitif memberi X ≅ G/H.'},
+    {a:'Act',b:'I',k:'k',lab:'f(g·x)=f(x)',dx:52,d:'invarian = fungsi yang konstan pada orbit.'},
     {a:'P',b:'X',k:'k',lab:'Cayley–Klein',lt:0.1,dy:-6,d:'geometri metrik muncul sebagai stabilizer kuadrik di geometri proyektif.'},
     {a:'R',b:'T',k:'k',lab:'⊗',d:'tensor = hasil kali tensor representasi dasar dan dualnya.'},
     {a:'R',b:'S',k:'k',lab:'spin',lt:0.62,d:'representasi Spin(n) yang tidak turun ke SO(n) adalah spinor.'},

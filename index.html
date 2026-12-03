@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
+<meta name="build" content="202612031152">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arsitektur Transformasi dan Invariansi</title>
 <meta name="description" content="Penjelajahan interaktif dari Program Erlangen Klein, grup transformasi, geometri proyektif, grup Lie, tensor, kuaternion, spinor, teori representasi, sampai fiber bundle dan kelengkungan.">
@@ -210,11 +211,12 @@ td.n,th.n{text-align:right;white-space:nowrap}
 <span><i class="sw" style="background:var(--yel)"></i>yang invarian</span>
 <span><b>Definisi</b> bergaris atas</span><span><b>Teorema</b> berlatar abu</span><span><b>Intuisi</b> berlatar kuning</span><span><b>Bukti</b> bergaris kiri, diakhiri ∎</span>
 </div>
+<p class="lab-cta" style="margin:16px 0 0;font-size:17px"><b>Baru:</b> <a href="lab.html">The Universal Invariance Laboratory</a>, laboratorium interaktif untuk 15 grup transformasi, deteksi invarian otomatis, dan panel bukti.</p>
 </div>
 </section>
 
 <nav class="toc" aria-label="Daftar bab">
-<a href="#peta">Peta</a><a href="#prasyarat">1 Prasyarat</a><a href="#erlangen">2 Erlangen</a><a href="#hierarki">3 Hierarki grup</a><a href="#klasifikasi">4 Klasifikasi</a><a href="#proyektif">5 Proyektif</a><a href="#struktur">6 Struktur aljabar</a><a href="#lie">7 Grup Lie</a><a href="#tensor">8 Tensor</a><a href="#kuaternion">9 Kuaternion</a><a href="#spinor">10 Spinor</a><a href="#representasi">11 Representasi</a><a href="#invariansi">12 Invarian &amp; Noether</a><a href="#modern">13 Melampaui Erlangen</a><a href="#sintesis">14 Sintesis</a><a href="#referensi">Referensi</a>
+<a href="#peta">Peta</a><a href="#prasyarat">1 Prasyarat</a><a href="#erlangen">2 Erlangen</a><a href="#hierarki">3 Hierarki grup</a><a href="#klasifikasi">4 Klasifikasi</a><a href="#proyektif">5 Proyektif</a><a href="#struktur">6 Struktur aljabar</a><a href="#lie">7 Grup Lie</a><a href="#tensor">8 Tensor</a><a href="#kuaternion">9 Kuaternion</a><a href="#spinor">10 Spinor</a><a href="#representasi">11 Representasi</a><a href="#invariansi">12 Invarian &amp; Noether</a><a href="#modern">13 Melampaui Erlangen</a><a href="#sintesis">14 Sintesis</a><a href="#referensi">Referensi</a><a href="lab.html">Laboratorium ↗</a>
 </nav>
 
 
@@ -227,11 +229,11 @@ td.n,th.n{text-align:right;white-space:nowrap}
 <figure class="tafel wide" id="viz-map">
 <h3>Tafel 2. Peta besar arsitektur matematika</h3>
 <p class="cap">Simpul = struktur; panah = "dipakai untuk membangun"; panah dua arah = dualitas. Geser diagram ke samping di layar sempit.</p>
-<div class="scroll"><svg class="net" id="map-svg" viewBox="0 0 900 650" width="900" height="650" role="img" aria-label="Jaringan delapan belas struktur matematika dari fondasi sampai fisika matematis, dengan hubungan konstruksi dan dualitas"></svg></div>
+<div class="scroll"><svg class="net" id="map-svg" viewBox="0 0 900 650" width="900" height="650" role="img" aria-label="Jaringan sembilan belas struktur matematika dari fondasi sampai fisika matematis, dengan hubungan konstruksi dan dualitas"></svg></div>
 <div class="legend"><span><svg width="34" height="10"><line x1="2" y1="5" x2="26" y2="5" stroke="currentColor" stroke-width="1.4"/><path d="M26 1 L33 5 L26 9z" fill="currentColor"/></svg>dipakai untuk membangun</span><span><svg width="40" height="10"><path d="M8 1 L1 5 L8 9z" fill="currentColor"/><line x1="8" y1="5" x2="32" y2="5" stroke="currentColor" stroke-width="1.4"/><path d="M32 1 L39 5 L32 9z" fill="currentColor"/></svg>dualitas atau timbal balik</span><span><svg width="34" height="10"><line x1="2" y1="5" x2="26" y2="5" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 3"/><path d="M26 1 L33 5 L26 9z" fill="currentColor"/></svg>generalisasi</span></div>
 <div class="info" id="map-info" aria-live="polite"><h4>Ketuk sebuah simpul</h4><p>Misalnya <b>Grup transformasi</b>: hampir semua jalur melewatinya, tetapi ia sendiri dibangun dari aljabar linear dan struktur aljabar, dan ia "dibaca balik" oleh ruang yang ditindakinya.</p></div>
 <dl class="spec">
-<dt>Objek awal</dt><dd>Delapan belas struktur, dari fondasi himpunan sampai fisika matematis.</dd>
+<dt>Objek awal</dt><dd>Sembilan belas struktur, dari fondasi himpunan sampai fisika matematis.</dd>
 <dt>Parameter</dt><dd>Simpul yang dipilih.</dd>
 <dt>Hasil</dt><dd>Hubungan yang menyentuh simpul itu ditebalkan; kotak info menjelaskan mekanismenya.</dd>
 <dt>Persamaan kunci</dt><dd><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≅</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">G</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">G</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">GL</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mclose">)</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathbb">Z</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">Spin</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">SO</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">d</span><span class="mord">Γ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Γ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∧</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Γ</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1146em;vertical-align:-0.1944em;"></span><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9202em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">Q</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.0556em;"><span class="mord">˙</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>.</dd>
@@ -1677,6 +1679,8 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 
 <h3>14.4 Apa yang berasal dari Klein, dan apa yang tidak</h3>
 <p>Kontribusi Klein: gagasan bahwa geometri diklasifikasikan oleh grup dan invariannya; susunan geometri menurut inklusi grup; prinsip adjungsi; penempatan geometri metrik di dalam geometri proyektif (melanjutkan Cayley). Bukan dari Erlangen: geometri Riemann (1854, lebih awal dan berangkat dari arah lain); kalkulus tensor (Ricci, Levi-Civita); teori grup Lie (Lie sendiri); spinor (Cartan 1913, Dirac 1928); teori representasi (Frobenius 1896, Schur, Weyl); teorema Noether (1918); fiber bundle (Whitney, Ehresmann, Steenrod); teori gauge (Weyl, Yang–Mills). Cartan secara sadar menggeneralisasi Erlangen; yang lain tumbuh berdampingan dan kemudian terbukti cocok dengan kerangkanya.</p>
+<h3>14.5 Laboratorium: menguji semuanya sendiri</h3>
+<p><a href="lab.html">The Universal Invariance Laboratory</a> mengubah tabel 4.2 menjadi eksperimen. Pilih objek dan grup, lalu mesin inspeksi menghitung ulang setiap sifat dan memisahkan jaminan teorema dari bukti numerik: <a href="lab.html#lab2d">Lab 2D</a> (tujuh grup bidang, termasuk <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">PGL</span></span><span class="mopen">(</span><span class="mord">3</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathbb">R</span><span class="mclose">)</span></span></span></span>), <a href="lab.html#lab3d">Lab 3D</a> (delapan grup ruang, tiga representasi rotasi), <a href="lab.html#komposisi">komposisi grup</a>, <a href="lab.html#proyektif-lab">geometri proyektif</a> (titik di tak hingga, dualitas), <a href="lab.html#tensor-lab">tensor dan representasi</a> (aktif dan pasif), <a href="lab.html#kuaternion-lab">kuaternion</a>, dan <a href="lab.html#spinor-lab">spinor</a>.</p>
 <p>Peta di awal (<a href="#peta">Tafel 2</a>) kini dapat dibaca ulang: setiap panah adalah salah satu mekanisme yang sudah diturunkan, dan tidak ada simpul yang berdiri sendiri.</p>
 
 <div class="ex"><p><b class="lab">Latihan penutup</b></p><ol>
@@ -1983,7 +1987,7 @@ function netWidget(svgId,infoId,nodes,edges){
     edges.forEach(e=>{const on=inc.indexOf(e)>=0;e.g.classList.toggle('on',on);$$('.ed',e.g).forEach(z=>z.classList.toggle('on',on));if(e.tx)e.tx.classList.toggle('on',on);});
     svg.classList.add('dim');colorEdges();
     const li=inc.map(e=>{const o=e.a===n.id?byId[e.b]:byId[e.a];const dir=e.k==='two'?'↔':(e.a===n.id?'→':'←');return '<li><b>'+dir+' '+o.label+'</b>: '+e.d+'</li>';}).join('');
-    info.innerHTML='<h4>'+n.label+'</h4><p>'+n.d+'</p>'+(li?'<ul>'+li+'</ul>':'');
+    info.innerHTML='<h4>'+n.label+'</h4><p>'+n.d+'</p>'+(li?'<ul>'+li+'</ul>':'')+(n.lab?'<p><b>Coba di laboratorium:</b> '+n.lab.map(l=>'<a href="lab.html#'+l[0]+'">'+l[1]+'</a>').join(', ')+'</p>':'');
   }
   colorEdges();
   return colorEdges;
@@ -1992,20 +1996,21 @@ function netWidget(svgId,infoId,nodes,edges){
 widget('viz-map',()=>{
   const N=[
     {id:'F',x:450,y:40,label:'Fondasi: himpunan, relasi',d:'Himpunan, fungsi, relasi ekuivalensi, kuosien. Transformasi pertama-tama adalah bijeksi X → X; "sama" adalah kelas ekuivalensi (Bab 1).'},
-    {id:'A',x:270,y:130,label:'Struktur aljabar',d:'Grup, subgrup normal, kuosien, ring, field, modul, aljabar, aljabar Clifford (Bab 1, 6). Menyediakan cara menyusun, membatalkan, dan mengklasifikasi.'},
-    {id:'L',x:630,y:130,label:'Aljabar linear',d:'Ruang vektor atas field, peta linear, matriks, dual V*. Membuat transformasi dapat dihitung.'},
+    {id:'A',x:270,y:130,label:'Struktur aljabar',lab:[['komposisi','komposisi grup']],d:'Grup, subgrup normal, kuosien, ring, field, modul, aljabar, aljabar Clifford (Bab 1, 6). Menyediakan cara menyusun, membatalkan, dan mengklasifikasi.'},
+    {id:'L',x:630,y:130,label:'Aljabar linear',lab:[['lab2d','invarian aljabar linear (Lab 2D)'],['tensor-lab','panel tensor']],d:'Ruang vektor atas field, peta linear, matriks, dual V*. Membuat transformasi dapat dihitung.'},
     {id:'g',x:80,y:240,label:'Aljabar Lie',d:'Ruang singgung grup di identitas dengan kurung [X,Y]. Versi infinitesimal dan linear dari grup (Bab 7).'},
-    {id:'G',x:270,y:240,label:'Grup transformasi',d:'Grup G yang bertindak pada ruang: GL, O, Sp, Aff, PGL, Lorentz (Bab 3). Pusat jaringan: hampir semua jalur melewatinya.'},
-    {id:'R',x:470,y:240,label:'Representasi',d:'Homomorfisme ρ: G → GL(V). Memecah simetri menjadi atom tak tereduksi (Bab 11).'},
-    {id:'P',x:790,y:240,label:'Geometri proyektif',d:'ℝPⁿ, PGL(n+1,ℝ), insidensi, cross-ratio (Bab 5). Wadah geometri Cayley–Klein.'},
-    {id:'X',x:270,y:360,label:'Ruang X ≅ G/H',d:'Ruang homogen: ruang dan grup saling menentukan (Bab 2). Stabilizer H menentukan geometri lokal.'},
-    {id:'T',x:470,y:360,label:'Tensor',d:'Unsur V⊗…⊗V*⊗…: representasi yang dibangun dari representasi dasar (Bab 8).'},
-    {id:'S',x:630,y:360,label:'Spinor, Spin(n)',d:'Representasi penutup ganda Spin(n) → SO(n) yang tidak turun ke SO(n) (Bab 10).'},
-    {id:'Q',x:800,y:360,label:'Kuaternion ℍ',d:'Aljabar pembagian berdimensi 4; kuaternion satuan = Sp(1) ≅ SU(2) ≅ Spin(3) (Bab 9).'},
-    {id:'I',x:80,y:470,label:'Invarian, simetri',d:'Fungsi pada X/G; stabilizer; ekuivarian dan kovarian (Bab 2, 12).'},
+    {id:'G',x:270,y:240,label:'Grup transformasi',lab:[['lab2d','Lab 2D'],['lab3d','Lab 3D'],['komposisi','komposisi grup']],d:'Grup G yang bertindak pada ruang: GL, O, Sp, Aff, PGL, Lorentz (Bab 3). Pusat jaringan: hampir semua jalur melewatinya.'},
+    {id:'R',x:470,y:240,label:'Representasi',lab:[['tensor-lab','ρ: G → GL(V) dan representasi tensor']],d:'Homomorfisme ρ: G → GL(V). Memecah simetri menjadi atom tak tereduksi (Bab 11).'},
+    {id:'P',x:790,y:240,label:'Geometri proyektif',lab:[['proyektif-lab','eksperimen proyektif']],d:'ℝPⁿ, PGL(n+1,ℝ), insidensi, cross-ratio (Bab 5). Wadah geometri Cayley–Klein.'},
+    {id:'X',x:270,y:360,label:'Ruang X ≅ G/H',lab:[['lab2d','Lab 2D'],['lab3d','Lab 3D']],d:'Ruang homogen: ruang dan grup saling menentukan (Bab 2). Stabilizer H menentukan geometri lokal.'},
+    {id:'T',x:470,y:360,label:'Tensor',lab:[['tensor-lab','aktif dan pasif']],d:'Unsur V⊗…⊗V*⊗…: representasi yang dibangun dari representasi dasar (Bab 8).'},
+    {id:'S',x:630,y:360,label:'Spinor, Spin(n)',lab:[['spinor-lab','SU(2) → SO(3)']],d:'Representasi penutup ganda Spin(n) → SO(n) yang tidak turun ke SO(n) (Bab 10).'},
+    {id:'Q',x:800,y:360,label:'Kuaternion ℍ',lab:[['kuaternion-lab','eksperimen kuaternion'],['lab3d','tiga representasi rotasi']],d:'Aljabar pembagian berdimensi 4; kuaternion satuan = Sp(1) ≅ SU(2) ≅ Spin(3) (Bab 9).'},
+    {id:'I',x:80,y:470,label:'Teori invarian',lab:[['lab2d','deteksi invarian dan bukti'],['lab3d','invarian 3D']],d:'Invarian = fungsi pada X/G; invarian relatif (determinan), diferensial, aljabar, topologis; dibedakan dari kovarian dan ekuivarian (Bab 2, 12).'},
+    {id:'Act',x:80,y:360,label:'Aksi grup G×X→X',lab:[['lab2d','Lab 2D'],['komposisi','g₁(g₂x) = (g₁g₂)x']],d:'Homomorfisme G → Sym(X): e·x = x dan g·(h·x) = (gh)·x. Orbit dan stabilizer; aksi linear pada ruang vektor adalah representasi (Bab 2, 11).'},
     {id:'D',x:270,y:480,label:'Bundle, koneksi',d:'Fiber bundle, bundle utama, koneksi, holonomi: Erlangen yang dilokalkan (Bab 13).'},
-    {id:'M',x:470,y:470,label:'Metrik g',d:'Tensor (0,2) simetris tak merosot; struktur yang dipertahankan O(n) atau O(p,q).'},
-    {id:'O',x:630,y:470,label:'O(n), SO(n)',d:'Grup ortogonal dan rotasi: invarian hasil kali dalam; π₁(SO(n)) = ℤ₂ untuk n ≥ 3.'},
+    {id:'M',x:470,y:470,label:'Metrik g',lab:[['tensor-lab','metrik: komponen berubah, objek tetap']],d:'Tensor (0,2) simetris tak merosot; struktur yang dipertahankan O(n) atau O(p,q).'},
+    {id:'O',x:630,y:470,label:'O(n), SO(n)',lab:[['lab3d','Lab 3D']],d:'Grup ortogonal dan rotasi: invarian hasil kali dalam; π₁(SO(n)) = ℤ₂ untuk n ≥ 3.'},
     {id:'N',x:80,y:600,label:'Hukum kekekalan',d:'Kuantitas yang konstan sepanjang gerak: energi, momentum, momentum sudut, muatan (Bab 12).'},
     {id:'Phi',x:340,y:600,label:'Fisika matematis',d:'Relativitas, mekanika kuantum, teori gauge, mekanika klasik.'},
     {id:'K',x:560,y:600,label:'Kelengkungan',d:'Tensor Riemann, kelengkungan Gauss, kelengkungan koneksi F, holonomi (Bab 13).'}
@@ -2021,7 +2026,9 @@ widget('viz-map',()=>{
     {a:'G',b:'g',k:'two',lab:'exp',d:'turunan di identitas memberi aljabar Lie; exp dan BCH memulihkan grup di sekitar identitas.'},
     {a:'G',b:'X',k:'two',lab:'G/H',d:'grup bertindak pada ruang; ruang homogen X ≅ G/H; grup = automorfisme ruang.'},
     {a:'G',b:'R',k:'k',lab:'ρ',d:'ρ: G → GL(V) menerjemahkan simetri menjadi matriks.'},
-    {a:'X',b:'I',k:'k',lab:'f(g·x)=f(x)',lt:0.6,dx:-12,d:'invarian = fungsi yang konstan pada orbit.'},
+    {a:'G',b:'Act',k:'k',lab:'aksi',lt:0.45,d:'grup bertindak lewat homomorfisme G → Sym(X).'},
+    {a:'Act',b:'X',k:'k',lab:'orbit',d:'orbit dan stabilizer; aksi transitif memberi X ≅ G/H.'},
+    {a:'Act',b:'I',k:'k',lab:'f(g·x)=f(x)',dx:52,d:'invarian = fungsi yang konstan pada orbit.'},
     {a:'P',b:'X',k:'k',lab:'Cayley–Klein',lt:0.1,dy:-6,d:'geometri metrik muncul sebagai stabilizer kuadrik di geometri proyektif.'},
     {a:'R',b:'T',k:'k',lab:'⊗',d:'tensor = hasil kali tensor representasi dasar dan dualnya.'},
     {a:'R',b:'S',k:'k',lab:'spin',lt:0.62,d:'representasi Spin(n) yang tidak turun ke SO(n) adalah spinor.'},

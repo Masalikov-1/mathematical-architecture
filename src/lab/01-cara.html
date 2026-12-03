@@ -1,0 +1,45 @@
+
+<section class="band chap" id="cara">
+<div class="wrap prose">
+<h2>Cara kerja laboratorium</h2>
+<p class="lead">Setiap eksperimen di sini mengikuti satu skema: grup \(G\) bertindak pada ruang \(X\), unsur \(g\in G\) memindahkan objek geometris, lalu mesin inspeksi menghitung ulang sifat-sifatnya sebelum dan sesudah.</p>
+\[G\times X\to X,\qquad (g,x)\mapsto g\cdot x\qquad\Longrightarrow\qquad I(g\cdot x)\overset{?}{=}I(x).\]
+<p>Untuk setiap eksperimen, enam pertanyaan dijawab di layar: apa yang ditransformasikan, grup mana yang bertindak, struktur apa yang dipertahankan, sifat apa yang berubah, mengapa sebagian sifat invarian, dan bagaimana invariansi itu dibuktikan.</p>
+
+<h3>Grup, wakil matriks, dan unsur</h3>
+<p>Laboratorium membedakan tiga hal yang sering tercampur. <b>Grup abstrak</b> \(G\), misalnya \(\mathrm{SO}(3)\), adalah himpunan dengan operasi. <b>Representasinya</b> di sini adalah matriks homogen \((n+1)\times(n+1)\) yang bertindak pada \((x,1)^{\mathsf T}\); grup yang sama punya representasi lain (kuaternion satuan untuk \(\mathrm{SO}(3)\), lewat penutup ganda). <b>Satu unsur</b> \(g\) adalah satu pilihan parameter. Sebuah unsur bisa saja kebetulan anggota subgrup yang lebih kecil, misalnya transformasi afin yang ternyata rotasi. Mesin selalu melaporkan semua grup dalam katalog yang memuat unsur itu.</p>
+<div class="scroll"><table class="stack" id="tab-groups">
+<thead><tr><th>Grup</th><th>Bertindak pada</th><th>Wakil matriks yang dipakai</th><th>Struktur yang dipertahankan</th></tr></thead>
+<tbody>
+<tr><td>\(\mathrm{GL}(n,\mathbb R)\)</td><td>\(\mathbb R^n\), linear</td><td>\(\begin{psmallmatrix}A&0\\0&1\end{psmallmatrix}\), \(\det A\neq0\)</td><td>titik asal, subruang, rank</td></tr>
+<tr><td>\(\mathrm{SL}(n,\mathbb R)\)</td><td>\(\mathbb R^n\), linear</td><td>sama, \(\det A=1\); untuk \(n=2\) parameter Iwasawa \(R(\theta)\,\mathrm{diag}(s,s^{-1})\begin{psmallmatrix}1&k\\0&1\end{psmallmatrix}\)</td><td>volume bertanda</td></tr>
+<tr><td>\(\mathrm O(3)\), \(\mathrm{SO}(3)\)</td><td>\(\mathbb R^3\), linear</td><td>\(A^{\mathsf T}A=I\) (dan \(\det A=1\))</td><td>hasil kali dalam (dan orientasi)</td></tr>
+<tr><td>\(\mathrm E(n)\), \(\mathrm{SE}(n)\)</td><td>\(\mathbb R^n\), afin</td><td>\(\begin{psmallmatrix}Q&b\\0&1\end{psmallmatrix}\), \(Q\in\mathrm O(n)\) (atau \(\mathrm{SO}(n)\))</td><td>jarak (dan orientasi)</td></tr>
+<tr><td>\(\mathrm{Sim}(n)\)</td><td>\(\mathbb R^n\), afin</td><td>\(\begin{psmallmatrix}sQ&b\\0&1\end{psmallmatrix}\), \(s\gt0\)</td><td>sudut, rasio jarak</td></tr>
+<tr><td>\(\mathrm{Aff}(n)\)</td><td>\(\mathbb R^n\), afin</td><td>\(\begin{psmallmatrix}A&b\\0&1\end{psmallmatrix}\), \(\det A\neq0\)</td><td>paralelisme, kombinasi afin, rasio volume</td></tr>
+<tr><td>\(\mathrm{PGL}(3,\mathbb R)\)</td><td>\(\mathbb{RP}^2\)</td><td>satu wakil \(H\) dari kelas \([H]=\{\lambda H\}\)</td><td>insidensi, cross-ratio</td></tr>
+</tbody></table></div>
+
+<h3>Invarian, kovarian, ekuivarian</h3>
+<p>Ketiganya dibedakan tegas, sesuai Bab 12. Misalkan \(G\) bertindak pada \(X\) dan pada \(Y\).</p>
+<ul>
+<li><b>Invarian:</b> \(f:X\to Y\) dengan \(f(g\cdot x)=f(x)\). Contoh: jarak di bawah \(\mathrm E(n)\). Kolom tabel inspeksi menguji ini.</li>
+<li><b>Kovarian:</b> komponen berubah lewat representasi tak trivial, \(T'=\rho(g)T\). Contoh: komponen vektor \(v'=Av\), komponen metrik \(g'=A^{-\mathsf T}gA^{-1}\). Panel tensor memperlihatkannya.</li>
+<li><b>Ekuivarian:</b> \(\varphi(g\cdot x)=g\cdot\varphi(x)\). Contoh: "titik berat" adalah peta ekuivarian dari segitiga ke titik di bawah \(\mathrm{Aff}(n)\), dan baris "kombinasi afin" mengujinya. Hasil kali silang ekuivarian di bawah \(\mathrm{SO}(3)\) tetapi tidak di bawah \(\mathrm O(3)\).</li>
+</ul>
+
+<h3>Bukti numerik dan bukti matematis</h3>
+<p>Mesin membandingkan nilai mentah, bukan nilai yang dibulatkan untuk tampilan, dengan toleransi relatif \(10^{-9}\). Kesamaan numerik untuk satu unsur bukan bukti invariansi. Karena itu setiap baris punya dua kolom terpisah:</p>
+<div class="scroll"><table class="stack" id="tab-status">
+<thead><tr><th>Status</th><th>Arti</th></tr></thead>
+<tbody>
+<tr><td class="ok">Invarian</td><td>Teorema menjamin sifat ini untuk <em>seluruh</em> \(G\), dan perhitungan numerik konsisten. Buktinya ada di panel "Mengapa ini invarian?".</td></tr>
+<tr><td>Sama, unsur khusus</td><td>Tidak dijamin untuk seluruh \(G\), tetapi unsur ini kebetulan anggota subgrup yang menjaminnya (misalnya \(\mathrm{Aff}(2)\) yang ternyata rotasi).</td></tr>
+<tr><td>Sama secara numerik</td><td>Nilainya sama untuk unsur ini, tanpa teorema yang menjamin. Bukti numerik saja, bukan invariansi.</td></tr>
+<tr><td class="no">Berubah</td><td>Nilai sesudah berbeda dari nilai awal melampaui toleransi. Satu contoh seperti ini sudah membuktikan sifat itu <em>tidak</em> invarian di bawah \(G\).</td></tr>
+<tr><td>Tak terdefinisi</td><td>Misalnya titik terpetakan ke tak hingga (\(w=0\)), sehingga jarak atau rasio afin tidak punya makna.</td></tr>
+<tr><td class="warn">Inkonsistensi</td><td>Teorema menjamin, tetapi angka berbeda. Status ini menandakan galat numerik atau galat program; rangkaian uji memastikan ia tidak muncul.</td></tr>
+</tbody></table></div>
+<div class="key"><span><i class="sw" style="background:var(--blue)"></i>geometri awal</span><span><i class="sw" style="background:var(--red)"></i>geometri hasil</span><span><i class="sw" style="background:var(--yel)"></i>struktur yang dipertahankan</span><span><i class="sw" style="background:repeating-linear-gradient(90deg,var(--mut) 0 4px,transparent 4px 7px)"></i>struktur yang tidak dipertahankan</span></div>
+</div>
+</section>

@@ -1,0 +1,12 @@
+
+<section class="band chap" id="validasi">
+<div class="wrap prose">
+<h2>Validasi matematis</h2>
+<p>Mesin laboratorium adalah satu modul murni, <code>src/lab/engine.cjs</code>, yang dipakai halaman ini dan diuji di luar peramban dengan <code>npm test</code> (20 kelompok uji, ribuan kasus acak). Rangkaian yang lebih ringan dapat dijalankan di sini, di peramban yang sedang kamu pakai.</p>
+<div class="ctl"><button class="btn" type="button" id="vl-run">Jalankan validasi di peramban ini</button></div>
+<div id="vl-out" class="ro" aria-live="polite"><p>Belum dijalankan.</p></div>
+<p style="font-size:15px;color:var(--mut)">Yang diuji: perkalian dan invers matriks, ketertutupan dan invers di ke-15 grup, identitas, batasan determinan, penolakan matriks singular dan masukan tidak sah, kesetaraan proyektif, titik di tak hingga, pelestarian cross-ratio (juga saat satu titik ke tak hingga), normalisasi dan rotasi kuaternion, \(R(q)=R(-q)\), \(\mathrm{SU}(2)\to\mathrm{SO}(3)\), gimbal lock, hukum transformasi tensor, konsistensi mesin invarian, dan kasus "sama setelah dibulatkan tetapi berbeda".</p>
+</div>
+</section>
+</main>
+<footer class="band foot"><div class="wrap"><p>The Universal Invariance Laboratory, fase 2 dari The Mathematical Architecture of Transformation, Geometry &amp; Invariance. Semua perhitungan berjalan di peramban dengan presisi ganda IEEE 754; status "invarian" berasal dari teorema, sedangkan angka adalah bukti numerik untuk unsur yang sedang dipilih. <a href="index.html">Kembali ke halaman arsitektur</a>.</p></div></footer>

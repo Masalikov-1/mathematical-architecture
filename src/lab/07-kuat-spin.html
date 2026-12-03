@@ -1,0 +1,33 @@
+
+<section class="band chap" id="kuaternion-lab">
+<div class="wrap">
+<h2>Eksperimen kuaternion</h2>
+<p class="lead" style="max-width:74ch">Dua kuaternion sembarang (belum tentu satuan) dan satu vektor. Normalisasi dilakukan terang-terangan dan dilaporkan; kuaternion nol ditolak.</p>
+<div class="labg">
+<div>
+<div class="params" id="qt-p1"></div>
+<div class="params" id="qt-p2"></div>
+<div class="params" id="qt-pv"></div>
+<div class="cv drag lo"><canvas id="qt-cv" aria-label="Vektor sebelum dan sesudah rotasi kuaternion"></canvas><span class="cvlab">seret untuk memutar kamera</span></div>
+</div>
+<div><div class="ro" id="qt-out"></div></div>
+</div>
+</div>
+</section>
+
+<section class="band chap" id="spinor-lab">
+<div class="wrap">
+<h2>Eksperimen spinor: SU(2) → SO(3)</h2>
+<p class="lead" style="max-width:74ch">Satu lintasan \(\theta\mapsto q(\theta)=\big(\cos\frac\theta2,\sin\frac\theta2\,\hat n\big)\), dibaca di tiga tempat: kuaternion satuan, matriks \(U\in\mathrm{SU}(2)\) yang bertindak pada spinor \(\psi\in\mathbb C^2\), dan rotasi \(R\in\mathrm{SO}(3)\).</p>
+<div class="ctl">
+<label class="rng"><span>sudut θ</span><input type="range" id="sn-th" min="0" max="720" step="1" value="360"><output></output></label>
+<div class="seg" id="sn-ax" role="group" aria-label="Sumbu"><button class="btn" type="button" data-a="z" aria-pressed="true">sumbu z</button><button class="btn" type="button" data-a="x" aria-pressed="false">sumbu x</button><button class="btn" type="button" data-a="d" aria-pressed="false">sumbu (1,1,1)</button></div>
+<button class="btn" type="button" id="sn-play">Putar 0° → 720°</button>
+</div>
+<div class="labg">
+<div><div class="cv lo"><canvas id="sn-cv" aria-label="Lintasan di SU(2) dan di SO(3)"></canvas></div></div>
+<div><div class="ro" id="sn-out"></div></div>
+</div>
+<p style="max-width:76ch"><b>Kuaternion dan spinor tidak sama.</b> Rotasi kuaternion \(v\mapsto qv\bar q\) adalah representasi <em>vektor</em> (spin 1) dari \(\mathrm{SU}(2)\): \(q\) muncul dua kali, sehingga tanda \(-1\) saling menghapus dan representasi ini turun ke \(\mathrm{SO}(3)\). Spinor \(\psi\mapsto U\psi\) adalah representasi berdimensi dua (spin ½): \(U\) muncul sekali, sehingga \(U(2\pi)=-I\) mengubah tanda \(\psi\). Karena itu \(q\) dan \(-q\) mewakili rotasi ruang yang sama, tetapi tidak bertindak sama pada spinor.</p>
+</div>
+</section>
