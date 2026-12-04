@@ -6,6 +6,20 @@ Status hasil di halaman topologi: **eksak** (aritmetika bilangan bulat, rasional
 
 Status hasil di halaman simetri (fase 5): **eksak** (pemeriksaan tuntas, pecahan), **numerik** (floating point, toleransi disebut), **demonstrasi visual**, **interpretasi fisika**, **teorema** (dikutip).
 
+## 5.10 Integrasi dan verifikasi — 2026-12-05
+
+Ditambahkan
+- Tafel 5.10 jaringan 37 struktur dengan delapan jenis hubungan (definisi, generalisasi, representasi, struktural, ekuivalensi, teorema, interpretasi fisika, aplikasi) dan asumsi per tepi.
+- Bagian Validasi di `simetri.html` (rangkaian uji dan keutuhan jaringan di peramban), standar pemeriksaan, klaim yang dihindari, referensi.
+- Sintesis 14.8 dan ajakan fase 5 di `index.html`; README fase 5.
+
+Diubah
+- `src/js/02-net.js`: gaya garis interpretasi fisika, kelas klaster simpul, nama jenis hubungan dan asumsi di panel info (opsional; jaringan lama tidak berubah).
+- Peta utama `index.html`: tautan laboratorium fase 5 pada simpul aljabar Lie, grup transformasi, representasi, spinor, kuaternion, hukum kekekalan, dan fisika matematis.
+
+Validasi
+- `npm test`: 97 uji lulus. Uji asap Playwright pada kelima halaman (1280 dan 390 px, semua tombol mode diklik): tanpa galat konsol, tanpa luapan horizontal, tanpa widget gagal.
+
 ## 5.9 Teori gauge dan Model Standar — 2026-12-05
 
 Ditambahkan

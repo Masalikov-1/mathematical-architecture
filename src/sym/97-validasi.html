@@ -1,0 +1,70 @@
+<section class="band chap" id="validasi-sy" data-nav="Validasi">
+<div class="wrap prose">
+<h2>Validasi matematis</h2>
+<p class="lead">Setiap mesin di halaman ini diuji otomatis. Tombol di bawah menjalankan rangkaian uji yang sama di peramban Anda, ditambah pemeriksaan keutuhan jaringan 5.10; rangkaian lengkapnya dijalankan dengan <code>npm test</code> sebelum setiap commit.</p>
+<p><button class="btn" type="button" id="svl-run">Jalankan validasi</button></p>
+<div id="svl-out" aria-live="polite"></div>
+<h3>Standar dan di mana ia diperiksa</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Syarat</th><th>Pemeriksaan</th><th>Jenis hasil</th></tr></thead>
+<tbody>
+<tr><td>Aksioma grup</td><td>tuntas atas \(|G|^3\) triple untuk seluruh katalog; untuk himpunan tak hingga hanya sanggahan dengan kontra-contoh, kelulusan sampel tidak disebut bukti (uji 5.1)</td><td>eksak / numerik</td></tr>
+<tr><td>Kuosien dan isomorfisme</td><td>koset ditolak untuk subgrup tak normal; isomorfisme dengan peta eksplisit, non-isomorfisme dengan pencarian tuntas (uji 5.1)</td><td>eksak</td></tr>
+<tr><td>Aljabar Lie dan exp</td><td>ketertutupan kurung, Jacobi, Killing, \(e^{\mathrm{ad}X}=\mathrm{Ad}_{e^X}\), orde BCH, kriteria bayangan \(SL(2,\mathbb R)\) (uji 5.2)</td><td>numerik + teorema</td></tr>
+<tr><td>Tabel karakter</td><td>13 grup: \(\sum d^2=|G|\), banyak irrep = banyak kelas, \(d\mid|G|\), dua ortogonalitas, setiap irrep diperiksa homomorfisme (uji 5.3)</td><td>eksak (dibulatkan dari floating point)</td></tr>
+<tr><td>Clifford dan spinor</td><td>relasi Clifford eksak untuk 10 signature dengan konvensi \(e_ae_b+e_be_a=2g_{ab}\); lima himpunan gamma; empat bahasa rotasi; \(2\pi\mapsto-1\) (uji 5.4)</td><td>eksak + numerik</td></tr>
+<tr><td>Noether</td><td>\(\delta L=0\) terdeteksi tepat untuk lima Lagrangian; muatan simetri kekal sampai galat RK4, muatan lain tidak (uji 5.5)</td><td>numerik + teorema</td></tr>
+<tr><td>Integrator simplektik</td><td>cacat \(\|D\Phi^{\top}JD\Phi-J\|\) kecil untuk metode simplektik, besar untuk Euler eksplisit; energi tidak diklaim kekal tepat (uji 5.6)</td><td>numerik</td></tr>
+<tr><td>Lorentz</td><td>\(\Lambda^{\top}\eta\Lambda=\eta\), rotasi Wigner, \(\mathfrak{so}(1,3)\), \(SL(2,\mathbb C)\to SO^+(1,3)\) 2:1, \(p\cdot p=-m^2\) (uji 5.7)</td><td>numerik + teorema</td></tr>
+<tr><td>Kuantum</td><td>uniteritas, Born dua cara, Robertson, \(\operatorname{tr}[A,B]=0\), Schmidt, CHSH \(2\sqrt2\) (uji 5.8)</td><td>numerik + teorema</td></tr>
+<tr><td>Gauge</td><td>invariansi \(\operatorname{tr}U_\square\), aksi, loop Wilson; kovariansi \(D\psi\); anomali Model Standar nol sebagai pecahan (uji 5.9)</td><td>numerik + eksak</td></tr>
+<tr><td>Integrasi</td><td>\(\mathrm{Ad}(SU(2))=SO(3)\), Kepler Lagrangian = Hamiltonian, isomorfisme lintas katalog (uji 5.10); jaringan: setiap ujung tepi ada, delapan jenis terpakai, tidak ada simpul terisolasi (peramban)</td><td>numerik + eksak</td></tr>
+</tbody></table></div>
+<h3>Klaim yang sengaja dihindari</h3>
+<ul>
+<li>Lulus uji sampel tidak disebut bukti bahwa suatu operasi membentuk grup pada himpunan tak hingga (5.1b).</li>
+<li>Hasil untuk grup hingga (Maschke, tabel karakter berhingga) tidak dipindahkan ke grup Lie tak kompak (5.3).</li>
+<li>Aljabar Lie tidak disamakan dengan grup Lie; exp tidak disebut bijektif (5.2).</li>
+<li>Tensor tidak disamakan dengan matriks; tipe menentukan hukum perubahan (5.4a).</li>
+<li>Perilaku \(4\pi\) spinor tidak digambarkan sebagai benda yang harus berputar dua kali; tidak semua manifold disebut punya struktur spin (5.4c).</li>
+<li>Integrator numerik tidak disebut mempertahankan energi atau struktur simplektik di luar yang dijamin metodenya (5.6).</li>
+<li>Diagram 1+1 dinyatakan sebagai irisan dari ruang-waktu 4 dimensi (5.7).</li>
+<li>Sampel acak tidak disebut bukti tafsiran mekanika kuantum tertentu; domain operator tak terbatas disebut, tidak diabaikan (5.8).</li>
+<li>Gauge tidak disamakan dengan perubahan koordinat; redundansi gauge tidak disebut simetri fisik biasa (5.5c, 5.9).</li>
+<li>Grup kuantum dibahas eksploratif; tidak ada klaim mesin simbolik umum (5.3d).</li>
+<li>Pola numerik yang sesuai harapan tidak disebut bukti teorema; setiap teorema diberi label dan sumber.</li>
+</ul>
+</div>
+</section>
+<section class="band chap" id="referensi-sy" data-nav="Referensi">
+<div class="wrap prose">
+<h2>Referensi</h2>
+<ol class="refs">
+<li>Arnold, V. I. (1989). <i>Mathematical Methods of Classical Mechanics</i>, edisi ke-2. Springer GTM 60.</li>
+<li>Aspect, A., Dalibard, J. &amp; Roger, G. (1982). Experimental test of Bell's inequalities using time-varying analyzers. <i>Physical Review Letters</i> 49, 1804–1807.</li>
+<li>Baez, J. C. &amp; Huerta, J. (2010). The algebra of grand unified theories. <i>Bulletin of the AMS</i> 47, 483–552.</li>
+<li>Elitzur, S. (1975). Impossibility of spontaneously breaking local symmetries. <i>Physical Review D</i> 12, 3978–3982.</li>
+<li>Fulton, W. &amp; Harris, J. (1991). <i>Representation Theory: A First Course</i>. Springer GTM 129.</li>
+<li>Hairer, E., Lubich, C. &amp; Wanner, G. (2006). <i>Geometric Numerical Integration</i>, edisi ke-2. Springer.</li>
+<li>Hall, B. C. (2015). <i>Lie Groups, Lie Algebras, and Representations</i>, edisi ke-2. Springer GTM 222.</li>
+<li>Hall, B. C. (2013). <i>Quantum Theory for Mathematicians</i>. Springer GTM 267.</li>
+<li>Hensen, B. dkk. (2015). Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres. <i>Nature</i> 526, 682–686.</li>
+<li>Kassel, C. (1995). <i>Quantum Groups</i>. Springer GTM 155.</li>
+<li>Lawson, H. B. &amp; Michelsohn, M.-L. (1989). <i>Spin Geometry</i>. Princeton University Press.</li>
+<li>Marsden, J. E. &amp; Ratiu, T. S. (1999). <i>Introduction to Mechanics and Symmetry</i>, edisi ke-2. Springer.</li>
+<li>Nakahara, M. (2003). <i>Geometry, Topology and Physics</i>, edisi ke-2. IOP.</li>
+<li>Noether, E. (1918). Invariante Variationsprobleme. <i>Nachrichten von der Gesellschaft der Wissenschaften zu Göttingen</i>, 235–257.</li>
+<li>Particle Data Group (Navas, S. dkk.) (2024). Review of Particle Physics. <i>Physical Review D</i> 110, 030001.</li>
+<li>Rauch, H. dkk. (1975). Verification of coherent spinor rotation of fermions. <i>Physics Letters A</i> 54, 425–427.</li>
+<li>Reed, M. &amp; Simon, B. (1975). <i>Methods of Modern Mathematical Physics II: Fourier Analysis, Self-Adjointness</i>. Academic Press.</li>
+<li>Serre, J.-P. (1977). <i>Linear Representations of Finite Groups</i>. Springer GTM 42.</li>
+<li>Tong, D. (2017). Line operators in the Standard Model. <i>Journal of High Energy Physics</i> 2017(7), 104.</li>
+<li>Weinberg, S. (1996). <i>The Quantum Theory of Fields II: Modern Applications</i>, bab 22. Cambridge University Press.</li>
+<li>Werner, S. A. dkk. (1975). Observation of the phase shift of a neutron due to precession in a magnetic field. <i>Physical Review Letters</i> 35, 1053–1055.</li>
+<li>Wielandt, H. (1949). Über die Unbeschränktheit der Operatoren der Quantenmechanik. <i>Mathematische Annalen</i> 121, 21.</li>
+<li>Wigner, E. P. (1939). On unitary representations of the inhomogeneous Lorentz group. <i>Annals of Mathematics</i> 40, 149–204.</li>
+<li>Wintner, A. (1947). The unboundedness of quantum-mechanical matrices. <i>Physical Review</i> 71, 738–739.</li>
+<li>Witten, E. (1982). An SU(2) anomaly. <i>Physics Letters B</i> 117, 324–328.</li>
+</ol>
+</div>
+</section>

@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="202612041838-5.9">
+<meta name="build" content="202612041838-5.10">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Topologi Aljabar &amp; Geometri Global</title>
 <meta name="description" content="Penjelajahan interaktif dari Program Erlangen Klein, grup transformasi, geometri proyektif, grup Lie, tensor, kuaternion, spinor, teori representasi, sampai fiber bundle dan kelengkungan.">
@@ -1094,7 +1094,9 @@ function shadeFill(col,t){return AL(col,0.35+0.55*Math.max(0,Math.min(1,t)));}
 /* label stacked tables on phones */
 $$('table.stack').forEach(t=>{const hs=$$('thead th',t).map(h=>h.textContent);$$('tbody tr',t).forEach(r=>$$('td',r).forEach((c,i)=>c.setAttribute('data-l',hs[i]||'')));});
 
-function netWidget(svgId,infoId,nodes,edges){
+function netWidget(svgId,infoId,nodes,edges,opt){
+  /* opt.kinds: nama jenis hubungan per kode tepi, ditampilkan di panel info; e.asm: asumsi yang harus berlaku agar hubungan sah; n.cl: kelas klaster */
+  opt=opt||{};
   const svg=D.getElementById(svgId),info=D.getElementById(infoId);if(!svg)return;
   const NS='http://www.w3.org/2000/svg';
   const mk=(t,at,par)=>{const e=D.createElementNS(NS,t);for(const k in at)e.setAttribute(k,at[k]);if(par)par.appendChild(e);return e;};
@@ -1107,7 +1109,7 @@ function netWidget(svgId,infoId,nodes,edges){
     const s=clip(a,b.x,b.y),t=clip(b,a.x,a.y);
     const g=mk('g',{'class':'eg'},gE);e.g=g;
     const ang=Math.atan2(t[1]-s[1],t[0]-s[0]);
-    const dash=e.k==='q'||e.k==='gen'?'6 4':e.k==='s'?'1.5 4':e.k==='gz'?'12 5':e.k==='thm'?'8 3 2 3':null;
+    const dash=e.k==='q'||e.k==='gen'?'6 4':e.k==='s'?'1.5 4':e.k==='gz'?'12 5':e.k==='thm'?'8 3 2 3':e.k==='phy'?'2 3 2 3 10 3':null;
     if(e.k==='c'){const ox=-Math.sin(ang)*2.2,oy=Math.cos(ang)*2.2;
       [1,-1].forEach(sg=>mk('line',{x1:s[0]+ox*sg,y1:s[1]+oy*sg,x2:t[0]+ox*sg-Math.cos(ang)*6,y2:t[1]+oy*sg-Math.sin(ang)*6,'class':'ed'},g));}
     else{const ln=mk('line',{x1:s[0],y1:s[1],x2:t[0],y2:t[1],'class':'ed'},g);if(dash)ln.setAttribute('stroke-dasharray',dash);}
@@ -1116,7 +1118,7 @@ function netWidget(svgId,infoId,nodes,edges){
     if(e.lab){const u=e.lt===undefined?0.5:e.lt;const tx=mk('text',{x:s[0]+(t[0]-s[0])*u+(e.dx||0),y:s[1]+(t[1]-s[1])*u+(e.dy||0)+4,'text-anchor':'middle','class':'el'},gL);tx.textContent=e.lab;e.tx=tx;}
   });
   nodes.forEach(n=>{
-    const g=mk('g',{'class':'nd',tabindex:'0',role:'button','aria-label':n.label},gN);n.g=g;
+    const g=mk('g',{'class':'nd'+(n.cl?' cl-'+n.cl:''),tabindex:'0',role:'button','aria-label':n.label},gN);n.g=g;
     mk('rect',{x:n.x-n.w/2,y:n.y-n.h/2,width:n.w,height:n.h,rx:3},g);
     const tx=mk('text',{x:n.x,y:n.y+4.5,'text-anchor':'middle'},g);tx.textContent=n.label;
     const pick=()=>sel(n);
@@ -1129,7 +1131,7 @@ function netWidget(svgId,infoId,nodes,edges){
     const inc=edges.filter(e=>e.a===n.id||e.b===n.id);
     edges.forEach(e=>{const on=inc.indexOf(e)>=0;e.g.classList.toggle('on',on);$$('.ed',e.g).forEach(z=>z.classList.toggle('on',on));if(e.tx)e.tx.classList.toggle('on',on);});
     svg.classList.add('dim');colorEdges();
-    const li=inc.map(e=>{const o=e.a===n.id?byId[e.b]:byId[e.a];const dir=e.k==='two'?'↔':(e.a===n.id?'→':'←');return '<li><b>'+dir+' '+o.label+'</b>: '+e.d+'</li>';}).join('');
+    const li=inc.map(e=>{const o=e.a===n.id?byId[e.b]:byId[e.a];const dir=e.k==='two'?'↔':(e.a===n.id?'→':'←');return '<li><b>'+dir+' '+o.label+'</b>'+(opt.kinds&&opt.kinds[e.k]?' <i>('+opt.kinds[e.k]+')</i>':'')+': '+e.d+(e.asm?' <span class="asm">Asumsi: '+e.asm+'</span>':'')+'</li>';}).join('');
     info.innerHTML='<h4>'+n.label+'</h4><p>'+n.d+'</p>'+(li?'<ul>'+li+'</ul>':'')+(n.lab?'<p><b>Coba di laboratorium:</b> '+n.lab.map(l=>'<a href="'+(/\.html|^#/.test(l[0])?l[0]:'lab.html#'+l[0])+'">'+l[1]+'</a>').join(', ')+'</p>':'');
   }
   colorEdges();
@@ -1141,21 +1143,21 @@ widget('viz-map',()=>{
     {id:'F',x:450,y:40,label:'Fondasi: himpunan, relasi',d:'Himpunan, fungsi, relasi ekuivalensi, kuosien. Transformasi pertama-tama adalah bijeksi X → X; "sama" adalah kelas ekuivalensi (Bab 1).'},
     {id:'A',x:270,y:130,label:'Struktur aljabar',lab:[['komposisi','komposisi grup']],d:'Grup, subgrup normal, kuosien, ring, field, modul, aljabar, aljabar Clifford (Bab 1, 6). Menyediakan cara menyusun, membatalkan, dan mengklasifikasi.'},
     {id:'L',x:630,y:130,label:'Aljabar linear',lab:[['lab2d','invarian aljabar linear (Lab 2D)'],['tensor-lab','panel tensor']],d:'Ruang vektor atas field, peta linear, matriks, dual V*. Membuat transformasi dapat dihitung.'},
-    {id:'g',x:80,y:240,label:'Aljabar Lie',d:'Ruang singgung grup di identitas dengan kurung [X,Y]. Versi infinitesimal dan linear dari grup (Bab 7).'},
-    {id:'G',x:270,y:240,label:'Grup transformasi',lab:[['lab2d','Lab 2D'],['lab3d','Lab 3D'],['komposisi','komposisi grup']],d:'Grup G yang bertindak pada ruang: GL, O, Sp, Aff, PGL, Lorentz (Bab 3). Pusat jaringan: hampir semua jalur melewatinya.'},
-    {id:'R',x:470,y:240,label:'Representasi',lab:[['tensor-lab','ρ: G → GL(V) dan representasi tensor']],d:'Homomorfisme ρ: G → GL(V). Memecah simetri menjadi atom tak tereduksi (Bab 11).'},
+    {id:'g',x:80,y:240,label:'Aljabar Lie',lab:[['simetri.html#lie','exp, kurung, BCH (fase 5)']],d:'Ruang singgung grup di identitas dengan kurung [X,Y]. Versi infinitesimal dan linear dari grup (Bab 7).'},
+    {id:'G',x:270,y:240,label:'Grup transformasi',lab:[['lab2d','Lab 2D'],['lab3d','Lab 3D'],['komposisi','komposisi grup'],['simetri.html#grup','kuosien, aksi, hasil kali (fase 5)']],d:'Grup G yang bertindak pada ruang: GL, O, Sp, Aff, PGL, Lorentz (Bab 3). Pusat jaringan: hampir semua jalur melewatinya.'},
+    {id:'R',x:470,y:240,label:'Representasi',lab:[['tensor-lab','ρ: G → GL(V) dan representasi tensor'],['simetri.html#representasi','reduksi dan tabel karakter (fase 5)']],d:'Homomorfisme ρ: G → GL(V). Memecah simetri menjadi atom tak tereduksi (Bab 11).'},
     {id:'P',x:790,y:240,label:'Geometri proyektif',lab:[['proyektif-lab','eksperimen proyektif']],d:'ℝPⁿ, PGL(n+1,ℝ), insidensi, cross-ratio (Bab 5). Wadah geometri Cayley–Klein.'},
     {id:'X',x:270,y:360,label:'Ruang X ≅ G/H',lab:[['lab2d','Lab 2D'],['lab3d','Lab 3D']],d:'Ruang homogen: ruang dan grup saling menentukan (Bab 2). Stabilizer H menentukan geometri lokal.'},
     {id:'T',x:470,y:360,label:'Tensor',lab:[['tensor-lab','aktif dan pasif']],d:'Unsur V⊗…⊗V*⊗…: representasi yang dibangun dari representasi dasar (Bab 8).'},
-    {id:'S',x:630,y:360,label:'Spinor, Spin(n)',lab:[['spinor-lab','SU(2) → SO(3)']],d:'Representasi penutup ganda Spin(n) → SO(n) yang tidak turun ke SO(n) (Bab 10).'},
-    {id:'Q',x:800,y:360,label:'Kuaternion ℍ',lab:[['kuaternion-lab','eksperimen kuaternion'],['lab3d','tiga representasi rotasi']],d:'Aljabar pembagian berdimensi 4; kuaternion satuan = Sp(1) ≅ SU(2) ≅ Spin(3) (Bab 9).'},
+    {id:'S',x:630,y:360,label:'Spinor, Spin(n)',lab:[['spinor-lab','SU(2) → SO(3)'],['simetri.html#spinor','Clifford dan spinor (fase 5)']],d:'Representasi penutup ganda Spin(n) → SO(n) yang tidak turun ke SO(n) (Bab 10).'},
+    {id:'Q',x:800,y:360,label:'Kuaternion ℍ',lab:[['kuaternion-lab','eksperimen kuaternion'],['lab3d','tiga representasi rotasi'],['simetri.html#sy-spin','empat bahasa rotasi (fase 5)']],d:'Aljabar pembagian berdimensi 4; kuaternion satuan = Sp(1) ≅ SU(2) ≅ Spin(3) (Bab 9).'},
     {id:'I',x:80,y:470,label:'Teori invarian',lab:[['lab2d','deteksi invarian dan bukti'],['lab3d','invarian 3D'],['diferensial.html#invariansi','invariansi diferensial (fase 3)']],d:'Invarian = fungsi pada X/G; invarian relatif (determinan), diferensial, aljabar, topologis; dibedakan dari kovarian dan ekuivarian (Bab 2, 12).'},
     {id:'Act',x:80,y:360,label:'Aksi grup G×X→X',lab:[['lab2d','Lab 2D'],['komposisi','g₁(g₂x) = (g₁g₂)x']],d:'Homomorfisme G → Sym(X): e·x = x dan g·(h·x) = (gh)·x. Orbit dan stabilizer; aksi linear pada ruang vektor adalah representasi (Bab 2, 11).'},
     {id:'D',x:270,y:480,label:'Bundle, koneksi',lab:[['diferensial.html#koneksi','koneksi dan transport (fase 3)'],['diferensial.html#bundle','bundle dan gauge (fase 3)']],d:'Fiber bundle, bundle utama, koneksi, holonomi: Erlangen yang dilokalkan (Bab 13).'},
     {id:'M',x:470,y:470,label:'Metrik g',lab:[['tensor-lab','metrik: komponen berubah, objek tetap'],['diferensial.html#metrik','tensor metrik (fase 3)']],d:'Tensor (0,2) simetris tak merosot; struktur yang dipertahankan O(n) atau O(p,q).'},
     {id:'O',x:630,y:470,label:'O(n), SO(n)',lab:[['lab3d','Lab 3D']],d:'Grup ortogonal dan rotasi: invarian hasil kali dalam; π₁(SO(n)) = ℤ₂ untuk n ≥ 3.'},
-    {id:'N',x:80,y:600,label:'Hukum kekekalan',d:'Kuantitas yang konstan sepanjang gerak: energi, momentum, momentum sudut, muatan (Bab 12).'},
-    {id:'Phi',x:340,y:600,label:'Fisika matematis',d:'Relativitas, mekanika kuantum, teori gauge, mekanika klasik.'},
+    {id:'N',x:80,y:600,label:'Hukum kekekalan',lab:[['simetri.html#noether','laboratorium Noether (fase 5)'],['simetri.html#mekanika','kurung Poisson (fase 5)']],d:'Kuantitas yang konstan sepanjang gerak: energi, momentum, momentum sudut, muatan (Bab 12).'},
+    {id:'Phi',x:340,y:600,label:'Fisika matematis',lab:[['simetri.html#relativitas','relativitas'],['simetri.html#kuantum','mekanika kuantum'],['simetri.html#gauge','gauge dan Model Standar (fase 5)']],d:'Relativitas, mekanika kuantum, teori gauge, mekanika klasik.'},
     {id:'Mf',x:800,y:470,label:'Manifold mulus',lab:[['diferensial.html#manifold','atlas dan ruang singgung (fase 3)']],d:'Ruang yang lokal seperti ℝⁿ, direkatkan transisi mulus; tempat hidup medan tensor, metrik, dan bundle singgung (fase 3, 3.1).'},
     {id:'Om',x:800,y:600,label:'Bentuk diferensial',lab:[['diferensial.html#bentuk','bentuk dan Stokes (fase 3)']],d:'Seksi Λᵏ T*M; d, ∧, ⋆, integrasi, teorema Stokes, kohomologi de Rham (fase 3, 3.2).'},
     {id:'Top',x:450,y:690,label:'Topologi aljabar, global',lab:[['topologi.html#homologi','homologi dan χ (fase 4)'],['topologi.html#global','Gauss–Bonnet (fase 4)'],['topologi.html#karakteristik','kelas karakteristik (fase 4)']],d:'Invarian yang bertahan di bawah homeomorfisme dan homotopi: π₁, homologi, kohomologi, χ, kelas karakteristik. Bayangan global dari struktur lokal (fase 4).'},

@@ -206,6 +206,13 @@ function run(SY) {
     tick(); if (a.doublets % 2) return 'anomali Witten';
     tick(); const w = SY.weightMult(SY.wsum(SY.W3, SY.W3b)), z = w.find(x => Math.hypot(x.w[0], x.w[1]) < 1e-12); if (w.length !== 7 || !z || z.n !== 3) return '3⊗3̄';
   });
+  check('5.10', 'Integrasi lintas mesin: Ad(SU(2)) = SO(3) (𝔰𝔲(2) → 𝔰𝔬(3)); SL(2,ℂ) eksponensial = boost dan rotasi; Lagrangian dan Hamiltonian Kepler memberi lintasan sama; S₃ ≅ D₃ memberi tabel karakter sama', tick => {
+    const R = SY.rng(30);
+    for (let k = 0; k < 5; k++) { tick(); const n = [R() - 0.5, R() - 0.5, R() - 0.5], t = 5 * R(), U = SY.cexpm(SY.csc(SY.comb(SY.ALG.su2.basis, n.map(v => v / Math.hypot(...n))), t)), Rm = SY.rodrigues(n, t), A = SY.su2Adjoint(U); if (A.flat().some((v, i) => Math.abs(v - Rm.flat()[i]) > 1e-12)) return 'Ad SU(2)'; }
+    tick(); const ph = 0.8, Bst = SY.lambdaOf(SY.cexpm(SY.csc(SY.sig[0], -ph / 2))), Bb = SY.boost([Math.tanh(ph), 0, 0]); if (Bst.flat().some((v, i) => Math.abs(v - Bb.flat()[i]) > 1e-12)) return 'boost dari SL(2,ℂ)';
+    tick(); const Lg = SY.lagrangian('(vx^2+vy^2)/2 + 1/sqrt(x^2+y^2)', 2), a = SY.integrateL(Lg, [1, 0, 0, 1.1], 3, 0.001), Hm = SY.hamiltonian(SY.KEPLER, 2), b = SY.integrateH(Hm, [1, 0, 0, 1.1], 3, 0.001, 'rk4'), za = a[a.length - 1].s, zb = b[b.length - 1].z; if (Math.hypot(za[0] - zb[0], za[1] - zb[1]) > 1e-9) return 'Legendre';
+    tick(); const T1 = SY.charTable(SY.build('S3')), T2 = SY.charTable(SY.Dn(3)), key = T => T.rows.map(r => r.map(z => z[0].toFixed(9)).sort().join()).sort().join('|'); if (key(T1) !== key(T2)) return 'S₃/D₃';
+  });
   return out;
 }
 const api = { run: run };

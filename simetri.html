@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="202612041838-5.9">
+<meta name="build" content="202612041838-5.10">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simetri, Teori Representasi &amp; Fisika Matematis</title>
 <meta name="description" content="Penjelajahan interaktif dari Program Erlangen Klein, grup transformasi, geometri proyektif, grup Lie, tensor, kuaternion, spinor, teori representasi, sampai fiber bundle dan kelengkungan.">
@@ -270,7 +270,7 @@ table.wide-tab{min-width:620px}
 </div>
 </header>
 <nav class="toc" aria-label="Bagian halaman">
-<a href="index.html">← Arsitektur</a><a href="lab.html">Lab invarian</a><a href="diferensial.html">Geometri diferensial</a><a href="topologi.html">Topologi</a><a href="#pengantar-s">Pengantar</a><a href="#grup">5.1 Grup</a><a href="#lie">5.2 Lie</a><a href="#representasi">5.3 Representasi</a><a href="#spinor">5.4 Tensor &amp; spinor</a><a href="#noether">5.5 Noether</a><a href="#mekanika">5.6 Mekanika</a><a href="#relativitas">5.7 Relativitas</a><a href="#kuantum">5.8 Kuantum</a><a href="#gauge">5.9 Gauge &amp; Model Standar</a>
+<a href="index.html">← Arsitektur</a><a href="lab.html">Lab invarian</a><a href="diferensial.html">Geometri diferensial</a><a href="topologi.html">Topologi</a><a href="#pengantar-s">Pengantar</a><a href="#grup">5.1 Grup</a><a href="#lie">5.2 Lie</a><a href="#representasi">5.3 Representasi</a><a href="#spinor">5.4 Tensor &amp; spinor</a><a href="#noether">5.5 Noether</a><a href="#mekanika">5.6 Mekanika</a><a href="#relativitas">5.7 Relativitas</a><a href="#kuantum">5.8 Kuantum</a><a href="#gauge">5.9 Gauge &amp; Model Standar</a><a href="#peta-sy">5.10 Arsitektur</a><a href="#validasi-sy">Validasi</a><a href="#referensi-sy">Referensi</a>
 </nav>
 <main>
 
@@ -1275,6 +1275,122 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 </div>
 </section>
 
+<section class="band chap" id="peta-sy" data-nav="5.10 Arsitektur">
+<div class="wrap prose">
+<h2>5.10 Arsitektur terpadu: simetri, representasi, fisika</h2>
+<p class="lead">Materi fase ini tidak membentuk satu rantai derivasi. Jaringan di bawah memisahkan delapan jenis hubungan, menandai hubungan dua arah, dan menuliskan asumsi yang harus berlaku agar suatu hubungan sah. Beberapa simpul menunjuk ke fase sebelumnya.</p>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="sy-net">
+<h3>Tafel 5.10 · Jaringan pengetahuan dengan delapan jenis hubungan</h3>
+<p class="cap">Ketuk simpul untuk deskripsi, hubungan beserta jenis dan asumsinya, dan tautan ke laboratorium. Arah panah A → B dibaca: definisi (B didefinisikan memakai A), generalisasi (B memperumum A), representasi (B mewujudkan A pada ruang lain), struktural (A menentukan struktur pada B), ekuivalensi (dua arah, ↔), teorema (A ⇒ B lewat teorema bernama), interpretasi fisika (B adalah tafsiran fisis dari A), aplikasi (A dipakai di B). Tepi bertanda "∗" hanya berlaku di bawah asumsi tertentu.</p>
+<div class="legend">
+<span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="currentColor" stroke-width="1.6"/></svg>definisi</span>
+<span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="currentColor" stroke-width="1.6" stroke-dasharray="12 5"/></svg>generalisasi</span>
+<span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4"/></svg>representasi</span>
+<span><svg width="34" height="10"><line x1="0" y1="3" x2="34" y2="3" stroke="currentColor" stroke-width="1.3"/><line x1="0" y1="7" x2="34" y2="7" stroke="currentColor" stroke-width="1.3"/></svg>struktural</span>
+<span><svg width="40" height="10"><path d="M6 5H34" stroke="currentColor" stroke-width="1.6"/><path d="M0 5l7-4v8z M40 5l-7-4v8z" fill="currentColor"/></svg>ekuivalensi</span>
+<span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="currentColor" stroke-width="1.6" stroke-dasharray="8 3 2 3"/></svg>teorema</span>
+<span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 3 2 3 10 3"/></svg>interpretasi fisika</span>
+<span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="currentColor" stroke-width="1.6" stroke-dasharray="1.5 4"/></svg>aplikasi</span>
+</div>
+<div class="legend"><span>bingkai simpul:</span><span style="color:var(--ink)">▭ grup dan aljabar</span><span style="color:var(--blue)">▭ representasi</span><span style="color:var(--yelt)">▭ mekanika dan simetri</span><span style="color:var(--mut)">┅ ruang-waktu dan kuantum</span><span style="color:var(--red)">▭ gauge</span></div>
+<div class="scroll"><svg class="net" id="sn-svg" viewBox="0 0 1000 760" width="1000" height="760" role="img" aria-label="Jaringan tiga puluh tujuh struktur simetri, representasi, dan fisika matematis dengan delapan jenis hubungan"></svg></div>
+<div class="info" id="sn-info" aria-live="polite"><h4>Ketuk sebuah simpul</h4><p>Misalnya <b>Aljabar Lie</b>: ekuivalensinya dengan grup Lie hanya berlaku untuk grup terhubung sederhana (teorema ketiga Lie), dan exp ke grup kompak surjektif hanya bila grupnya terhubung.</p></div>
+</figure>
+</div>
+<div class="wrap prose">
+<h3>Membaca jaringan</h3>
+<ul>
+<li><b>Ekuivalensi bersyarat.</b> Grup Lie dan aljabar Lie setara hanya untuk grup terhubung sederhana (teorema ketiga Lie); karakter menentukan representasi hanya untuk grup hingga atau kompak atas <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6889em;"></span><span class="mord mathbb">C</span></span></span></span>. Tanpa asumsi itu yang tersisa adalah peta satu arah.</li>
+<li><b>Tafsiran fisika adalah jenis tepi tersendiri.</b> Representasi uniter tak tereduksi Poincaré diklasifikasi secara matematis (Wigner 1939); bahwa partikel adalah representasi semacam itu adalah tafsiran. Kurung Poisson ke komutator adalah tafsiran kuantisasi, dan teorema Groenewold–van Hove melarang peta yang mempertahankan semua kurung.</li>
+<li><b>Banyak sumber.</b> Model Standar menerima panah dari representasi, spinor, koneksi, anomali, dan mekanisme Higgs; tidak ada satu jalur tunggal yang menurunkannya.</li>
+</ul>
+</div>
+</section>
+
+<section class="band chap" id="validasi-sy" data-nav="Validasi">
+<div class="wrap prose">
+<h2>Validasi matematis</h2>
+<p class="lead">Setiap mesin di halaman ini diuji otomatis. Tombol di bawah menjalankan rangkaian uji yang sama di peramban Anda, ditambah pemeriksaan keutuhan jaringan 5.10; rangkaian lengkapnya dijalankan dengan <code>npm test</code> sebelum setiap commit.</p>
+<p><button class="btn" type="button" id="svl-run">Jalankan validasi</button></p>
+<div id="svl-out" aria-live="polite"></div>
+<h3>Standar dan di mana ia diperiksa</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Syarat</th><th>Pemeriksaan</th><th>Jenis hasil</th></tr></thead>
+<tbody>
+<tr><td>Aksioma grup</td><td>tuntas atas <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal">G</span><span class="mord"><span class="mord">∣</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span></span> triple untuk seluruh katalog; untuk himpunan tak hingga hanya sanggahan dengan kontra-contoh, kelulusan sampel tidak disebut bukti (uji 5.1)</td><td>eksak / numerik</td></tr>
+<tr><td>Kuosien dan isomorfisme</td><td>koset ditolak untuk subgrup tak normal; isomorfisme dengan peta eksplisit, non-isomorfisme dengan pencarian tuntas (uji 5.1)</td><td>eksak</td></tr>
+<tr><td>Aljabar Lie dan exp</td><td>ketertutupan kurung, Jacobi, Killing, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8491em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">ad</span></span><span class="mord mathnormal mtight" style="margin-right:0.0785em;">X</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8915em;vertical-align:-0.1971em;"></span><span class="mord"><span class="mord"><span class="mord mathrm">Ad</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.5029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7741em;"><span style="top:-2.786em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0785em;">X</span></span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1971em;"><span></span></span></span></span></span></span></span></span></span>, orde BCH, kriteria bayangan <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mord mathnormal">L</span><span class="mopen">(</span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathbb">R</span><span class="mclose">)</span></span></span></span> (uji 5.2)</td><td>numerik + teorema</td></tr>
+<tr><td>Tabel karakter</td><td>13 grup: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal">G</span><span class="mord">∣</span></span></span></span>, banyak irrep = banyak kelas, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal">G</span><span class="mord">∣</span></span></span></span>, dua ortogonalitas, setiap irrep diperiksa homomorfisme (uji 5.3)</td><td>eksak (dibulatkan dari floating point)</td></tr>
+<tr><td>Clifford dan spinor</td><td>relasi Clifford eksak untuk 10 signature dengan konvensi <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">a</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">b</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">b</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">a</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">ab</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>; lima himpunan gamma; empat bahasa rotasi; <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6554em;vertical-align:-0.011em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">↦</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">1</span></span></span></span> (uji 5.4)</td><td>eksak + numerik</td></tr>
+<tr><td>Noether</td><td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> terdeteksi tepat untuk lima Lagrangian; muatan simetri kekal sampai galat RK4, muatan lain tidak (uji 5.5)</td><td>numerik + teorema</td></tr>
+<tr><td>Integrator simplektik</td><td>cacat <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0991em;vertical-align:-0.25em;"></span><span class="mord">∥</span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mord"><span class="mord">Φ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">⊤</span></span></span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.0962em;">J</span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mord">Φ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0962em;">J</span><span class="mord">∥</span></span></span></span> kecil untuk metode simplektik, besar untuk Euler eksplisit; energi tidak diklaim kekal tepat (uji 5.6)</td><td>numerik</td></tr>
+<tr><td>Lorentz</td><td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0435em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord">Λ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">⊤</span></span></span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.0359em;">η</span><span class="mord">Λ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">η</span></span></span></span>, rotasi Wigner, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathfrak">so</span></span><span class="mopen">(</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">3</span><span class="mclose">)</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mord mathnormal">L</span><span class="mopen">(</span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathbb">C</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0213em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7713em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">+</span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">3</span><span class="mclose">)</span></span></span></span> 2:1, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6389em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord"><span class="mord mathnormal">m</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> (uji 5.7)</td><td>numerik + teorema</td></tr>
+<tr><td>Kuantum</td><td>uniteritas, Born dua cara, Robertson, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mord mathrm">tr</span></span><span class="mopen">[</span><span class="mord mathnormal">A</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>, Schmidt, CHSH <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.04em;vertical-align:-0.1328em;"></span><span class="mord">2</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;">2</span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span></span></span></span> (uji 5.8)</td><td>numerik + teorema</td></tr>
+<tr><td>Gauge</td><td>invariansi <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mop"><span class="mord mathrm">tr</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3225em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord amsrm mtight">□</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, aksi, loop Wilson; kovariansi <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span></span></span></span>; anomali Model Standar nol sebagai pecahan (uji 5.9)</td><td>numerik + eksak</td></tr>
+<tr><td>Integrasi</td><td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">Ad</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="mopen">(</span><span class="mord">2</span><span class="mclose">))</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">3</span><span class="mclose">)</span></span></span></span>, Kepler Lagrangian = Hamiltonian, isomorfisme lintas katalog (uji 5.10); jaringan: setiap ujung tepi ada, delapan jenis terpakai, tidak ada simpul terisolasi (peramban)</td><td>numerik + eksak</td></tr>
+</tbody></table></div>
+<h3>Klaim yang sengaja dihindari</h3>
+<ul>
+<li>Lulus uji sampel tidak disebut bukti bahwa suatu operasi membentuk grup pada himpunan tak hingga (5.1b).</li>
+<li>Hasil untuk grup hingga (Maschke, tabel karakter berhingga) tidak dipindahkan ke grup Lie tak kompak (5.3).</li>
+<li>Aljabar Lie tidak disamakan dengan grup Lie; exp tidak disebut bijektif (5.2).</li>
+<li>Tensor tidak disamakan dengan matriks; tipe menentukan hukum perubahan (5.4a).</li>
+<li>Perilaku <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4</span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span></span></span></span> spinor tidak digambarkan sebagai benda yang harus berputar dua kali; tidak semua manifold disebut punya struktur spin (5.4c).</li>
+<li>Integrator numerik tidak disebut mempertahankan energi atau struktur simplektik di luar yang dijamin metodenya (5.6).</li>
+<li>Diagram 1+1 dinyatakan sebagai irisan dari ruang-waktu 4 dimensi (5.7).</li>
+<li>Sampel acak tidak disebut bukti tafsiran mekanika kuantum tertentu; domain operator tak terbatas disebut, tidak diabaikan (5.8).</li>
+<li>Gauge tidak disamakan dengan perubahan koordinat; redundansi gauge tidak disebut simetri fisik biasa (5.5c, 5.9).</li>
+<li>Grup kuantum dibahas eksploratif; tidak ada klaim mesin simbolik umum (5.3d).</li>
+<li>Pola numerik yang sesuai harapan tidak disebut bukti teorema; setiap teorema diberi label dan sumber.</li>
+</ul>
+</div>
+</section>
+<section class="band chap" id="referensi-sy" data-nav="Referensi">
+<div class="wrap prose">
+<h2>Referensi</h2>
+<ol class="refs">
+<li>Arnold, V. I. (1989). <i>Mathematical Methods of Classical Mechanics</i>, edisi ke-2. Springer GTM 60.</li>
+<li>Aspect, A., Dalibard, J. &amp; Roger, G. (1982). Experimental test of Bell's inequalities using time-varying analyzers. <i>Physical Review Letters</i> 49, 1804–1807.</li>
+<li>Baez, J. C. &amp; Huerta, J. (2010). The algebra of grand unified theories. <i>Bulletin of the AMS</i> 47, 483–552.</li>
+<li>Elitzur, S. (1975). Impossibility of spontaneously breaking local symmetries. <i>Physical Review D</i> 12, 3978–3982.</li>
+<li>Fulton, W. &amp; Harris, J. (1991). <i>Representation Theory: A First Course</i>. Springer GTM 129.</li>
+<li>Hairer, E., Lubich, C. &amp; Wanner, G. (2006). <i>Geometric Numerical Integration</i>, edisi ke-2. Springer.</li>
+<li>Hall, B. C. (2015). <i>Lie Groups, Lie Algebras, and Representations</i>, edisi ke-2. Springer GTM 222.</li>
+<li>Hall, B. C. (2013). <i>Quantum Theory for Mathematicians</i>. Springer GTM 267.</li>
+<li>Hensen, B. dkk. (2015). Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres. <i>Nature</i> 526, 682–686.</li>
+<li>Kassel, C. (1995). <i>Quantum Groups</i>. Springer GTM 155.</li>
+<li>Lawson, H. B. &amp; Michelsohn, M.-L. (1989). <i>Spin Geometry</i>. Princeton University Press.</li>
+<li>Marsden, J. E. &amp; Ratiu, T. S. (1999). <i>Introduction to Mechanics and Symmetry</i>, edisi ke-2. Springer.</li>
+<li>Nakahara, M. (2003). <i>Geometry, Topology and Physics</i>, edisi ke-2. IOP.</li>
+<li>Noether, E. (1918). Invariante Variationsprobleme. <i>Nachrichten von der Gesellschaft der Wissenschaften zu Göttingen</i>, 235–257.</li>
+<li>Particle Data Group (Navas, S. dkk.) (2024). Review of Particle Physics. <i>Physical Review D</i> 110, 030001.</li>
+<li>Rauch, H. dkk. (1975). Verification of coherent spinor rotation of fermions. <i>Physics Letters A</i> 54, 425–427.</li>
+<li>Reed, M. &amp; Simon, B. (1975). <i>Methods of Modern Mathematical Physics II: Fourier Analysis, Self-Adjointness</i>. Academic Press.</li>
+<li>Serre, J.-P. (1977). <i>Linear Representations of Finite Groups</i>. Springer GTM 42.</li>
+<li>Tong, D. (2017). Line operators in the Standard Model. <i>Journal of High Energy Physics</i> 2017(7), 104.</li>
+<li>Weinberg, S. (1996). <i>The Quantum Theory of Fields II: Modern Applications</i>, bab 22. Cambridge University Press.</li>
+<li>Werner, S. A. dkk. (1975). Observation of the phase shift of a neutron due to precession in a magnetic field. <i>Physical Review Letters</i> 35, 1053–1055.</li>
+<li>Wielandt, H. (1949). Über die Unbeschränktheit der Operatoren der Quantenmechanik. <i>Mathematische Annalen</i> 121, 21.</li>
+<li>Wigner, E. P. (1939). On unitary representations of the inhomogeneous Lorentz group. <i>Annals of Mathematics</i> 40, 149–204.</li>
+<li>Wintner, A. (1947). The unboundedness of quantum-mechanical matrices. <i>Physical Review</i> 71, 738–739.</li>
+<li>Witten, E. (1982). An SU(2) anomaly. <i>Physics Letters B</i> 117, 324–328.</li>
+</ol>
+</div>
+</section>
+
 </main>
 <footer class="band foot"><div class="wrap"><p>Symmetry, Representation Theory &amp; Mathematical Physics Laboratory, fase 5 dari The Mathematical Architecture of Transformation, Geometry &amp; Invariance. Struktur grup hingga, tabel karakter, relasi Clifford, dan aritmetika Model Standar dihitung tuntas atau eksak; eksponensial matriks, integrator, dan kuadratur adalah perhitungan numerik dengan toleransi yang disebut. Status "teorema" berarti hasil dikutip dari teorema yang disebut, bukan dibuktikan oleh program; "interpretasi fisika" menandai bacaan fisik dari struktur matematis. Kembali ke <a href="index.html">arsitektur</a>, <a href="lab.html">laboratorium invarian</a>, <a href="diferensial.html">geometri diferensial</a>, atau <a href="topologi.html">topologi</a>.</p></div></footer>
 
@@ -1392,7 +1508,9 @@ function shadeFill(col,t){return AL(col,0.35+0.55*Math.max(0,Math.min(1,t)));}
 /* label stacked tables on phones */
 $$('table.stack').forEach(t=>{const hs=$$('thead th',t).map(h=>h.textContent);$$('tbody tr',t).forEach(r=>$$('td',r).forEach((c,i)=>c.setAttribute('data-l',hs[i]||'')));});
 
-function netWidget(svgId,infoId,nodes,edges){
+function netWidget(svgId,infoId,nodes,edges,opt){
+  /* opt.kinds: nama jenis hubungan per kode tepi, ditampilkan di panel info; e.asm: asumsi yang harus berlaku agar hubungan sah; n.cl: kelas klaster */
+  opt=opt||{};
   const svg=D.getElementById(svgId),info=D.getElementById(infoId);if(!svg)return;
   const NS='http://www.w3.org/2000/svg';
   const mk=(t,at,par)=>{const e=D.createElementNS(NS,t);for(const k in at)e.setAttribute(k,at[k]);if(par)par.appendChild(e);return e;};
@@ -1405,7 +1523,7 @@ function netWidget(svgId,infoId,nodes,edges){
     const s=clip(a,b.x,b.y),t=clip(b,a.x,a.y);
     const g=mk('g',{'class':'eg'},gE);e.g=g;
     const ang=Math.atan2(t[1]-s[1],t[0]-s[0]);
-    const dash=e.k==='q'||e.k==='gen'?'6 4':e.k==='s'?'1.5 4':e.k==='gz'?'12 5':e.k==='thm'?'8 3 2 3':null;
+    const dash=e.k==='q'||e.k==='gen'?'6 4':e.k==='s'?'1.5 4':e.k==='gz'?'12 5':e.k==='thm'?'8 3 2 3':e.k==='phy'?'2 3 2 3 10 3':null;
     if(e.k==='c'){const ox=-Math.sin(ang)*2.2,oy=Math.cos(ang)*2.2;
       [1,-1].forEach(sg=>mk('line',{x1:s[0]+ox*sg,y1:s[1]+oy*sg,x2:t[0]+ox*sg-Math.cos(ang)*6,y2:t[1]+oy*sg-Math.sin(ang)*6,'class':'ed'},g));}
     else{const ln=mk('line',{x1:s[0],y1:s[1],x2:t[0],y2:t[1],'class':'ed'},g);if(dash)ln.setAttribute('stroke-dasharray',dash);}
@@ -1414,7 +1532,7 @@ function netWidget(svgId,infoId,nodes,edges){
     if(e.lab){const u=e.lt===undefined?0.5:e.lt;const tx=mk('text',{x:s[0]+(t[0]-s[0])*u+(e.dx||0),y:s[1]+(t[1]-s[1])*u+(e.dy||0)+4,'text-anchor':'middle','class':'el'},gL);tx.textContent=e.lab;e.tx=tx;}
   });
   nodes.forEach(n=>{
-    const g=mk('g',{'class':'nd',tabindex:'0',role:'button','aria-label':n.label},gN);n.g=g;
+    const g=mk('g',{'class':'nd'+(n.cl?' cl-'+n.cl:''),tabindex:'0',role:'button','aria-label':n.label},gN);n.g=g;
     mk('rect',{x:n.x-n.w/2,y:n.y-n.h/2,width:n.w,height:n.h,rx:3},g);
     const tx=mk('text',{x:n.x,y:n.y+4.5,'text-anchor':'middle'},g);tx.textContent=n.label;
     const pick=()=>sel(n);
@@ -1427,7 +1545,7 @@ function netWidget(svgId,infoId,nodes,edges){
     const inc=edges.filter(e=>e.a===n.id||e.b===n.id);
     edges.forEach(e=>{const on=inc.indexOf(e)>=0;e.g.classList.toggle('on',on);$$('.ed',e.g).forEach(z=>z.classList.toggle('on',on));if(e.tx)e.tx.classList.toggle('on',on);});
     svg.classList.add('dim');colorEdges();
-    const li=inc.map(e=>{const o=e.a===n.id?byId[e.b]:byId[e.a];const dir=e.k==='two'?'↔':(e.a===n.id?'→':'←');return '<li><b>'+dir+' '+o.label+'</b>: '+e.d+'</li>';}).join('');
+    const li=inc.map(e=>{const o=e.a===n.id?byId[e.b]:byId[e.a];const dir=e.k==='two'?'↔':(e.a===n.id?'→':'←');return '<li><b>'+dir+' '+o.label+'</b>'+(opt.kinds&&opt.kinds[e.k]?' <i>('+opt.kinds[e.k]+')</i>':'')+': '+e.d+(e.asm?' <span class="asm">Asumsi: '+e.asm+'</span>':'')+'</li>';}).join('');
     info.innerHTML='<h4>'+n.label+'</h4><p>'+n.d+'</p>'+(li?'<ul>'+li+'</ul>':'')+(n.lab?'<p><b>Coba di laboratorium:</b> '+n.lab.map(l=>'<a href="'+(/\.html|^#/.test(l[0])?l[0]:'lab.html#'+l[0])+'">'+l[1]+'</a>').join(', ')+'</p>':'');
   }
   colorEdges();
@@ -1439,21 +1557,21 @@ widget('viz-map',()=>{
     {id:'F',x:450,y:40,label:'Fondasi: himpunan, relasi',d:'Himpunan, fungsi, relasi ekuivalensi, kuosien. Transformasi pertama-tama adalah bijeksi X → X; "sama" adalah kelas ekuivalensi (Bab 1).'},
     {id:'A',x:270,y:130,label:'Struktur aljabar',lab:[['komposisi','komposisi grup']],d:'Grup, subgrup normal, kuosien, ring, field, modul, aljabar, aljabar Clifford (Bab 1, 6). Menyediakan cara menyusun, membatalkan, dan mengklasifikasi.'},
     {id:'L',x:630,y:130,label:'Aljabar linear',lab:[['lab2d','invarian aljabar linear (Lab 2D)'],['tensor-lab','panel tensor']],d:'Ruang vektor atas field, peta linear, matriks, dual V*. Membuat transformasi dapat dihitung.'},
-    {id:'g',x:80,y:240,label:'Aljabar Lie',d:'Ruang singgung grup di identitas dengan kurung [X,Y]. Versi infinitesimal dan linear dari grup (Bab 7).'},
-    {id:'G',x:270,y:240,label:'Grup transformasi',lab:[['lab2d','Lab 2D'],['lab3d','Lab 3D'],['komposisi','komposisi grup']],d:'Grup G yang bertindak pada ruang: GL, O, Sp, Aff, PGL, Lorentz (Bab 3). Pusat jaringan: hampir semua jalur melewatinya.'},
-    {id:'R',x:470,y:240,label:'Representasi',lab:[['tensor-lab','ρ: G → GL(V) dan representasi tensor']],d:'Homomorfisme ρ: G → GL(V). Memecah simetri menjadi atom tak tereduksi (Bab 11).'},
+    {id:'g',x:80,y:240,label:'Aljabar Lie',lab:[['simetri.html#lie','exp, kurung, BCH (fase 5)']],d:'Ruang singgung grup di identitas dengan kurung [X,Y]. Versi infinitesimal dan linear dari grup (Bab 7).'},
+    {id:'G',x:270,y:240,label:'Grup transformasi',lab:[['lab2d','Lab 2D'],['lab3d','Lab 3D'],['komposisi','komposisi grup'],['simetri.html#grup','kuosien, aksi, hasil kali (fase 5)']],d:'Grup G yang bertindak pada ruang: GL, O, Sp, Aff, PGL, Lorentz (Bab 3). Pusat jaringan: hampir semua jalur melewatinya.'},
+    {id:'R',x:470,y:240,label:'Representasi',lab:[['tensor-lab','ρ: G → GL(V) dan representasi tensor'],['simetri.html#representasi','reduksi dan tabel karakter (fase 5)']],d:'Homomorfisme ρ: G → GL(V). Memecah simetri menjadi atom tak tereduksi (Bab 11).'},
     {id:'P',x:790,y:240,label:'Geometri proyektif',lab:[['proyektif-lab','eksperimen proyektif']],d:'ℝPⁿ, PGL(n+1,ℝ), insidensi, cross-ratio (Bab 5). Wadah geometri Cayley–Klein.'},
     {id:'X',x:270,y:360,label:'Ruang X ≅ G/H',lab:[['lab2d','Lab 2D'],['lab3d','Lab 3D']],d:'Ruang homogen: ruang dan grup saling menentukan (Bab 2). Stabilizer H menentukan geometri lokal.'},
     {id:'T',x:470,y:360,label:'Tensor',lab:[['tensor-lab','aktif dan pasif']],d:'Unsur V⊗…⊗V*⊗…: representasi yang dibangun dari representasi dasar (Bab 8).'},
-    {id:'S',x:630,y:360,label:'Spinor, Spin(n)',lab:[['spinor-lab','SU(2) → SO(3)']],d:'Representasi penutup ganda Spin(n) → SO(n) yang tidak turun ke SO(n) (Bab 10).'},
-    {id:'Q',x:800,y:360,label:'Kuaternion ℍ',lab:[['kuaternion-lab','eksperimen kuaternion'],['lab3d','tiga representasi rotasi']],d:'Aljabar pembagian berdimensi 4; kuaternion satuan = Sp(1) ≅ SU(2) ≅ Spin(3) (Bab 9).'},
+    {id:'S',x:630,y:360,label:'Spinor, Spin(n)',lab:[['spinor-lab','SU(2) → SO(3)'],['simetri.html#spinor','Clifford dan spinor (fase 5)']],d:'Representasi penutup ganda Spin(n) → SO(n) yang tidak turun ke SO(n) (Bab 10).'},
+    {id:'Q',x:800,y:360,label:'Kuaternion ℍ',lab:[['kuaternion-lab','eksperimen kuaternion'],['lab3d','tiga representasi rotasi'],['simetri.html#sy-spin','empat bahasa rotasi (fase 5)']],d:'Aljabar pembagian berdimensi 4; kuaternion satuan = Sp(1) ≅ SU(2) ≅ Spin(3) (Bab 9).'},
     {id:'I',x:80,y:470,label:'Teori invarian',lab:[['lab2d','deteksi invarian dan bukti'],['lab3d','invarian 3D'],['diferensial.html#invariansi','invariansi diferensial (fase 3)']],d:'Invarian = fungsi pada X/G; invarian relatif (determinan), diferensial, aljabar, topologis; dibedakan dari kovarian dan ekuivarian (Bab 2, 12).'},
     {id:'Act',x:80,y:360,label:'Aksi grup G×X→X',lab:[['lab2d','Lab 2D'],['komposisi','g₁(g₂x) = (g₁g₂)x']],d:'Homomorfisme G → Sym(X): e·x = x dan g·(h·x) = (gh)·x. Orbit dan stabilizer; aksi linear pada ruang vektor adalah representasi (Bab 2, 11).'},
     {id:'D',x:270,y:480,label:'Bundle, koneksi',lab:[['diferensial.html#koneksi','koneksi dan transport (fase 3)'],['diferensial.html#bundle','bundle dan gauge (fase 3)']],d:'Fiber bundle, bundle utama, koneksi, holonomi: Erlangen yang dilokalkan (Bab 13).'},
     {id:'M',x:470,y:470,label:'Metrik g',lab:[['tensor-lab','metrik: komponen berubah, objek tetap'],['diferensial.html#metrik','tensor metrik (fase 3)']],d:'Tensor (0,2) simetris tak merosot; struktur yang dipertahankan O(n) atau O(p,q).'},
     {id:'O',x:630,y:470,label:'O(n), SO(n)',lab:[['lab3d','Lab 3D']],d:'Grup ortogonal dan rotasi: invarian hasil kali dalam; π₁(SO(n)) = ℤ₂ untuk n ≥ 3.'},
-    {id:'N',x:80,y:600,label:'Hukum kekekalan',d:'Kuantitas yang konstan sepanjang gerak: energi, momentum, momentum sudut, muatan (Bab 12).'},
-    {id:'Phi',x:340,y:600,label:'Fisika matematis',d:'Relativitas, mekanika kuantum, teori gauge, mekanika klasik.'},
+    {id:'N',x:80,y:600,label:'Hukum kekekalan',lab:[['simetri.html#noether','laboratorium Noether (fase 5)'],['simetri.html#mekanika','kurung Poisson (fase 5)']],d:'Kuantitas yang konstan sepanjang gerak: energi, momentum, momentum sudut, muatan (Bab 12).'},
+    {id:'Phi',x:340,y:600,label:'Fisika matematis',lab:[['simetri.html#relativitas','relativitas'],['simetri.html#kuantum','mekanika kuantum'],['simetri.html#gauge','gauge dan Model Standar (fase 5)']],d:'Relativitas, mekanika kuantum, teori gauge, mekanika klasik.'},
     {id:'Mf',x:800,y:470,label:'Manifold mulus',lab:[['diferensial.html#manifold','atlas dan ruang singgung (fase 3)']],d:'Ruang yang lokal seperti ℝⁿ, direkatkan transisi mulus; tempat hidup medan tensor, metrik, dan bundle singgung (fase 3, 3.1).'},
     {id:'Om',x:800,y:600,label:'Bentuk diferensial',lab:[['diferensial.html#bentuk','bentuk dan Stokes (fase 3)']],d:'Seksi Λᵏ T*M; d, ∧, ⋆, integrasi, teorema Stokes, kohomologi de Rham (fase 3, 3.2).'},
     {id:'Top',x:450,y:690,label:'Topologi aljabar, global',lab:[['topologi.html#homologi','homologi dan χ (fase 4)'],['topologi.html#global','Gauss–Bonnet (fase 4)'],['topologi.html#karakteristik','kelas karakteristik (fase 4)']],d:'Invarian yang bertahan di bawah homeomorfisme dan homotopi: π₁, homologi, kohomologi, χ, kelas karakteristik. Bayangan global dari struktur lokal (fase 4).'},
@@ -3442,6 +3560,13 @@ function run(SY) {
     tick(); if (a.doublets % 2) return 'anomali Witten';
     tick(); const w = SY.weightMult(SY.wsum(SY.W3, SY.W3b)), z = w.find(x => Math.hypot(x.w[0], x.w[1]) < 1e-12); if (w.length !== 7 || !z || z.n !== 3) return '3⊗3̄';
   });
+  check('5.10', 'Integrasi lintas mesin: Ad(SU(2)) = SO(3) (𝔰𝔲(2) → 𝔰𝔬(3)); SL(2,ℂ) eksponensial = boost dan rotasi; Lagrangian dan Hamiltonian Kepler memberi lintasan sama; S₃ ≅ D₃ memberi tabel karakter sama', tick => {
+    const R = SY.rng(30);
+    for (let k = 0; k < 5; k++) { tick(); const n = [R() - 0.5, R() - 0.5, R() - 0.5], t = 5 * R(), U = SY.cexpm(SY.csc(SY.comb(SY.ALG.su2.basis, n.map(v => v / Math.hypot(...n))), t)), Rm = SY.rodrigues(n, t), A = SY.su2Adjoint(U); if (A.flat().some((v, i) => Math.abs(v - Rm.flat()[i]) > 1e-12)) return 'Ad SU(2)'; }
+    tick(); const ph = 0.8, Bst = SY.lambdaOf(SY.cexpm(SY.csc(SY.sig[0], -ph / 2))), Bb = SY.boost([Math.tanh(ph), 0, 0]); if (Bst.flat().some((v, i) => Math.abs(v - Bb.flat()[i]) > 1e-12)) return 'boost dari SL(2,ℂ)';
+    tick(); const Lg = SY.lagrangian('(vx^2+vy^2)/2 + 1/sqrt(x^2+y^2)', 2), a = SY.integrateL(Lg, [1, 0, 0, 1.1], 3, 0.001), Hm = SY.hamiltonian(SY.KEPLER, 2), b = SY.integrateH(Hm, [1, 0, 0, 1.1], 3, 0.001, 'rk4'), za = a[a.length - 1].s, zb = b[b.length - 1].z; if (Math.hypot(za[0] - zb[0], za[1] - zb[1]) > 1e-9) return 'Legendre';
+    tick(); const T1 = SY.charTable(SY.build('S3')), T2 = SY.charTable(SY.Dn(3)), key = T => T.rows.map(r => r.map(z => z[0].toFixed(9)).sort().join()).sort().join('|'); if (key(T1) !== key(T2)) return 'S₃/D₃';
+  });
   return out;
 }
 const api = { run: run };
@@ -4478,6 +4603,126 @@ widget('sy-sm', el => {
       ['status', STS.eks + ' (pecahan); isi tabel ' + STS.phy]]));
   }
   return draw;
+});
+
+/* 5.10 Jaringan pengetahuan: delapan jenis hubungan, asumsi pada tepi, klaster simpul */
+const SYKINDS = { k: 'definisi', gz: 'generalisasi', q: 'representasi', c: 'struktural', two: 'ekuivalensi', thm: 'teorema', phy: 'interpretasi fisika', s: 'aplikasi' };
+const SYNODES = [
+  { id: 'Gr', x: 110, y: 40, cl: 'A', label: 'Grup', lab: [['index.html#struktur', 'Bab 1'], ['#grup', '5.1']], d: 'Himpunan dengan operasi asosiatif, identitas, dan invers. Tanpa topologi atau dimensi.' },
+  { id: 'Gf', x: 110, y: 120, cl: 'A', label: 'Grup hingga', lab: [['#sy-group', 'Tafel 5.1a'], ['#sy-axioms', 'uji aksioma']], d: 'Tabel Cayley dapat diperiksa tuntas. Teorema Lagrange, persamaan kelas, Sylow, tabel karakter hingga.' },
+  { id: 'Act', x: 110, y: 200, cl: 'A', label: 'Aksi, orbit', lab: [['#sy-action', 'Tafel 5.1c']], d: 'Homomorfisme G → Sym(X). Orbit–stabilizer, lemma Burnside.' },
+  { id: 'Quo', x: 110, y: 280, cl: 'A', label: 'Kuosien, ekstensi', lab: [['#sy-group', 'kuosien'], ['#sy-prod', 'semilangsung']], d: 'G/N untuk N normal; 1 → N → G → Q → 1, terpecah atau tidak (Q₈).' },
+  { id: 'LG', x: 330, y: 40, cl: 'A', label: 'Grup Lie', lab: [['#sy-exp', 'Tafel 5.2a'], ['diferensial.html#manifold', 'manifold (fase 3)']], d: 'Grup yang sekaligus manifold mulus dengan operasi mulus.' },
+  { id: 'La', x: 330, y: 120, cl: 'A', label: 'Aljabar Lie', lab: [['#sy-bracket', 'Tafel 5.2b']], d: 'Ruang vektor dengan kurung antisimetris yang memenuhi Jacobi. Bukan grup.' },
+  { id: 'Cpt', x: 330, y: 200, cl: 'A', label: 'Grup Lie kompak', lab: [['#sy-exp', 'SO(3), SU(2), SU(3)']], d: 'Integral Haar ada dan terhingga; exp surjektif bila terhubung.' },
+  { id: 'Tsr', x: 330, y: 280, cl: 'B', label: 'Tensor (r,s)', lab: [['#sy-tensor', 'Tafel 5.4a']], d: 'Unsur V^⊗r ⊗ V*^⊗s dengan hukum transformasi menurut tipenya; bukan sekadar tabel.' },
+  { id: 'Rep', x: 545, y: 40, cl: 'B', label: 'Representasi', lab: [['#sy-rep', 'Tafel 5.3a']], d: 'Homomorfisme ρ: G → GL(V). Subruang invarian, reduksi, lemma Schur.' },
+  { id: 'Chr', x: 545, y: 120, cl: 'B', label: 'Karakter', lab: [['#sy-char', 'Tafel 5.3b']], d: 'χ(g) = tr ρ(g), fungsi kelas. Ortogonalitas, induksi, Frobenius.' },
+  { id: 'Ten', x: 545, y: 200, cl: 'B', label: 'Hasil kali tensor', lab: [['#sy-tensorrep', 'Tafel 5.3c']], d: 'ρ ⊗ σ, dual, S², Λ²; Clebsch–Gordan untuk SU(2).' },
+  { id: 'Hopf', x: 545, y: 280, cl: 'B', label: 'Grup kuantum, Hopf', lab: [['#sy-quantum', 'Tafel 5.3d']], d: 'U_q(𝔰𝔩₂) dan aljabar Hopf ℂ[G]: koproduk, antipode. Dibahas eksploratif.' },
+  { id: 'Cl', x: 760, y: 40, cl: 'B', label: 'Aljabar Clifford', lab: [['#sy-clifford', 'Tafel 5.4b']], d: 'Cl(p,q): eₐe_b + e_beₐ = 2g_ab dengan konvensi tanda yang dinyatakan.' },
+  { id: 'Spn', x: 760, y: 120, cl: 'B', label: 'Spin(n), spinor', lab: [['#sy-spin', 'Tafel 5.4c']], d: 'Hasil kali genap vektor satuan; representasinya tidak turun ke SO(n).' },
+  { id: 'SO', x: 760, y: 200, cl: 'A', label: 'SO(n)', lab: [['lab.html#lab3d', 'Lab 3D']], d: 'Rotasi; π₁ = ℤ₂ untuk n ≥ 3.' },
+  { id: 'SU2', x: 760, y: 280, cl: 'A', label: 'SU(2) ≅ Spin(3)', lab: [['#sy-spin', 'empat bahasa']], d: 'Kuaternion satuan ≅ S³, liputan universal SO(3).' },
+  { id: 'Lor', x: 915, y: 40, cl: 'D', label: 'Lorentz SO⁺(1,3)', lab: [['#sy-lorentz', 'Tafel 5.7b']], d: 'Mempertahankan η = diag(−1,1,1,1); komponen identitas dari O(1,3).' },
+  { id: 'SL2', x: 915, y: 120, cl: 'D', label: 'SL(2,ℂ)', lab: [['#sy-lorentz', 'liputan ganda']], d: 'Spin⁺(1,3); bertindak pada spinor Weyl.' },
+  { id: 'Poi', x: 915, y: 200, cl: 'D', label: 'Poincaré', lab: [['#sy-lorentz', 'hukum grup'], ['#sy-mink', 'diagram 1+1']], d: 'ℝ^{1,3} ⋊ O(1,3), sepuluh generator.' },
+  { id: 'Par', x: 915, y: 280, cl: 'D', label: 'Partikel (Wigner)', d: 'Irrep uniter Poincaré dengan energi positif, dilabeli massa dan spin (atau helisitas).' },
+  { id: 'Top', x: 930, y: 470, label: 'Topologi (F4)', lab: [['topologi.html#liputan', 'ruang liput'], ['topologi.html#karakteristik', 'kelas karakteristik']], d: 'Fase 4: grup fundamental, ruang liput, kelas Stiefel–Whitney dan Chern.' },
+  { id: 'Hil', x: 545, y: 400, cl: 'D', label: 'Ruang Hilbert', lab: [['#kuantum', '5.8']], d: 'Keadaan = sinar; teramati = swa-adjoin; domain operator tak terbatas perlu diperhatikan.' },
+  { id: 'Bl', x: 760, y: 400, cl: 'D', label: 'Spin ½, Bloch', lab: [['#sy-bloch', 'Tafel 5.8a']], d: 'ℂ² dan bola Bloch ℂP¹; presesi oleh SU(2).' },
+  { id: 'Ent', x: 545, y: 480, cl: 'D', label: 'Keterkaitan', lab: [['#sy-entangle', 'Tafel 5.8b']], d: 'Keadaan yang bukan hasil kali di H_A ⊗ H_B; Schmidt, CHSH.' },
+  { id: 'Kom', x: 760, y: 480, cl: 'D', label: 'Komutator kuantum', lab: [['#sy-bloch', 'tr[A,B] = 0']], d: '[Â, B̂]; [x, p] = i memaksa operator tak terbatas.' },
+  { id: 'Lag', x: 110, y: 400, cl: 'C', label: 'Lagrangian, aksi', lab: [['#sy-noether', 'Tafel 5.5a']], d: 'S = ∫L dt; persamaan Euler–Lagrange.' },
+  { id: 'Noe', x: 110, y: 480, cl: 'C', label: 'Besaran kekal', lab: [['#sy-noether', 'drift muatan']], d: 'Energi, momentum, momentum sudut, muatan.' },
+  { id: 'SSB', x: 110, y: 560, cl: 'C', label: 'Pecah simetri', lab: [['#sy-ssb', 'Tafel 5.5b']], d: 'Keadaan dasar tak simetris; mode Goldstone; pemecah eksplisit.' },
+  { id: 'Sym', x: 330, y: 400, cl: 'C', label: 'Manifold simplektik', lab: [['#sy-ham', 'Tafel 5.6a'], ['diferensial.html#bentuk', 'bentuk diferensial (fase 3)']], d: '(M, ω) dengan ω tertutup tak merosot; aliran Hamilton, Liouville.' },
+  { id: 'Pb', x: 330, y: 480, cl: 'C', label: 'Kurung Poisson', lab: [['#sy-poisson', 'Tafel 5.6b']], d: '{f, g} = ω(X_f, X_g); aljabar Lie fungsi.' },
+  { id: 'Mom', x: 330, y: 560, cl: 'C', label: 'Peta momen, reduksi', lab: [['#mekanika', '5.6']], d: 'μ: M → 𝔤*; reduksi Marsden–Weinstein μ⁻¹(c)/G.' },
+  { id: 'Bun', x: 545, y: 600, cl: 'E', label: 'Bundle, koneksi (F3)', lab: [['diferensial.html#bundle', 'fase 3.6']], d: 'Bundle utama, koneksi, kelengkungan, holonomi.' },
+  { id: 'Gau', x: 330, y: 660, cl: 'E', label: 'Gauge lokal', lab: [['#sy-ring', 'Tafel 5.5c']], d: 'Redundansi deskripsi; hanya besaran invarian yang teramati.' },
+  { id: 'Lat', x: 545, y: 700, cl: 'E', label: 'Kisi gauge', lab: [['#sy-lattice', 'Tafel 5.9a']], d: 'Tautan, plaket, loop Wilson.' },
+  { id: 'SM', x: 760, y: 620, cl: 'E', label: 'Model Standar', lab: [['#sy-sm', 'Tafel 5.9b']], d: 'SU(3)×SU(2)×U(1) (atau kuosiennya), fermion Weyl kiri, Higgs.' },
+  { id: 'Ano', x: 915, y: 560, cl: 'E', label: 'Anomali', lab: [['#sy-sm', 'jumlah anomali']], d: 'Syarat konsistensi kuantum pada muatan fermion kiral.' },
+  { id: 'Hig', x: 915, y: 690, cl: 'E', label: 'Mekanisme Higgs', lab: [['#gauge', '5.9']], d: 'Pemilihan gauge dan perubahan spektrum: W, Z bermassa, U(1)_em tetap.' }
+];
+const SYEDGES = [
+  { a: 'Gf', b: 'Gr', k: 'gz', d: 'grup umum memperumum grup hingga; Lagrange, Sylow, dan tabel karakter hingga tidak ikut terbawa.' },
+  { a: 'Gr', b: 'LG', k: 'k', d: 'grup Lie = grup + struktur manifold yang kompatibel.' },
+  { a: 'Gr', b: 'Act', k: 'k', d: 'aksi didefinisikan sebagai homomorfisme G → Sym(X).' },
+  { a: 'Act', b: 'Quo', k: 'c', lt: 0.5, d: 'ruang orbit dan ruang homogen G/H; kuosien grup bila H normal.' },
+  { a: 'LG', b: 'La', k: 'two', lab: 'Lie III ∗', d: 'T_eG dengan kurung memberi aljabar Lie; sebaliknya setiap aljabar Lie berdimensi hingga berasal dari tepat satu grup terhubung sederhana.', asm: 'ekuivalensi hanya untuk grup terhubung sederhana; SU(2) dan SO(3) punya aljabar yang sama.' },
+  { a: 'La', b: 'Cpt', k: 'thm', lab: 'exp ∗', d: 'exp memulihkan grup di sekitar identitas (BCH); surjektif untuk grup kompak terhubung.', asm: 'terhubung; untuk SL(2,ℝ) exp tidak surjektif, dan pada grup kompak berdimensi positif exp tidak injektif.' },
+  { a: 'Gf', b: 'Cpt', k: 'gz', d: 'grup hingga adalah grup Lie kompak berdimensi 0; integral Haar memperumum (1/|G|)Σ.' },
+  { a: 'Gf', b: 'Rep', k: 'thm', lab: 'Maschke ∗', d: 'setiap representasi terurai lengkap menjadi irrep.', asm: 'atas ℂ (atau medan yang karakteristiknya tidak membagi |G|).' },
+  { a: 'Cpt', b: 'Rep', k: 'thm', lab: 'Peter–Weyl ∗', d: 'representasi uniter terurai lengkap; koefisien matriks irrep padat di L²(G).', asm: 'kompak; grup tak kompak tidak punya representasi uniter berdimensi hingga tak trivial yang setia (SL(2,ℝ), Lorentz).' },
+  { a: 'Act', b: 'Rep', k: 'q', d: 'aksi pada himpunan memberi representasi permutasi; aksi linear adalah representasi.' },
+  { a: 'Rep', b: 'Chr', k: 'two', lab: 'tr ∗', d: 'karakter = trace; sebaliknya karakter menentukan representasi hingga isomorfisme.', asm: 'grup hingga atau kompak, representasi atas ℂ (berdimensi hingga).' },
+  { a: 'Quo', b: 'Chr', k: 's', d: 'karakter linear berasal dari G/[G, G].' },
+  { a: 'Rep', b: 'Ten', k: 'k', d: 'ρ ⊗ σ, ρ*, S²ρ, Λ²ρ didefinisikan dari ρ dan σ.' },
+  { a: 'Ten', b: 'Tsr', k: 'q', d: 'tensor tipe (r,s) adalah unsur V^⊗r ⊗ V*^⊗s sebagai representasi GL(V).' },
+  { a: 'Rep', b: 'Hopf', k: 'gz', lab: '∗', d: 'grup kuantum memperumum aljabar universal 𝔤 lewat deformasi q; koproduk tak kokomutatif.', asm: 'q generik (bukan akar satuan); dibahas secara eksploratif.' },
+  { a: 'Tsr', b: 'Cl', k: 'k', d: 'Cl(V, g) = aljabar tensor dibagi ideal (v ⊗ v − g(v, v)).' },
+  { a: 'Cl', b: 'Spn', k: 'k', d: 'Spin(n) didefinisikan di dalam Cl(n) sebagai hasil kali genap vektor satuan.' },
+  { a: 'Spn', b: 'SO', k: 'c', lab: '2:1', d: 'R ↦ (v ↦ RvR⁻¹) liputan ganda dengan inti {±1}.' },
+  { a: 'SU2', b: 'Spn', k: 'two', lab: 'n = 3 ∗', d: 'Spin(3) ≅ SU(2) ≅ Sp(1).', asm: 'hanya n = 3 (juga Spin(4) ≅ SU(2) × SU(2), Spin(5) ≅ Sp(2), Spin(6) ≅ SU(4)).' },
+  { a: 'SO', b: 'Lor', k: 'gz', d: 'O(1,3) adalah O(p,q) dengan bentuk tak definit; SO(3) duduk di dalamnya sebagai rotasi.' },
+  { a: 'SL2', b: 'Lor', k: 'c', lab: '2:1', d: 'A ↦ (X ↦ AXA†) liputan ganda ke komponen identitas.' },
+  { a: 'SU2', b: 'SL2', k: 'gz', d: 'SU(2) ⊂ SL(2,ℂ): spin rotasi di dalam spin Lorentz.' },
+  { a: 'Lor', b: 'Poi', k: 'k', d: 'Poincaré = translasi ⋊ Lorentz.' },
+  { a: 'Poi', b: 'Par', k: 'phy', lab: 'Wigner ∗', d: 'klasifikasi irrep uniter (matematis) ditafsirkan sebagai jenis partikel bebas.', asm: 'energi positif; irrep uniter berdimensi tak hingga; tafsiran, bukan teorema.' },
+  { a: 'Poi', b: 'Noe', k: 's', d: 'translasi ruang-waktu memberi energi-momentum, Lorentz memberi momentum sudut dan pusat massa.' },
+  { a: 'Hil', b: 'Bl', k: 'k', d: 'sinar di ℂ² membentuk ℂP¹ ≅ S².' },
+  { a: 'SU2', b: 'Bl', k: 'q', lab: 'spin ½', d: 'SU(2) bertindak pada ℂ² sebagai representasi spin ½.' },
+  { a: 'Rep', b: 'Hil', k: 'thm', lab: 'Wigner ∗', d: 'simetri sinar diwujudkan oleh operator uniter atau anti-uniter.', asm: 'simetri mempertahankan peluang transisi; hanya hingga fase, jadi representasi proyektif.' },
+  { a: 'Hil', b: 'Ent', k: 'k', d: 'keterkaitan didefinisikan pada H_A ⊗ H_B.' },
+  { a: 'Ten', b: 'Ent', k: 's', d: 'hasil kali tensor ruang Hilbert; Schmidt = SVD matriks koefisien.' },
+  { a: 'Pb', b: 'Kom', k: 'phy', lab: 'kuantisasi ∗', d: '{f, g} ↦ −i[f̂, ĝ] sebagai tafsiran.', asm: 'Groenewold–van Hove: tidak ada kuantisasi yang mempertahankan semua kurung; domain operator harus ditentukan.' },
+  { a: 'Kom', b: 'Hil', k: 'k', d: 'komutator operator pada ruang Hilbert; tr[A, B] = 0 di dimensi hingga.' },
+  { a: 'Lag', b: 'Noe', k: 'thm', lab: 'Noether ∗', d: 'simetri kontinu aksi memberi besaran kekal.', asm: 'simetri kontinu (atau kuasi), Lagrangian reguler, hanya sepanjang solusi.' },
+  { a: 'Lag', b: 'Sym', k: 'c', lab: 'Legendre ∗', d: 'transformasi Legendre memberi ruang fase dengan ω.', asm: 'Lagrangian reguler (hiperreguler untuk versi global).' },
+  { a: 'Sym', b: 'Pb', k: 'k', d: '{f, g} = ω(X_f, X_g).' },
+  { a: 'Pb', b: 'Noe', k: 'two', lab: '{f,H} = 0 ∗', d: 'f kekal ⇔ {f, H} = 0; simetris: H juga kekal sepanjang aliran f.', asm: 'f tanpa ketergantungan t eksplisit.' },
+  { a: 'Sym', b: 'Mom', k: 'k', d: 'peta momen untuk aksi yang mempertahankan ω.' },
+  { a: 'Act', b: 'Mom', k: 's', d: 'aksi grup Lie pada manifold simplektik.' },
+  { a: 'Lag', b: 'SSB', k: 's', d: 'L simetris, keadaan dasar tidak.' },
+  { a: 'SSB', b: 'Hig', k: 'phy', lab: '∗', d: 'mekanisme Higgs sebagai versi gauge dari pecah simetri.', asm: 'simetri gauge lokal tidak pecah (Elitzur); yang terjadi pemilihan gauge dan perubahan spektrum.' },
+  { a: 'Bun', b: 'Gau', k: 'two', lab: '∗', d: 'medan gauge = koneksi pada bundle utama; transformasi gauge = automorfisme vertikal bundle.', asm: 'potensial A hanya terdefinisi lokal (per trivialisasi); bundle tak trivial memerlukan banyak peta.' },
+  { a: 'Gau', b: 'Lat', k: 'q', d: 'tautan U ∈ G mewujudkan koneksi pada kisi (regularisasi).' },
+  { a: 'Rep', b: 'Gau', k: 's', d: 'materi = seksi bundle asosiasi lewat representasi ρ.' },
+  { a: 'Gau', b: 'SM', k: 's', d: 'koneksi untuk SU(3), SU(2), dan U(1).' },
+  { a: 'Spn', b: 'SM', k: 's', d: 'fermion sebagai spinor Weyl kiri.' },
+  { a: 'Ano', b: 'SM', k: 'thm', lab: '∗', d: 'pembatalan anomali membatasi muatan dalam satu generasi.', asm: 'teori kuantum dengan fermion kiral; syarat perlu, tidak menentukan muatan sepenuhnya.' },
+  { a: 'Hig', b: 'SM', k: 's', d: 'sektor skalar dan massa W, Z, fermion.' },
+  { a: 'Top', b: 'Spn', k: 'thm', lab: 'w₂ = 0', d: 'struktur spin ada ⇔ w₁ = w₂ = 0.' },
+  { a: 'Top', b: 'Bun', k: 's', d: 'kelas karakteristik mengukur ketaktrivialan bundle (bilangan Chern).' },
+  { a: 'Top', b: 'SO', k: 'c', lab: 'π₁', d: 'π₁(SO(3)) = ℤ₂: liputan ganda universal adalah SU(2).' }
+];
+widget('sy-net', () => netWidget('sn-svg', 'sn-info', SYNODES, SYEDGES, { kinds: SYKINDS }));
+
+/* Validasi di peramban: rangkaian uji mesin simetri yang sama dengan npm test, ditambah keutuhan jaringan 5.10 */
+function netIntegrity(N, E, kinds) {
+  const ids = new Set(N.map(n => n.id)), used = new Set(E.map(e => e.k)), deg = {}; N.forEach(n => (deg[n.id] = 0));
+  const bad = E.filter(e => !ids.has(e.a) || !ids.has(e.b)); E.forEach(e => { if (deg[e.a] !== undefined) deg[e.a]++; if (deg[e.b] !== undefined) deg[e.b]++; });
+  const iso = N.filter(n => !deg[n.id]).map(n => n.label), missing = Object.keys(kinds).filter(k => !used.has(k)), unknown = [...used].filter(k => !kinds[k]);
+  const pairs = new Set(), dup = []; E.forEach(e => { const k = [e.a, e.b].sort().join('|'); if (pairs.has(k)) dup.push(k); pairs.add(k); });
+  return { ok: !bad.length && !iso.length && !missing.length && !unknown.length && !dup.length, bad: bad, iso: iso, missing: missing, unknown: unknown, dup: dup, asm: E.filter(e => e.asm).length, two: E.filter(e => e.k === 'two').length };
+}
+widget('validasi-sy', el => {
+  const out = $('#svl-out', el), btn = $('#svl-run', el);
+  btn.addEventListener('click', () => {
+    out.innerHTML = '<p>Menjalankan…</p>'; btn.disabled = true;
+    setTimeout(() => {
+      const t0 = performance.now(); let res;
+      try { res = SYSelfTest.run(SY); } catch (e) { out.innerHTML = '<div class="msg bad">Galat: ' + esc(e.message) + '</div>'; btn.disabled = false; return; }
+      const ni = netIntegrity(SYNODES, SYEDGES, SYKINDS);
+      res.push({ sub: '5.10', name: 'Jaringan: ' + SYNODES.length + ' simpul, ' + SYEDGES.length + ' tepi, delapan jenis terpakai, ' + ni.two + ' ekuivalensi, ' + ni.asm + ' tepi beasumsi; tidak ada ujung hilang, simpul terisolasi, atau tepi ganda', ok: ni.ok, n: SYEDGES.length, detail: ni.ok ? '' : JSON.stringify({ hilang: ni.bad.map(e => e.a + '→' + e.b), terisolasi: ni.iso, jenisKosong: ni.missing, ganda: ni.dup }) });
+      const ms = performance.now() - t0, pass = res.filter(r => r.ok).length, cases = res.reduce((s, r) => s + r.n, 0);
+      out.innerHTML = '<p class="' + (pass === res.length ? 'ok' : 'warn') + '">' + pass + ' dari ' + res.length + ' kelompok lulus, ' + cases + ' kasus, ' + ms.toFixed(0) + ' ms.</p><ul class="tests">' +
+        res.map(r => '<li>' + (r.ok ? '<span class="ok">✓</span> ' : '<span class="warn">✗</span> ') + r.sub + ' · ' + esc(r.name) + ' <span class="no">(' + r.n + ' kasus)</span>' + (r.ok ? '' : ': ' + esc(r.detail)) + '</li>').join('') + '</ul>';
+      btn.disabled = false;
+    }, 30);
+  });
 });
 
 }
