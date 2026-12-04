@@ -1,0 +1,106 @@
+<section class="band chap" id="metrik" data-nav="3.3 Metrik">
+<div class="wrap prose">
+<h2>3.3 Tensor metrik dan geometri Riemann</h2>
+<p class="lead">Manifold mulus belum tahu panjang, sudut, atau luas. Tensor metrik memberinya kemampuan mengukur, titik demi titik, dan dari situ lahir semua invarian lokal geometri Riemann.</p>
+<h3>Definisi</h3>
+<p><b>Tensor metrik</b> adalah medan tensor \(g\) bertipe \((0,2)\) yang mulus, simetris (\(g_{ij}=g_{ji}\)), dan tak merosot (\(g(v,\cdot)=0\Rightarrow v=0\), setara \(\det g\neq0\)). Dalam koordinat:</p>
+\[ds^2=g_{ij}\,dx^i\,dx^j .\]
+<p><em>Riemann</em> bila \(g_p\) definit positif di setiap titik; <em>pseudo-Riemann</em> bila hanya tak merosot. Hukum inersia Sylvester menjamin banyaknya nilai eigen positif dan negatif, signature \((p,q)\), tidak bergantung basis; karena \(\det g\neq0\) di mana-mana, signature konstan pada manifold terhubung. <em>Lorentz</em> berarti signature \((1,n-1)\) atau \((n-1,1)\).</p>
+<p>Setiap manifold mulus punya metrik Riemann (direkatkan dari metrik Euklides chart dengan partisi satuan). Metrik Lorentz tidak selalu ada: manifold kompak punya metrik Lorentz tepat bila \(\chi(M)=0\) (O'Neill 1983, bab 5). Bola \(S^2\) tidak punya satu pun, untuk alasan yang sama dengan teorema bola berbulu (3.6).</p>
+<div class="cols2">
+<div>
+<h4>Apa yang diukur metrik</h4>
+<ul>
+<li>Hasil kali dalam \(\langle u,v\rangle=g_{ij}u^iv^j\), panjang \(|v|=\sqrt{g(v,v)}\).</li>
+<li>Sudut \(\cos\angle(u,v)=g(u,v)/(|u||v|)\) (Riemann).</li>
+<li>Panjang kurva \(L[\gamma]=\int_a^b\sqrt{g_{ij}\dot\gamma^i\dot\gamma^j}\,dt\), tak bergantung parametrisasi.</li>
+<li>Elemen luas/volume \(dV=\sqrt{|\det g|}\,dx^1\cdots dx^n\).</li>
+<li>Jarak geodesik \(d(p,q)=\inf_\gamma L[\gamma]\) atas kurva dari \(p\) ke \(q\).</li>
+</ul>
+</div>
+<div>
+<h4>Mengapa \(\sqrt{|\det g|}\) dan bukan \(\det g\)</h4>
+<p>Dari \(g'_{ab}=\frac{\partial x^i}{\partial x'^a}\frac{\partial x^j}{\partial x'^b}g_{ij}\) diperoleh \(\det g'=\det g\,\big(\det\tfrac{\partial x}{\partial x'}\big)^2\). Jadi \(\det g\) bukan skalar (statusnya "berubah" di mesin invariansi 3.7), tetapi \(\sqrt{|\det g|}\,d^nx\) berubah dengan \(|\det\partial x/\partial x'|\), tepat seperti \(d^nx\) di rumus ganti variabel. Hasilnya: luas tidak bergantung chart.</p>
+<p>Indeks dinaikkan dan diturunkan dengan \(g^{ij}\) dan \(g_{ij}\): \(v_i=g_{ij}v^j\), \(\alpha^i=g^{ij}\alpha_j\). Ini isomorfisme \(T_pM\cong T_p^*M\) yang di 3.1 belum tersedia.</p>
+</div>
+</div>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="dv-metric">
+<h3>Tafel 3.3a · Metrik di satu titik: indikatriks, sudut, signature</h3>
+<p class="cap">Ketik komponen \(g_{ij}\) atau pilih contoh. Kurva tinta adalah \(\{v:g(v,v)=1\}\): elips untuk metrik Riemann, dua hiperbola untuk metrik Lorentz (putus-putus: kerucut nol \(g(v,v)=0\)). Seret ujung \(u\) dan \(v\). Penggeser \(t\) menerapkan isometri dari \(g\) sendiri: rotasi bila \(g\) Riemann, boost bila Lorentz.</p>
+<div class="ctl"><span class="lbl">Contoh</span><div class="seg" id="mt-pre" role="group" aria-label="Contoh metrik"></div></div>
+<div class="mtx-wrap"><span>g =</span><span class="mtx-in" style="grid-template-columns:repeat(2,auto)" id="mt-g"><input aria-label="g11" value="1"><input aria-label="g12" value="0"><input aria-label="g21" value="0"><input aria-label="g22" value="1"></span></div>
+<div class="params" id="mt-par"></div>
+<div class="dv2">
+<div class="cv drag sq2"><canvas id="mt-cv" aria-label="Indikatriks metrik dan dua vektor"></canvas><span class="cvlab">seret ujung u dan v</span></div>
+<div class="ro" id="mt-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(g(u,v)=g_{ij}u^iv^j\); isometri \(\Lambda\in\mathrm O(g)\) memenuhi \(\Lambda^{\!\top}g\Lambda=g\), dibangun sebagai \(A^{-1}\Lambda_0A\) dengan \(g=A^{\!\top}\mathrm{diag}(\pm1)A\) dan \(\Lambda_0\) rotasi atau boost baku.</dd>
+<dt>Parameter</dt><dd>Komponen \(g_{ij}\) (simetri diperiksa, bukan dipaksakan), vektor \(u,v\), parameter isometri \(t\).</dd>
+<dt>Hasil</dt><dd>Nilai eigen, signature, kelas metrik, \(g(u,u)\), \(g(v,v)\), \(g(u,v)\), sudut atau jenis kausal, luas \(\sqrt{|\det g|}\,|\det[u\;v]|\).</dd>
+<dt>Invarian</dt><dd>\(g(\Lambda u,\Lambda v)=g(u,v)\): grup isometri titik adalah \(\mathrm O(2)\) atau \(\mathrm O(1,1)\) tergantung signature, stabilizer struktur metrik dalam arti Erlangen.</dd>
+<dt>Hubungan</dt><dd>Hierarki grup fase 1: \(\mathrm O(n)\), \(\mathrm O(1,3)\); Lab 2D fase 2 untuk invarian Euklides.</dd>
+</dl>
+</figure>
+</div>
+<div class="wrap prose">
+<h3>Contoh metrik</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Ruang</th><th>Koordinat</th><th>\(ds^2\)</th><th>\(K\)</th><th>Catatan</th></tr></thead>
+<tbody>
+<tr><td>Bidang Euklides</td><td>\((x,y)\) / \((r,\theta)\)</td><td>\(dx^2+dy^2=dr^2+r^2d\theta^2\)</td><td>0</td><td>komponen berbeda, metrik sama</td></tr>
+<tr><td>Bola satuan</td><td>\((\theta,\varphi)\)</td><td>\(d\theta^2+\sin^2\theta\,d\varphi^2\)</td><td>1</td><td>chart singular di kutub</td></tr>
+<tr><td>Bola satuan</td><td>stereografis \((u,v)\)</td><td>\(\dfrac{4(du^2+dv^2)}{(1+u^2+v^2)^2}\)</td><td>1</td><td>konformal: sudut sama dengan sudut koordinat</td></tr>
+<tr><td>Bidang hiperbolik</td><td>cakram Poincaré</td><td>\(\dfrac{4(dx^2+dy^2)}{(1-x^2-y^2)^2}\)</td><td>−1</td><td>lengkap; tepi berjarak tak hingga</td></tr>
+<tr><td>Bidang hiperbolik</td><td>setengah bidang atas</td><td>\(\dfrac{dx^2+dy^2}{y^2}\)</td><td>−1</td><td>isometrik dengan cakram lewat peta Cayley</td></tr>
+<tr><td>Permukaan putar</td><td>\((u,v)\)</td><td>\(du^2+f(u)^2dv^2\)</td><td>\(-f''/f\)</td><td>rumus diverifikasi di uji otomatis</td></tr>
+<tr><td>Ruang-waktu Minkowski</td><td>\((t,x)\)</td><td>\(-dt^2+dx^2\)</td><td>0</td><td>signature \((1,1)\); vektor seperti-waktu, seperti-ruang, nol</td></tr>
+</tbody></table></div>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="dv-tissot">
+<h3>Tafel 3.3b · Medan metrik: indikatriks, panjang kurva, kelengkungan</h3>
+<p class="cap">Di setiap titik grid digambar elips \(\{v:g(v,v)=\varepsilon^2\}\) untuk \(\varepsilon\) yang sama: elips kecil berarti satu satuan koordinat bernilai panjang besar. Latar diwarnai \(K\). Seret ujung \(A\) dan \(B\) ruas koordinat; panjang \(L_g\) dihitung dengan kuadratur. Pada metrik sendiri, titik dengan \(g\) tak definit positif ditandai ×.</p>
+<div class="ctl"><span class="lbl">Model</span><div class="seg" id="ts-m" role="group" aria-label="Model metrik"></div></div>
+<div class="expr" id="ts-ex" hidden><label>E =<input id="ts-E" value="1 + u^2" spellcheck="false" autocomplete="off"></label><label>F =<input id="ts-F" value="0.3*u*v" spellcheck="false" autocomplete="off"></label><label>G =<input id="ts-G" value="1 + v^2" spellcheck="false" autocomplete="off"></label></div>
+<div class="expr" id="ts-wx" hidden><label>f(u) =<input id="ts-f" value="sin(u)" spellcheck="false" autocomplete="off"></label><span class="small">\(ds^2=du^2+f(u)^2dv^2\)</span></div>
+<div class="dv2">
+<div class="cv drag sq2"><canvas id="ts-cv" aria-label="Domain chart dengan indikatriks metrik"></canvas><span class="cvlab" id="ts-lab">seret A dan B</span></div>
+<div><div class="kbar"><span>K &lt; 0</span><i></i><span>K &gt; 0</span></div><div class="ro" id="ts-ro" aria-live="polite"></div></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(L_g=\int_0^1\sqrt{g_{ij}(\gamma)\dot\gamma^i\dot\gamma^j}\,dt\) untuk \(\gamma(t)=A+t(B-A)\); \(K=R_{1212}/\det g\) dari turunan kedua eksak \(g\).</dd>
+<dt>Parameter</dt><dd>Model atau \(E,F,G\) sebagai ekspresi dalam \(u,v\); titik \(A\), \(B\).</dd>
+<dt>Hasil</dt><dd>\(L_g\), panjang koordinat \(|B-A|\), \(g\), \(\det g\), \(K\) dan \(\Gamma\) di \(A\), status definit positif di grid.</dd>
+<dt>Invarian</dt><dd>\(L_g\) dan \(K\) tidak bergantung chart (bandingkan Euklides Kartesius dan polar). Panjang koordinat \(|B-A|\) bergantung chart: ia bukan besaran geometris.</dd>
+<dt>Hubungan</dt><dd>Geodesik (3.5) meminimumkan \(L_g\) secara lokal; koneksi Levi-Civita (3.4) ditentukan seluruhnya oleh \(g\).</dd>
+</dl>
+</figure>
+</div>
+<div class="wrap prose">
+<h3>Intrinsik dan ekstrinsik</h3>
+<p>Untuk permukaan \(X(u,v)\subset\mathbb R^3\) dengan normal \(N\), bentuk fundamental pertama \(\mathrm I=E\,du^2+2F\,du\,dv+G\,dv^2\) (\(E=X_u\cdot X_u\), …) adalah metrik induksi, bagian <em>intrinsik</em>: dapat diukur oleh makhluk yang hidup di permukaan. Bentuk fundamental kedua \(\mathrm{II}=L\,du^2+2M\,du\,dv+N\,dv^2\) (\(L=X_{uu}\cdot N\), …) mengukur bagaimana permukaan menekuk di ruang ambien: <em>ekstrinsik</em>. Kelengkungan utama \(k_1,k_2\) adalah nilai eigen \(\mathrm{I}^{-1}\mathrm{II}\); \(H=\tfrac12(k_1+k_2)\) dan \(K=k_1k_2=\det\mathrm{II}/\det\mathrm I\).</p>
+<div class="box thm"><b>Theorema Egregium (Gauss 1827)</b><p>\(K\) hanya bergantung pada \(g=\mathrm I\) dan turunannya sampai orde dua; jadi \(K\) invarian di bawah isometri lokal, walaupun definisinya memakai \(\mathrm{II}\). \(H\) tidak: silinder dan bidang isometrik lokal, \(K=0\) keduanya, tetapi \(H=1/(2r)\) dan \(0\). Uji otomatis halaman ini membandingkan \(K\) dari metrik saja dengan \(\det\mathrm{II}/\det\mathrm I\) di 120 titik pada sepuluh chart (do Carmo 1976, §4-3).</p></div>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="dv-intext">
+<h3>Tafel 3.3c · Menggulung bidang: K tetap, H berubah</h3>
+<p class="cap">Lembaran \((s,z)\) dengan metrik \(ds^2+dz^2\) ditekuk menjadi silinder oleh \(X_\kappa(s,z)=(\sin\kappa s/\kappa,\,(1-\cos\kappa s)/\kappa,\,z)\). Semua tahap isometrik; garis lurus di lembaran (biru) tetap geodesik dan menjadi heliks. Warna permukaan: \(H\) atau \(K\).</p>
+<div class="ctl"><span class="lbl">Warna</span><div class="seg" id="ie-c" role="group" aria-label="Pewarnaan"><button class="btn" type="button" data-v="H" aria-pressed="true">kelengkungan rata-rata H</button><button class="btn" type="button" data-v="K" aria-pressed="false">kelengkungan Gauss K</button></div></div>
+<div class="params" id="ie-par"></div>
+<div class="dv2">
+<div class="cv drag c3"><canvas id="ie-cv" aria-label="Lembaran yang digulung menjadi silinder"></canvas><span class="cvlab">seret untuk memutar</span></div>
+<div><div class="kbar"><span>&lt; 0</span><i></i><span>&gt; 0</span></div><div class="ro" id="ie-ro" aria-live="polite"></div></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(\mathrm I=ds^2+dz^2\) untuk setiap \(\kappa\); \(k_1=\pm\kappa\), \(k_2=0\); \(K=0\), \(|H|=\kappa/2\).</dd>
+<dt>Parameter</dt><dd>Kelengkungan tekuk \(\kappa\), arah garis \(\psi\).</dd>
+<dt>Hasil</dt><dd>\(\mathrm I\), \(\mathrm{II}\), \(K\) dari metrik dan dari \(\mathrm{II}\), \(H\), \(k_1,k_2\); juga tabel untuk semua permukaan di halaman ini.</dd>
+<dt>Invarian</dt><dd>\(\mathrm I\), \(K\), panjang garis, dan sifat geodesik; yang berubah hanya data ekstrinsik.</dd>
+<dt>Hubungan</dt><dd>Transport sejajar dan geodesik hanya memakai \(g\) (3.4, 3.5); holonomi silinder trivial karena \(K=0\).</dd>
+</dl>
+</figure>
+</div>
+</section>
