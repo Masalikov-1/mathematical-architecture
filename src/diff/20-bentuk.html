@@ -1,0 +1,102 @@
+<section class="band chap" id="bentuk" data-nav="3.2 Bentuk diferensial">
+<div class="wrap prose">
+<h2>3.2 Bentuk diferensial dan aljabar eksterior</h2>
+<p class="lead">Bentuk diferensial adalah objek yang dapat diintegralkan tanpa memilih koordinat. Satu operator, \(d\), merangkum gradien, rotasi, dan divergensi; satu teorema, Stokes, merangkum empat teorema kalkulus.</p>
+
+<h3>Bentuk-\(k\)</h3>
+<p><b>Definisi.</b> Bentuk-\(k\) di \(p\) adalah peta multilinear berselang-seling \(\omega_p\colon(T_pM)^k\to\mathbb R\): menukar dua argumen membalik tanda. Ruangnya \(\Lambda^kT_p^*M\) berdimensi \(\binom nk\) dengan basis \(dx^{i_1}\wedge\cdots\wedge dx^{i_k}\), \(i_1<\dots<i_k\). Bentuk-0 adalah fungsi, bentuk-1 adalah medan kovektor, bentuk-2 mengukur luas berarah jajaran genjang, dan bentuk-\(n\) adalah bentuk volume. Bentuk diferensial berderajat \(k\) adalah pilihan mulus \(p\mapsto\omega_p\); ruangnya \(\Omega^k(M)\).</p>
+<h4>Hasil kali baji</h4>
+<p>Untuk \(\alpha\in\Omega^p\), \(\beta\in\Omega^q\):</p>
+\[(\alpha\wedge\beta)(v_1,\dots,v_{p+q})=\frac1{p!\,q!}\sum_{\sigma\in S_{p+q}}\operatorname{sgn}\sigma\;\alpha(v_{\sigma(1)},\dots,v_{\sigma(p)})\,\beta(v_{\sigma(p+1)},\dots,v_{\sigma(p+q)}).\]
+<p>Untuk dua bentuk-1, \((\alpha\wedge\beta)(u,v)=\alpha(u)\beta(v)-\alpha(v)\beta(u)\). Baji bersifat asosiatif, bilinear, dan <em>komutatif bergradasi</em>:</p>
+\[\alpha\wedge\beta=(-1)^{pq}\,\beta\wedge\alpha .\]
+<p><b>Derivasi.</b> Cukup untuk basis: memindahkan \(q\) faktor \(dx^{j}\) melewati \(p\) faktor \(dx^{i}\) butuh \(pq\) transposisi bersebelahan, masing-masing membalik tanda. Akibatnya \(\alpha\wedge\alpha=0\) untuk \(p\) ganjil, dan \(dx\wedge dy(u,v)=u^1v^2-u^2v^1\) adalah luas berarah jajaran genjang \((u,v)\).</p>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="dv-wedge">
+<h3>Tafel 3.2a · Baji, orientasi, dan luas berarah</h3>
+<p class="cap">Dua kovektor konstan \(\alpha\) (biru) dan \(\beta\) (merah) digambar sebagai keluarga garis \(\alpha=k\), \(\beta=k\); bersama keduanya membentuk sel-sel kecil. \((\alpha\wedge\beta)(u,v)\) menghitung sel di dalam jajaran genjang \((u,v)\), bertanda menurut orientasi. Seret ujung \(u\) dan \(v\).</p>
+<div class="params" id="wg-par"></div>
+<div class="dv2">
+<div class="cv drag sq2"><canvas id="wg-cv" aria-label="Dua keluarga garis kovektor dan jajaran genjang u, v"></canvas><span class="cvlab">seret ujung u dan v</span></div>
+<div class="ro" id="wg-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\((\alpha\wedge\beta)(u,v)=\alpha(u)\beta(v)-\alpha(v)\beta(u)=\det\begin{psmallmatrix}\alpha_1&\alpha_2\\\beta_1&\beta_2\end{psmallmatrix}\det\begin{psmallmatrix}u^1&v^1\\u^2&v^2\end{psmallmatrix}\).</dd>
+<dt>Parameter</dt><dd>Komponen \(\alpha_i\), \(\beta_i\); vektor \(u\), \(v\).</dd>
+<dt>Hasil</dt><dd>\(\alpha\wedge\beta(u,v)\), \(\beta\wedge\alpha(u,v)\), \(\alpha\wedge\alpha(u,v)\), luas berarah \(dx\wedge dy(u,v)\).</dd>
+<dt>Invarian</dt><dd>\(\alpha\wedge\beta(u,v)\) tidak bergantung pada basis: di bawah \(x'=Px\), faktor \(\det P^{-1}\) dari kovektor dan \(\det P\) dari vektor saling meniadakan.</dd>
+<dt>Hubungan</dt><dd>Determinan sebagai bentuk volume (fase 1, bab 8); orientasi dan integrasi di bawah.</dd>
+</dl>
+</figure>
+</div>
+<div class="wrap prose">
+<h3>Turunan eksterior</h3>
+<p><b>Definisi.</b> \(d\colon\Omega^k\to\Omega^{k+1}\) adalah satu-satunya operator \(\mathbb R\)-linear dengan (i) \(df\) diferensial fungsi, (ii) \(d(\alpha\wedge\beta)=d\alpha\wedge\beta+(-1)^p\alpha\wedge d\beta\), (iii) \(d\circ d=0\). Dalam koordinat:</p>
+\[d\big(\alpha_I\,dx^I\big)=\partial_j\alpha_I\;dx^j\wedge dx^I .\]
+<p><b>Mengapa \(d^2=0\).</b> \(d(d\alpha)=\partial_k\partial_j\alpha_I\,dx^k\wedge dx^j\wedge dx^I\). Koefisien \(\partial_k\partial_j\alpha_I\) simetris dalam \((j,k)\) (teorema Schwarz, untuk \(\alpha\) kelas \(C^2\)), sedangkan \(dx^k\wedge dx^j\) antisimetris; jumlahnya nol. Di \(\mathbb R^3\) dengan identifikasi baku, \(d\) pada bentuk-0, -1, -2 adalah gradien, rotasi, dan divergensi, dan \(d^2=0\) berarti \(\nabla\times\nabla f=0\) dan \(\nabla\cdot(\nabla\times F)=0\).</p>
+<div class="cols2">
+<div>
+<h4>Tarikan balik dan dorongan maju</h4>
+<p>Untuk peta mulus \(\varphi\colon N\to M\), vektor didorong maju, \(\varphi_*\colon T_pN\to T_{\varphi(p)}M\), dan bentuk ditarik balik, \((\varphi^*\omega)_p(v_1,\dots)=\omega_{\varphi(p)}(\varphi_*v_1,\dots)\). Tarikan balik menghormati semua struktur: \(\varphi^*(\alpha\wedge\beta)=\varphi^*\alpha\wedge\varphi^*\beta\) dan \(\varphi^*d=d\varphi^*\). Untuk koordinat polar \(\varphi(r,\theta)=(r\cos\theta,r\sin\theta)\): \(\varphi^*(dx\wedge dy)=r\,dr\wedge d\theta\) dan \(\varphi^*(x\,dy-y\,dx)=r^2d\theta\).</p>
+</div>
+<div>
+<h4>Hasil kali dalam dan bintang Hodge</h4>
+<p>\(\iota_X\omega=\omega(X,\cdot,\dots,\cdot)\) menurunkan derajat; rumus Cartan \(\mathcal L_X=d\iota_X+\iota_Xd\) menghubungkannya dengan turunan Lie. Dengan metrik dan orientasi, bintang Hodge \(\star\colon\Lambda^k\to\Lambda^{n-k}\) didefinisikan oleh \(\alpha\wedge\star\beta=\langle\alpha,\beta\rangle\,\mathrm{vol}_g\). Dalam komponen, \((\star\alpha)_L=\sqrt{|\det g|}\sum_I\epsilon_{IL}\,\alpha^I\), dan \(\star\star=(-1)^{k(n-k)}\operatorname{sgn}\det g\). Di \(\mathbb R^3\): \(\star dx=dy\wedge dz\), \(\star(dx\wedge dy)=dz\).</p>
+</div>
+</div>
+<h3>Orientasi dan integrasi</h3>
+<p>Bentuk-\(n\) adalah integran alami. Dalam chart, \(\omega=f\,dx^1\wedge\dots\wedge dx^n\) dan \(\int\omega=\int f\,dx^1\cdots dx^n\). Pada chart lain, \(f'=f\det(\partial x/\partial x')\), tepat faktor rumus ganti variabel <em>bertanda</em>. Rumus ganti variabel untuk integral biasa memakai \(|\det|\); kedua hasil sama hanya bila semua chart searah orientasi. Karena itu integral bentuk butuh manifold terorientasi, dan membalik orientasi membalik tanda. Integral bentuk-1 sepanjang kurva dan bentuk-2 atas permukaan dihitung dengan menarik balik ke domain parameter: \(\int_\gamma\alpha=\int_0^1\alpha_{\gamma(t)}(\gamma'(t))\,dt\).</p>
+<div class="box thm"><b>Teorema Stokes</b>
+<p>Untuk manifold berdimensi \(n\) yang kompak, terorientasi, berbatas \(\partial M\) dengan orientasi induksi (normal keluar didahulukan), dan bentuk-\((n-1)\) \(\omega\) yang mulus pada <em>seluruh</em> \(M\):</p>
+\[\int_M d\omega=\int_{\partial M}\omega .\]
+<div class="scroll"><table class="stack">
+<thead><tr><th>Kasus</th><th>\(M\)</th><th>\(\omega\)</th><th>Bentuk klasik</th></tr></thead>
+<tbody>
+<tr><td>Teorema dasar kalkulus</td><td>kurva dari \(A\) ke \(B\)</td><td>fungsi \(f\)</td><td>\(\int_\gamma\nabla f\cdot d\mathbf r=f(B)-f(A)\)</td></tr>
+<tr><td>Green</td><td>daerah \(D\subset\mathbb R^2\)</td><td>\(P\,dx+Q\,dy\)</td><td>\(\oint_{\partial D}P\,dx+Q\,dy=\iint_D(Q_x-P_y)\,dx\,dy\)</td></tr>
+<tr><td>Stokes (klasik)</td><td>permukaan \(S\subset\mathbb R^3\)</td><td>\(F^\flat\)</td><td>\(\oint_{\partial S}F\cdot d\mathbf r=\iint_S(\nabla\times F)\cdot\mathbf n\,dA\)</td></tr>
+<tr><td>Divergensi (Gauss)</td><td>daerah \(V\subset\mathbb R^3\)</td><td>\(\star F^\flat\)</td><td>\(\oiint_{\partial V}F\cdot\mathbf n\,dA=\iiint_V\nabla\cdot F\,dV\)</td></tr>
+</tbody></table></div>
+<p class="small">Spivak (1965) bab 4–5; Lee (2013) bab 16. Teorema ini lokal-global: ruas kiri hanya memakai \(d\omega\) di dalam \(M\), ruas kanan hanya \(\omega\) di batas.</p></div>
+<h3>Tertutup, eksak, dan lubang</h3>
+<p>\(\omega\) <em>tertutup</em> bila \(d\omega=0\) dan <em>eksak</em> bila \(\omega=d\eta\). Eksak selalu tertutup karena \(d^2=0\). Lemma Poincaré: pada daerah berbentuk bintang, tertutup berarti eksak. Di luar daerah seperti itu implikasi kebalikannya bisa gagal. Bentuk \(d\theta=\dfrac{-y\,dx+x\,dy}{x^2+y^2}\) pada \(\mathbb R^2\setminus\{0\}\) tertutup, tetapi \(\oint d\theta=2\pi\) untuk lingkaran mengelilingi titik asal, padahal integral bentuk eksak sepanjang kurva tertutup selalu nol. Persamaan lokal \(d\omega=0\) tidak melihat lubangnya; integral global melihatnya. Ruang kohomologi de Rham \(H^k=\{\text{tertutup}\}/\{\text{eksak}\}\) mengukur celah ini; di sini \(H^1(\mathbb R^2\setminus\{0\})\cong\mathbb R\) (Bott &amp; Tu 1982).</p>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="dv-stokes">
+<h3>Tafel 3.2b · Medan bentuk-1, \(d\alpha\), dan teorema Green</h3>
+<p class="cap">Setiap titik grid menampilkan \(\alpha\) sebagai dua garis pendek sejajar \(\{\alpha=\text{konst}\}\): makin rapat, makin besar \(|\alpha|\); kait kecil menunjuk arah kenaikan. Warna latar adalah koefisien \(d\alpha=(\partial_xQ-\partial_yP)\,dx\wedge dy\) (merah positif, biru negatif). Seret pusat daerah \(D\) dan pegangan jari-jarinya.</p>
+<div class="ctl"><span class="lbl">Bentuk α</span><div class="seg" id="sk-f" role="group" aria-label="Bentuk-1"></div></div>
+<div class="expr" id="sk-ex" hidden><label>P =<input id="sk-P" value="x*y - y^3" spellcheck="false" autocomplete="off"></label><label>Q =<input id="sk-Q" value="x^2 + sin(y)" spellcheck="false" autocomplete="off"></label></div>
+<div class="ctl"><span class="lbl">Daerah D</span><div class="seg" id="sk-r" role="group" aria-label="Daerah"></div></div>
+<div class="dv2">
+<div class="cv drag sq2"><canvas id="sk-cv" aria-label="Medan bentuk-1 dan daerah integrasi"></canvas><span class="cvlab">seret pusat dan tepi D</span></div>
+<div><div class="kbar"><span>dα &lt; 0</span><i></i><span>dα &gt; 0</span></div><div class="ro" id="sk-ro" aria-live="polite"></div></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(\oint_{\partial D}\alpha=\iint_D d\alpha\), \(d(P\,dx+Q\,dy)=(\partial_xQ-\partial_yP)\,dx\wedge dy\); integral dengan kuadratur Gauss–Legendre komposit.</dd>
+<dt>Parameter</dt><dd>\(P\), \(Q\) (contoh atau ekspresi sendiri), bentuk dan posisi \(D\).</dd>
+<dt>Hasil</dt><dd>Kedua integral, selisihnya, dan pemeriksaan hipotesis kemulusan.</dd>
+<dt>Invarian</dt><dd>Nilai \(\oint_{\partial D}\alpha\) tidak bergantung pada parametrisasi batas yang searah orientasi. Bila \(\alpha\) tertutup di sekitar \(D\), integralnya tidak berubah saat batas dideformasi tanpa melewati singularitas.</dd>
+<dt>Hubungan</dt><dd>Holonomi U(1) \(\oint a\) dan fluks \(\iint da\) di laboratorium gauge (3.6) adalah perhitungan yang sama.</dd>
+</dl>
+</figure>
+<figure class="tafel wide dv" id="dv-forms3">
+<h3>Tafel 3.2c · Stokes di ℝ³, divergensi, bintang Hodge, tarikan balik</h3>
+<p class="cap">Pilih perhitungan. Ekspresi dapat diubah; mesin menghitung \(d\) dari turunan eksak koefisien, lalu mengintegralkan kedua ruas secara independen.</p>
+<div class="ctl"><span class="lbl">Perhitungan</span><div class="seg" id="f3-m" role="group" aria-label="Perhitungan"></div></div>
+<div class="expr" id="f3-ex"></div>
+<div class="dv2">
+<div class="cv drag c2"><canvas id="f3-cv" aria-label="Domain integrasi dan batasnya"></canvas><span class="cvlab">seret untuk memutar</span></div>
+<div class="ro" id="f3-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(\oint_{\partial S}\alpha=\iint_S d\alpha\) (setengah bola, normal keluar); \(\oiint_{\partial B}\star F^\flat=\iiint_B d\star F^\flat\) (bola); \(\star\star=(-1)^{k(n-k)}\operatorname{sgn}\det g\); \(d\varphi^*\alpha=\varphi^*d\alpha\).</dd>
+<dt>Parameter</dt><dd>Komponen bentuk atau medan; ruang dan metrik untuk \(\star\); titik untuk tarikan balik.</dd>
+<dt>Hasil</dt><dd>Kedua ruas dan selisihnya; tabel \(\star\) basis; koefisien \(\varphi^*\alpha\), \(d\varphi^*\alpha\), \(\varphi^*d\alpha\).</dd>
+<dt>Invarian</dt><dd>Kesamaan kedua ruas adalah teorema; angkanya bukti numerik dengan toleransi relatif \(10^{-10}\). Untuk tarikan balik, \(d\varphi^*\alpha\) dihitung dengan beda hingga orde 4, jadi cocok sampai sekitar \(10^{-9}\).</dd>
+<dt>Hubungan</dt><dd>Kuat medan \(F=dA\) dan fluks monopol (3.6); bentuk volume metrik (3.3).</dd>
+</dl>
+</figure>
+</div>
+</section>
