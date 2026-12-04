@@ -1,0 +1,131 @@
+<section class="band chap" id="kelengkungan" data-nav="3.5 Kelengkungan &amp; geodesik">
+<div class="wrap prose">
+<h2>3.5 Kelengkungan, holonomi, dan geodesik</h2>
+<p class="lead">Kelengkungan adalah ukuran kegagalan transport sejajar untuk kembali ke vektor semula. Geodesik adalah kurva yang tidak berbelok menurut koneksi; kelengkungan menentukan bagaimana geodesik yang berdekatan menyebar atau bertemu.</p>
+<h3>Tensor kelengkungan Riemann</h3>
+\[R(X,Y)Z=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z .\]
+<p>Suku \(\nabla_{[X,Y]}\) membuat \(R\) linear atas \(C^\infty(M)\) di ketiga argumen, jadi \(R\) adalah medan tensor \((1,3)\): nilainya di \(p\) hanya bergantung pada \(X_p,Y_p,Z_p\). Untuk medan koordinat \([\partial_c,\partial_d]=0\) dan</p>
+\[R^a{}_{bcd}=\partial_c\Gamma^a_{db}-\partial_d\Gamma^a_{cb}+\Gamma^a_{ce}\Gamma^e_{db}-\Gamma^a_{de}\Gamma^e_{cb}.\]
+<p>Untuk Levi-Civita, \(R_{abcd}=g_{ae}R^e{}_{bcd}\) memenuhi \(R_{abcd}=-R_{bacd}=-R_{abdc}=R_{cdab}\), identitas Bianchi pertama \(R^a{}_{[bcd]}=0\), dan kedua \(\nabla_{[e}R^a{}_{|b|cd]}=0\). Banyaknya komponen bebas \(n^2(n^2-1)/12\): 1 di dimensi 2, 6 di dimensi 3, 20 di dimensi 4.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Kelengkungan</th><th>Definisi</th><th>Yang diukur</th></tr></thead>
+<tbody>
+<tr><td>Riemann \(R^a{}_{bcd}\)</td><td>di atas</td><td>seluruh informasi kelengkungan lokal</td></tr>
+<tr><td>Seksional \(K(\sigma)\)</td><td>\(\dfrac{R_{abcd}X^aY^bX^cY^d}{g(X,X)g(Y,Y)-g(X,Y)^2}\), \(\sigma=\mathrm{span}(X,Y)\)</td><td>kelengkungan Gauss permukaan geodesik yang menyinggung \(\sigma\); menentukan \(R\) sepenuhnya</td></tr>
+<tr><td>Ricci \(\mathrm{Ric}_{bd}=R^a{}_{bad}\)</td><td>jejak Riemann</td><td>\(\mathrm{Ric}(v,v)=\sum_iK(v,e_i)\) untuk \(v\) satuan dan basis ortonormal \(e_i\perp v\)</td></tr>
+<tr><td>Skalar \(S=g^{bd}\mathrm{Ric}_{bd}\)</td><td>jejak Ricci</td><td>satu angka per titik</td></tr>
+<tr><td>Gauss \(K\)</td><td>\(R_{1212}/\det g\) (dimensi 2)</td><td>hanya bermakna sebagai satu bilangan di dimensi 2</td></tr>
+<tr><td>Rata-rata \(H\)</td><td>\(\tfrac12\operatorname{tr}(\mathrm I^{-1}\mathrm{II})\)</td><td>ekstrinsik: bergantung pada penyematan</td></tr>
+</tbody></table></div>
+<p>Di dimensi 2 semuanya ditentukan oleh \(K\): \(R_{abcd}=K(g_{ac}g_{bd}-g_{ad}g_{bc})\), \(\mathrm{Ric}=Kg\), \(S=2K\). Di dimensi 3, Riemann ditentukan oleh Ricci, tetapi \(K(\sigma)\) bisa berbeda untuk bidang berbeda di titik yang sama. Di dimensi \(\ge4\) ada bagian lagi, tensor Weyl, yang tidak terlihat oleh Ricci. Menyamakan "kelengkungan" dengan \(K\) Gauss karena itu hanya benar untuk permukaan. Operator kelengkungan \(\mathcal R\colon\Lambda^2T_pM\to\Lambda^2T_pM\), \(\langle\mathcal R(X\wedge Y),Z\wedge W\rangle=R(X,Y,W,Z)\) dalam satu konvensi tanda, adalah cara bebas koordinat untuk mengemas semua \(K(\sigma)\) sekaligus.</p>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="dv-curv">
+<h3>Tafel 3.5a · Peta kelengkungan permukaan</h3>
+<p class="cap">Permukaan diwarnai \(K\) (intrinsik) atau \(H\) (ekstrinsik). Seret titik di panel chart; tabel memuat tensor Riemann, Ricci, skalar, dan data ekstrinsik di titik itu.</p>
+<div class="ctl"><span class="lbl">Permukaan</span><div class="seg" id="cu-s" role="group" aria-label="Permukaan"></div></div>
+<div class="ctl"><span class="lbl">Warna</span><div class="seg" id="cu-c" role="group" aria-label="Pewarnaan"><button class="btn" type="button" data-v="K" aria-pressed="true">K (intrinsik)</button><button class="btn" type="button" data-v="H" aria-pressed="false">H (ekstrinsik)</button></div></div>
+<div class="dv2">
+<div class="cv drag c3"><canvas id="cu-cv" aria-label="Permukaan berwarna kelengkungan"></canvas><span class="cvlab">seret untuk memutar</span></div>
+<div><div class="cv drag c1"><canvas id="cu-ch" aria-label="Panel chart untuk memilih titik"></canvas><span class="cvlab">seret titik p</span></div><div class="kbar"><span>&lt; 0</span><i></i><span>&gt; 0</span></div><div class="ro" id="cu-ro" aria-live="polite"></div></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(K=R_{1212}/\det g\), \(\mathrm{Ric}=Kg\), \(S=2K\); \(K_{\text{ekst}}=\det\mathrm{II}/\det\mathrm I\), \(H\).</dd>
+<dt>Parameter</dt><dd>Permukaan, titik.</dd>
+<dt>Hasil</dt><dd>\(R_{1212}\), \(\mathrm{Ric}_{ij}\), \(S\), \(K\) dari dua jalur, \(H\), \(k_{1,2}\), sisa simetri Riemann dan Bianchi I.</dd>
+<dt>Invarian</dt><dd>\(K\) dan \(S\) adalah skalar; \(R_{1212}\) berubah dengan \((\det\partial x/\partial x')^2\).</dd>
+<dt>Hubungan</dt><dd>Gauss–Bonnet global: \(\int_MK\,dA=2\pi\chi(M)\); torus: daerah luar positif dan dalam negatif saling meniadakan.</dd>
+</dl>
+</figure>
+</div>
+<div class="wrap prose">
+<h3>Holonomi</h3>
+<p>Transport sejajar sepanjang loop berbasis \(p\) memberi isometri \(P_\gamma\) dari \(T_pM\) ke dirinya sendiri. Semua \(P_\gamma\) membentuk grup holonomi \(\mathrm{Hol}_p\subset\mathrm O(T_pM)\). Untuk loop kecil yang merentang jajaran genjang \(\varepsilon X\), \(\varepsilon Y\):</p>
+\[P_\gamma\,Z=Z-\varepsilon^2R(X,Y)Z+O(\varepsilon^3),\]
+<p>jadi kelengkungan adalah holonomi infinitesimal. Teorema Ambrose–Singer (1953) menguatkannya: aljabar Lie dari \(\mathrm{Hol}_p\) direntang oleh nilai-nilai \(R\) yang ditransport ke \(p\).</p>
+<div class="box thm"><b>Gauss–Bonnet lokal</b><p>Pada permukaan terorientasi, untuk loop sederhana \(\gamma=\partial D\) dengan \(D\) cakram tempat metriknya mulus, transport sejajar sekali keliling memutar setiap vektor sebesar</p>
+\[\Delta\vartheta\equiv\iint_DK\,dA\pmod{2\pi}.\]
+<p>Bila loop tidak membatasi cakram (keliling silinder, meridian torus) atau cakram memuat titik singular (puncak kerucut), rumus ini tidak berlaku sebagaimana adanya. Kerucut dengan sudut setengah \(\alpha\) datar di mana-mana kecuali puncak, tetapi loop yang mengelilingi puncak berputar \(2\pi(1-\sin\alpha)\): defisit sudut yang terkonsentrasi di satu titik (do Carmo 1976 §4-5; Needham 2021).</p></div>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="dv-holo">
+<h3>Tafel 3.5b · Holonomi sebagai kelengkungan</h3>
+<p class="cap">Pilih permukaan dan titik di panel chart. Loop lingkaran-chart berjari-jari \(\varepsilon\) dikelilingi; titik hitam pada grafik adalah sudut holonomi dibagi luas, \(\Delta\vartheta/A(\varepsilon)\), untuk \(\varepsilon\) yang mengecil. Garis kuning adalah \(K(p)\). Tabel bawah: holonomi loop-loop khas dibandingkan \(\iint K\,dA\).</p>
+<div class="ctl"><span class="lbl">Permukaan</span><div class="seg" id="ho-s" role="group" aria-label="Permukaan"></div></div>
+<div class="dv2">
+<div class="cv drag c2"><canvas id="ho-ch" aria-label="Panel chart dengan loop kecil"></canvas><span class="cvlab">seret titik p</span></div>
+<div class="cv c2"><canvas id="ho-pl" aria-label="Grafik sudut holonomi per luas terhadap ukuran loop"></canvas><span class="cvlab">Δϑ / A terhadap ε</span></div>
+</div>
+<div class="ro" id="ho-ro" aria-live="polite"></div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(\Delta\vartheta(\varepsilon)/A(\varepsilon)\to K(p)\) saat \(\varepsilon\to0\); \(A=\iint_D\sqrt{\det g}\,du\,dv\).</dd>
+<dt>Parameter</dt><dd>Permukaan, titik \(p\), barisan \(\varepsilon\).</dd>
+<dt>Hasil</dt><dd>Sudut holonomi, luas, rasio, \(K(p)\), dan tabel loop khas dengan status hipotesis Gauss–Bonnet.</dd>
+<dt>Invarian</dt><dd>Sudut holonomi tidak bergantung chart dan titik awal loop (untuk \(\mathrm{SO}(2)\) abelian).</dd>
+<dt>Hubungan</dt><dd>Holonomi gauge \(U\approx1-\varepsilon^2F\) (3.6) adalah rumus yang sama dengan \(R\) diganti \(F\).</dd>
+</dl>
+</figure>
+<figure class="tafel wide dv" id="dv-sect">
+<h3>Tafel 3.5c · Kelengkungan seksional di dimensi 3</h3>
+<p class="cap">Setiap arah satuan \(n\) di \(T_pM\) menentukan bidang \(\sigma=n^\perp\). Bola diwarnai \(K(n^\perp)\): seragam untuk \(S^3\) dan \(H^3\), bervariasi untuk \(S^2\times\mathbb R\) dan grup Heisenberg. Seret bola untuk memutar; geser titik \(p\).</p>
+<div class="ctl"><span class="lbl">Metrik</span><div class="seg" id="sc-m" role="group" aria-label="Metrik 3D"></div></div>
+<div class="params" id="sc-par"></div>
+<div class="dv2">
+<div class="cv drag c3"><canvas id="sc-cv" aria-label="Bola arah berwarna kelengkungan seksional"></canvas><span class="cvlab">seret untuk memutar</span></div>
+<div><div class="kbar"><span>K(σ) &lt; 0</span><i></i><span>K(σ) &gt; 0</span></div><div class="ro" id="sc-ro" aria-live="polite"></div></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(K(\sigma)\) dari \(R_{abcd}\) dengan bingkai ortonormal \(e=Q\Lambda^{-1/2}\) dari \(g=Q\Lambda Q^{\!\top}\); Bianchi II dengan beda hingga orde 4 pada \(\partial R\).</dd>
+<dt>Parameter</dt><dd>Metrik, titik \(p\).</dd>
+<dt>Hasil</dt><dd>Rentang \(K(\sigma)\), \(K\) bidang koordinat ortonormal, nilai eigen Ricci, \(S\), sisa Bianchi I dan II.</dd>
+<dt>Invarian</dt><dd>Himpunan nilai \(K(\sigma)\), nilai eigen \(g^{-1}\mathrm{Ric}\), dan \(S\) tidak bergantung chart. Heisenberg: \(K=-\tfrac34,\tfrac14,\tfrac14\) pada bidang bingkai invarian kiri, \(S=-\tfrac12\) (Milnor 1976).</dd>
+<dt>Hubungan</dt><dd>Grup Lie dengan metrik invarian kiri: kelengkungan dari konstanta struktur aljabar Lie (fase 1, bab 7).</dd>
+</dl>
+</figure>
+</div>
+<div class="wrap prose">
+<h3>Geodesik</h3>
+<p>Geodesik adalah kurva yang vektor kecepatannya sejajar dengan dirinya: \(\nabla_{\dot\gamma}\dot\gamma=0\),</p>
+\[\frac{d^2x^k}{dt^2}+\Gamma^k_{ij}\frac{dx^i}{dt}\frac{dx^j}{dt}=0 .\]
+<p><b>Dari prinsip variasi.</b> Untuk energi \(E[\gamma]=\tfrac12\int g_{ij}\dot x^i\dot x^j\,dt\), persamaan Euler–Lagrange \(\frac{d}{dt}\frac{\partial\mathcal L}{\partial\dot x^k}=\frac{\partial\mathcal L}{\partial x^k}\) memberi \(\frac{d}{dt}(g_{kj}\dot x^j)=\tfrac12\partial_kg_{ij}\dot x^i\dot x^j\). Uraikan ruas kiri, kalikan \(g^{lk}\), dan simetrikan \(\partial_ig_{kj}\dot x^i\dot x^j\): hasilnya tepat persamaan geodesik dengan \(\Gamma\) Levi-Civita. Titik kritis panjang \(L\) adalah geodesik sampai reparametrisasi; titik kritis \(E\) adalah geodesik berkecepatan konstan, dan \(L^2\le2(b-a)E\) dengan kesamaan tepat untuk kecepatan konstan. Karena \(\mathcal L\) tidak bergantung \(t\), \(g(\dot\gamma,\dot\gamma)\) kekal: inilah yang dipantau sebagai "drift energi" di bawah.</p>
+<div class="box warn"><b>Geodesik tidak selalu terpendek</b><p>Geodesik adalah titik kritis, belum tentu minimum. Di dalam lingkungan normal yang cukup kecil, geodesik meminimumkan panjang (lemma Gauss). Secara global tidak: busur lingkaran besar sepanjang \(\Phi>\pi\) di bola satuan adalah geodesik, tetapi melewati titik konjugat (antipode) dan ada variasi yang memperpendeknya. Rumus variasi kedua untuk geodesik satuan di permukaan, \(L''(0)=\int(|V'|^2-K|V|^2)\,ds\), memperlihatkan peran \(K>0\). Di ruang-waktu Lorentz, geodesik seperti-waktu justru <em>memaksimumkan</em> waktu proper secara lokal.</p></div>
+<p><b>Kelengkapan.</b> \((M,g)\) lengkap secara geodesik bila setiap geodesik dapat diperpanjang untuk semua \(t\in\mathbb R\). Teorema Hopf–Rinow: untuk manifold Riemann terhubung, lengkap geodesik ⇔ lengkap sebagai ruang metrik ⇔ himpunan tertutup terbatas kompak; dan dalam kasus itu setiap dua titik dihubungkan geodesik terpendek. Cakram buka dengan metrik Euklides tidak lengkap: garis dari pusat mencapai tepi di \(t=1\). Himpunan yang sama dengan metrik Poincaré lengkap: \(r(t)=\tanh(t/2)<1\) untuk semua \(t\).</p>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="dv-geo">
+<h3>Tafel 3.5d · Laboratorium geodesik</h3>
+<p class="cap">Seret titik awal di panel chart dan atur arah. Biru: geodesik; putus-putus: garis lurus dalam koordinat chart (bukan geodesik, kecuali di chart Kartesius bidang). "Kipas" menembakkan sembilan geodesik. Pada bola, integrasi berpindah chart stereografis saat keluar daerah sahnya; titik kuning menandai perpindahan.</p>
+<div class="ctl"><span class="lbl">Ruang</span><div class="seg" id="ge-s" role="group" aria-label="Ruang"></div></div>
+<div class="ctl"><span class="lbl">Tampilan</span><div class="seg" id="ge-f" role="group" aria-label="Satu atau kipas"><button class="btn" type="button" data-v="1" aria-pressed="true">satu geodesik</button><button class="btn" type="button" data-v="9" aria-pressed="false">kipas</button></div></div>
+<div class="params" id="ge-par"></div>
+<div class="dv2">
+<div class="cv drag c3"><canvas id="ge-cv" aria-label="Geodesik pada permukaan atau model"></canvas><span class="cvlab" id="ge-l1">seret untuk memutar</span></div>
+<div class="cv drag c3"><canvas id="ge-ch" aria-label="Panel chart: titik awal dapat diseret"></canvas><span class="cvlab" id="ge-l2">chart · seret titik awal</span></div>
+</div>
+<div class="ro" id="ge-ro" aria-live="polite"></div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(\ddot x^k=-\Gamma^k_{ij}\dot x^i\dot x^j\), Runge–Kutta orde 4; ganti chart lewat \(x_B=\tau_{BA}(x_A)\), \(\dot x_B=D\tau_{BA}\,\dot x_A\) (dihitung lewat \(\mathbb R^3\)).</dd>
+<dt>Parameter</dt><dd>Ruang, titik awal, arah \(\psi\), panjang \(T\), satu atau kipas.</dd>
+<dt>Hasil</dt><dd>Lintasan, panjang, drift \(g(\dot\gamma,\dot\gamma)\), kejadian ganti chart, alasan berhenti (keluar domain = tidak dapat diperpanjang).</dd>
+<dt>Invarian</dt><dd>\(g(\dot\gamma,\dot\gamma)\) kekal (dijamin); geodesiknya sendiri tidak bergantung chart, hanya gambarnya di chart yang berubah.</dd>
+<dt>Hubungan</dt><dd>Persamaan geodesik adalah Euler–Lagrange energi; Noether: simetri rotasi permukaan putar memberi konstanta Clairaut \(g_{\varphi\varphi}\dot\varphi\) (diuji otomatis untuk torus).</dd>
+</dl>
+</figure>
+<figure class="tafel wide dv" id="dv-var">
+<h3>Tafel 3.5e · Variasi: kapan geodesik berhenti terpendek</h3>
+<p class="cap">Busur ekuator bola satuan dari \(\varphi=0\) ke \(\varphi=\Phi\) divariasikan menjadi \(\theta(\varphi)=\tfrac\pi2+\varepsilon\sin(\pi\varphi/\Phi)\) dengan ujung tetap. Grafik: \(L(\varepsilon)\) (tinta) dan \(E(\varepsilon)\) (biru, parametrisasi \(\varphi\)). Untuk \(\Phi<\pi\), \(\varepsilon=0\) minimum; untuk \(\Phi>\pi\), maksimum sepanjang variasi ini.</p>
+<div class="params" id="va-par"></div>
+<div class="dv2">
+<div class="cv c2"><canvas id="va-pl" aria-label="Grafik panjang dan energi terhadap epsilon"></canvas></div>
+<div class="ro" id="va-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(L(\varepsilon)=\int_0^\Phi\sqrt{\theta'^2+\sin^2\theta}\,d\varphi\), \(E=\tfrac12\int_0^\Phi(\theta'^2+\sin^2\theta)\,d\varphi\); \(L''(0)=\tfrac\Phi2\big(\tfrac{\pi^2}{\Phi^2}-1\big)\).</dd>
+<dt>Parameter</dt><dd>Panjang busur \(\Phi\).</dd>
+<dt>Hasil</dt><dd>\(L(\varepsilon)\), \(E(\varepsilon)\), \(L''(0)\) numerik dan analitik.</dd>
+<dt>Invarian</dt><dd>\(L\) tidak bergantung parametrisasi; \(E\) bergantung.</dd>
+<dt>Hubungan</dt><dd>Titik konjugat dan persamaan Jacobi \(J''+KJ=0\): di bola, \(J=\sin s\) nol lagi di \(s=\pi\).</dd>
+</dl>
+</figure>
+</div>
+</section>
