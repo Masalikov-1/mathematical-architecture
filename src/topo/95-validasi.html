@@ -1,0 +1,79 @@
+<section class="band chap" id="validasi-tp" data-nav="Validasi">
+<div class="wrap prose">
+<h2>Validasi matematis</h2>
+<p class="lead">Setiap mesin di halaman ini diuji otomatis. Tombol di bawah menjalankan rangkaian uji yang sama di peramban Anda; rangkaian lengkapnya dijalankan dengan <code>npm test</code> sebelum setiap commit.</p>
+<p><button class="btn" type="button" id="tvl-run">Jalankan validasi</button></p>
+<div id="tvl-out" aria-live="polite"></div>
+<h3>Standar dan di mana ia diperiksa</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Syarat</th><th>Pemeriksaan</th><th>Jenis hasil</th></tr></thead>
+<tbody>
+<tr><td>Aksioma topologi</td><td>pemeriksaan tuntas semua subhimpunan ruang hingga; gabungan dan irisan yang hilang disebut (Tafel 4.1a; uji 4.1)</td><td>eksak</td></tr>
+<tr><td>\(\partial\circ\partial=0\)</td><td>untuk setiap kompleks katalog dan setiap permukaan sel \(\Sigma_{g,b}\), \(N_{k,b}\) (uji 4.4)</td><td>eksak</td></tr>
+<tr><td>Bentuk normal Smith</td><td>faktor invarian saling membagi (30 matriks acak), contoh baku \((2,6,12)\), penjaga luapan \(2^{52}\) (uji 4.4)</td><td>eksak</td></tr>
+<tr><td>Homologi dan torsi</td><td>Betti titik, \(S^1\), \(S^2\), \(T^2\); \(H_1(K)=\mathbb Z\oplus\mathbb Z/2\), \(H_1(\mathbb{RP}^2)=\mathbb Z/2\); Betti \(\mathbb Z_2\) berbeda dari \(\mathbb Q\) (uji 4.4)</td><td>eksak</td></tr>
+<tr><td>Euler–Poincaré</td><td>\(\sum(-1)^kf_k=\sum(-1)^kb_k(\mathbb Q)=\sum(-1)^kb_k(\mathbb Z_2)\) untuk seluruh katalog; rumus \(2-2g-b\), \(2-k-b\) (uji 4.4)</td><td>eksak</td></tr>
+<tr><td>Uji permukaan</td><td>link setiap verteks lintasan atau siklus; kupu-kupu dan sisi bersegitiga tiga ditolak (uji 4.4)</td><td>eksak</td></tr>
+<tr><td>\(\pi_1\) dan Hurewicz</td><td>presentasi dari pohon perentang + Tietze untuk enam ruang; \(\pi_1^{\mathrm{ab}}=H_1\) (uji 4.2)</td><td>eksak</td></tr>
+<tr><td>Homotopi dan lilitan</td><td>lilitan konstan sepanjang homotopi, \(\min|H|>0\), homotopi torus tetap tertutup (uji 4.2)</td><td>eksak + rumus</td></tr>
+<tr><td>Ruang liput</td><td>angkatan berakhir di \(t_0+w\); liput \(n\)-lipat menutup ⇔ \(n\mid w\); indeks kisi (uji 4.3)</td><td>eksak</td></tr>
+<tr><td>Kohomologi, UCT</td><td>\(H^k\) dari SNF \(\partial^{\!\top}\) (jalur terpisah) = \(\mathbb Z^{b_k}\oplus T_{k-1}\); \(\delta\alpha=0\) untuk representatif (uji 4.5)</td><td>eksak</td></tr>
+<tr><td>Cup product</td><td>\(T^2\): antisimetris tak merosot; buket: nol; \(\mathbb{RP}^2\): \(w\smile w=1\) (uji 4.5)</td><td>eksak</td></tr>
+<tr><td>de Rham</td><td>periode \(am+bn\) untuk loop bergoyang, bagian eksak tidak berkontribusi, \(d\omega\approx0\) (uji 4.5)</td><td>numerik + teorema</td></tr>
+<tr><td>Gauss–Bonnet</td><td>lima permukaan, selisih relatif \(\le10^{-7}\); tudung dengan \(\oint k_g\), selisih \(\le10^{-9}\) (uji 4.6)</td><td>numerik + teorema</td></tr>
+<tr><td>Titik konjugat</td><td>bola: \(s=\pi\) dalam \(10^{-5}\) untuk tiga arah; radius injektivitas torus datar \(\tfrac12\) (uji 4.6)</td><td>numerik + eksak</td></tr>
+<tr><td>Morse</td><td>indeks \((1,2,1)\), \((1,0,1)\), \((2,2,2)\); tinggi torus sejajar sumbu ditandai merosot; Betti sublevel 100 → 110 → 120 → 121 (uji 4.7)</td><td>numerik + eksak</td></tr>
+<tr><td>Chern–Weil, Wu</td><td>\(c_1\) bulat dalam \(10^{-10}\) di bawah deformasi koneksi; \(e(TS^2)=2\); \(w_1=0\) ⇔ terorientasi, \(w_2[M]\equiv\chi\) (uji 4.8)</td><td>numerik + eksak</td></tr>
+<tr><td>Mesin invarian</td><td>sebelas pasangan baku, termasuk buket vs graf theta (tidak dapat disimpulkan) dan identitas (uji 4.9)</td><td>eksak + teorema</td></tr>
+</tbody></table></div>
+<h3>Klaim yang sengaja dihindari</h3>
+<ul>
+<li>Deformasi yang dianimasikan tidak disebut bukti homeomorfisme; setiap ekuivalensi menyebut peta eksplisit atau teorema (4.1, 4.2).</li>
+<li>Invarian yang sama tidak disebut bukti ekuivalensi; kesimpulan "homeomorfik" hanya lewat klasifikasi permukaan kompak (4.4, 4.9).</li>
+<li>Homologi dan kohomologi tidak disamakan: tabel UCT memperlihatkan torsi yang bergeser (4.5).</li>
+<li>Bentuk tertutup tidak disamakan dengan bentuk eksak: \(d\theta\) dan \(x\,dy\) menjadi contoh dua arah (4.5).</li>
+<li>Fungsi mulus tidak diasumsikan Morse: titik merosot dideteksi dan teorema Morse tidak dijalankan untuknya (4.7).</li>
+<li>Kelengkungan titik demi titik tidak disebut invarian topologis; hanya integral dan kelasnya (4.6, 4.8).</li>
+<li>Nilai numerik tidak dipakai untuk kesimpulan topologis; status eksak, numerik, dan teorema selalu dibedakan.</li>
+</ul>
+</div>
+</section>
+<section class="band chap" id="referensi-tp" data-nav="Referensi">
+<div class="wrap prose">
+<h2>Referensi</h2>
+<ol class="refs">
+<li>Adyan, S. I. (1955). Algorithmic unsolvability of problems of recognition of certain properties of groups. <i>Doklady Akademii Nauk SSSR</i> 103, 533–535.</li>
+<li>Armstrong, M. A. (1983). <i>Basic Topology</i>. Springer UTM.</li>
+<li>Boone, W. W. (1959). The word problem. <i>Annals of Mathematics</i> 70, 207–265.</li>
+<li>Bott, R. &amp; Tu, L. W. (1982). <i>Differential Forms in Algebraic Topology</i>. Springer GTM 82.</li>
+<li>Bredon, G. E. (1993). <i>Topology and Geometry</i>. Springer GTM 139.</li>
+<li>Chern, S.-S. (1944). A simple intrinsic proof of the Gauss–Bonnet formula for closed Riemannian manifolds. <i>Annals of Mathematics</i> 45, 747–752.</li>
+<li>do Carmo, M. P. (1976). <i>Differential Geometry of Curves and Surfaces</i>. Prentice-Hall. (§4-5 Gauss–Bonnet.)</li>
+<li>do Carmo, M. P. (1992). <i>Riemannian Geometry</i>. Birkhäuser. (Medan Jacobi, Hopf–Rinow, Bonnet–Myers, Cartan–Hadamard.)</li>
+<li>Edelsbrunner, H. &amp; Harer, J. (2010). <i>Computational Topology: An Introduction</i>. American Mathematical Society.</li>
+<li>Hatcher, A. (2002). <i>Algebraic Topology</i>. Cambridge University Press.</li>
+<li>Kaczynski, T., Mischaikow, K. &amp; Mrozek, M. (2004). <i>Computational Homology</i>. Springer, Applied Mathematical Sciences 157.</li>
+<li>Lee, J. M. (2011). <i>Introduction to Topological Manifolds</i> (2nd ed.). Springer GTM 202.</li>
+<li>Lee, J. M. (2018). <i>Introduction to Riemannian Manifolds</i> (2nd ed.). Springer GTM 176.</li>
+<li>Massey, W. S. (1991). <i>A Basic Course in Algebraic Topology</i>. Springer GTM 127.</li>
+<li>McCord, M. C. (1966). Singular homology groups and homotopy groups of finite topological spaces. <i>Duke Mathematical Journal</i> 33, 465–474.</li>
+<li>Milnor, J. (1956). On manifolds homeomorphic to the 7-sphere. <i>Annals of Mathematics</i> 64, 399–405.</li>
+<li>Milnor, J. (1963). <i>Morse Theory</i>. Princeton University Press, Annals of Mathematics Studies 51.</li>
+<li>Milnor, J. &amp; Stasheff, J. D. (1974). <i>Characteristic Classes</i>. Princeton University Press, Annals of Mathematics Studies 76.</li>
+<li>Munkres, J. R. (1984). <i>Elements of Algebraic Topology</i>. Addison-Wesley.</li>
+<li>Munkres, J. R. (2000). <i>Topology</i> (2nd ed.). Prentice Hall.</li>
+<li>Myers, S. B. (1941). Riemannian manifolds with positive mean curvature. <i>Duke Mathematical Journal</i> 8, 401–404.</li>
+<li>Myers, S. B. &amp; Steenrod, N. E. (1939). The group of isometries of a Riemannian manifold. <i>Annals of Mathematics</i> 40, 400–416.</li>
+<li>Nakahara, M. (2003). <i>Geometry, Topology and Physics</i> (2nd ed.). IOP.</li>
+<li>Novikov, P. S. (1955). On the algorithmic unsolvability of the word problem in group theory. <i>Trudy Matematicheskogo Instituta imeni V. A. Steklova</i> 44.</li>
+<li>Poincaré, H. (1895). Analysis situs. <i>Journal de l'École Polytechnique</i> (2) 1, 1–121.</li>
+<li>Rabin, M. O. (1958). Recursive unsolvability of group theoretic problems. <i>Annals of Mathematics</i> 67, 172–194.</li>
+<li>Reidemeister, K. (1935). Homotopieringe und Linsenräume. <i>Abhandlungen aus dem Mathematischen Seminar der Universität Hamburg</i> 11, 102–109.</li>
+<li>Smith, H. J. S. (1861). On systems of linear indeterminate equations and congruences. <i>Philosophical Transactions of the Royal Society of London</i> 151, 293–326.</li>
+<li>Spanier, E. H. (1966). <i>Algebraic Topology</i>. McGraw-Hill.</li>
+<li>Tu, L. W. (2017). <i>Differential Geometry: Connections, Curvature, and Characteristic Classes</i>. Springer GTM 275.</li>
+<li>Whitehead, J. H. C. (1941). On incidence matrices, nuclei and homotopy types. <i>Annals of Mathematics</i> 42, 1197–1239.</li>
+<li>Zomorodian, A. &amp; Carlsson, G. (2005). Computing persistent homology. <i>Discrete &amp; Computational Geometry</i> 33, 249–274.</li>
+</ol>
+</div>
+</section>

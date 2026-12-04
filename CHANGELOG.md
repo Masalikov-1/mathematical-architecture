@@ -4,6 +4,15 @@ Perubahan penting proyek ini, per subfase, terbaru di atas. Fase 1–3 (halaman 
 
 Status hasil di halaman topologi: **eksak** (aritmetika bilangan bulat, rasional, ℤ₂), **numerik** (kuadratur atau ODE, toleransi disebut), **teorema** (dikutip dari teorema yang disebut).
 
+## 4.10 Integrasi dan verifikasi — 2026-12-04
+
+Ditambahkan
+- Bagian Validasi di `topologi.html` (rangkaian uji di peramban), tabel standar pemeriksaan, daftar klaim yang sengaja dihindari, referensi.
+- Sintesis 14.7 di `index.html`; README fase 4.
+
+Validasi
+- `npm test`: 67 uji lulus. Uji asap keempat halaman lulus.
+
 ## 4.9 Mesin invarian topologis — 2026-12-04
 
 Ditambahkan

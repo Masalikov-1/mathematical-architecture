@@ -70,6 +70,8 @@ Topologi aljabar dan geometri global, dibangun dalam sepuluh subfase (satu commi
 - **4.7 Teori Morse:** titik kritis lewat jet hyper-dual dan Newton, indeks, deteksi titik merosot (bukan fungsi Morse), Betti sublevel, ketaksamaan Morse lemah dan kuat.
 - **4.8 Kelas karakteristik:** Chern–Weil untuk bundle U(1) atas S² (c₁ bulat di bawah deformasi koneksi), kelas Stiefel–Whitney permukaan lewat formula Wu, tabel w, e, c, p.
 - **4.9 Mesin invarian:** profil invarian dengan asal setiap nilai dan empat kesimpulan (tidak ekuivalen homotopi, tidak homeomorfik, homeomorfik lewat teorema, tidak dapat disimpulkan); jaringan 23 konsep dengan tujuh jenis hubungan; simpul baru di peta utama.
+- **4.10 Integrasi:** validasi di peramban, referensi, sintesis 14.7, tautan antarhalaman.
+Mesinnya ada di `src/topo/tp-*.cjs` (murni, tanpa DOM): `tp-core` (topologi hingga, kompleks simplisial dan sel, bentuk normal Smith, homologi, kohomologi, cup, π₁, uji permukaan, kelas Wu), `tp-geo` (loop dan liputan, Gauss–Bonnet, medan Jacobi, Morse, Chern–Weil, de Rham), `tp-inv` (profil invarian dan perbandingan). Kesimpulan "homeomorfik" hanya diberikan lewat teorema klasifikasi permukaan kompak; invarian yang sama tanpa teorema dilaporkan sebagai "tidak dapat disimpulkan".
 
 ## Uji
 
