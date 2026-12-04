@@ -1,0 +1,76 @@
+<section class="band chap" id="koneksi" data-nav="3.4 Koneksi">
+<div class="wrap prose">
+<h2>3.4 Koneksi dan turunan kovarian</h2>
+<p class="lead">Vektor di titik berbeda hidup di ruang singgung berbeda, jadi "selisih" keduanya tidak terdefinisi tanpa aturan tambahan. Koneksi adalah aturan itu: cara menghubungkan ruang-ruang singgung yang berdekatan.</p>
+<h3>Tiga turunan yang berbeda</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Turunan</th><th>Rumus</th><th>Bergantung chart?</th><th>Catatan</th></tr></thead>
+<tbody>
+<tr><td>Parsial</td><td>\(\partial_iY^k\)</td><td>ya</td><td>turunan fungsi-fungsi komponen; \(\partial'_aY'^c=\frac{\partial x^i}{\partial x'^a}\frac{\partial x'^c}{\partial x^k}\partial_iY^k+\frac{\partial x^i}{\partial x'^a}\frac{\partial^2x'^c}{\partial x^i\partial x^k}Y^k\): suku kedua merusak sifat tensor</td></tr>
+<tr><td>Biasa (di \(\mathbb R^n\))</td><td>\(\dfrac{d}{dt}Y(\gamma(t))\)</td><td>tidak</td><td>memakai identifikasi kanonis \(T_p\mathbb R^n\cong\mathbb R^n\); pada permukaan \(S\subset\mathbb R^3\) hasilnya umumnya keluar dari bidang singgung</td></tr>
+<tr><td>Kovarian</td><td>\(\nabla_iY^k=\partial_iY^k+\Gamma^k_{ij}Y^j\)</td><td>tidak</td><td>suku \(\Gamma\) berubah takhomogen dan meniadakan suku perusak di atas; untuk permukaan, \(\nabla_XY\) = proyeksi tangensial turunan biasa (rumus Gauss)</td></tr>
+</tbody></table></div>
+<h3>Koneksi afin</h3>
+<p><b>Definisi.</b> Koneksi afin pada \(M\) adalah peta \(\nabla\colon\mathfrak X(M)\times\mathfrak X(M)\to\mathfrak X(M)\), \((X,Y)\mapsto\nabla_XY\), yang \(C^\infty(M)\)-linear di \(X\), \(\mathbb R\)-linear di \(Y\), dan memenuhi Leibniz \(\nabla_X(fY)=(Xf)\,Y+f\,\nabla_XY\). Koefisiennya \(\nabla_{\partial_i}\partial_j=\Gamma^k_{ij}\partial_k\), dan untuk \(Y=Y^j\partial_j\):</p>
+\[\nabla_XY=X^i\big(\partial_iY^k+\Gamma^k_{ij}Y^j\big)\partial_k,\qquad \nabla_iY^k=\partial_iY^k+\Gamma^k_{ij}Y^j .\]
+<p>Koneksi linear pada bundle vektor umum \(E\to M\) didefinisikan dengan aksioma yang sama untuk seksi \(E\); koneksi afin adalah koneksi linear pada \(TM\). Di bawah ganti chart, \(\Gamma'^c_{ab}=\frac{\partial x'^c}{\partial x^k}\Big(\Gamma^k_{ij}\frac{\partial x^i}{\partial x'^a}\frac{\partial x^j}{\partial x'^b}+\frac{\partial^2x^k}{\partial x'^a\partial x'^b}\Big)\). Suku kedua membuat \(\Gamma\) bukan tensor: \(\Gamma=0\) di chart Kartesius bidang, tetapi \(\Gamma^r_{\theta\theta}=-r\), \(\Gamma^\theta_{r\theta}=1/r\) di chart polar. Selisih dua koneksi, sebaliknya, adalah tensor \((1,2)\).</p>
+<div class="cols2">
+<div>
+<h4>Torsi</h4>
+<p>\(T(X,Y)=\nabla_XY-\nabla_YX-[X,Y]\), komponen \(T^k_{ij}=\Gamma^k_{ij}-\Gamma^k_{ji}\). Tensorial walaupun \(\Gamma\) tidak. Bebas torsi berarti \(\Gamma^k_{ij}\) simetris di \(i,j\).</p>
+</div>
+<div>
+<h4>Kompatibel metrik</h4>
+<p>\(\nabla g=0\), yaitu \(X\,g(Y,Z)=g(\nabla_XY,Z)+g(Y,\nabla_XZ)\); dalam komponen \(\partial_kg_{ij}-\Gamma^l_{ki}g_{lj}-\Gamma^l_{kj}g_{il}=0\). Akibatnya transport sejajar mempertahankan hasil kali dalam.</p>
+</div>
+</div>
+<div class="box thm"><b>Teorema dasar geometri Riemann</b>
+<p>Pada manifold (pseudo-)Riemann ada tepat satu koneksi yang bebas torsi dan kompatibel metrik: koneksi Levi-Civita (Levi-Civita 1917).</p>
+<p><b>Derivasi.</b> Tulis \(\Gamma_{lij}=g_{lk}\Gamma^k_{ij}\). Kompatibilitas memberi \(\partial_ig_{jl}=\Gamma_{lij}+\Gamma_{jil}\). Tulis tiga permutasi siklik, tambahkan dua dan kurangkan satu, lalu pakai \(\Gamma_{lij}=\Gamma_{lji}\) (bebas torsi):</p>
+\[\partial_ig_{jl}+\partial_jg_{il}-\partial_lg_{ij}=2\Gamma_{lij}\quad\Longrightarrow\quad\Gamma^k_{ij}=\tfrac12g^{kl}\big(\partial_ig_{jl}+\partial_jg_{il}-\partial_lg_{ij}\big).\]
+<p>Ketunggalan terlihat dari derivasi: kedua syarat memaksa rumus ini. Bentuk bebas koordinatnya adalah rumus Koszul. Mesin halaman ini menghitung \(\Gamma\) dengan rumus tersebut dari turunan eksak \(g\), lalu memeriksa \(T=0\) dan \(\nabla g=0\) secara terpisah.</p></div>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="dv-gamma">
+<h3>Tafel 3.4a · Simbol Christoffel, torsi, dan ∇g</h3>
+<p class="cap">Pilih metrik dan titik. Tabel memuat semua \(\Gamma^k_{ij}\) yang tak nol, rumus tertutupnya bila diketahui, serta sisa \(T^k_{ij}\) dan \((\nabla g)_{kij}\). Bandingkan bidang Kartesius dan polar: metrik sama, \(\Gamma\) berbeda.</p>
+<div class="ctl"><span class="lbl">Metrik</span><div class="seg" id="ga-m" role="group" aria-label="Metrik"></div></div>
+<div class="params" id="ga-par"></div>
+<div class="ro" id="ga-ro" aria-live="polite"></div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(\Gamma^k_{ij}=\tfrac12g^{kl}(\partial_ig_{jl}+\partial_jg_{il}-\partial_lg_{ij})\); \(T^k_{ij}=\Gamma^k_{ij}-\Gamma^k_{ji}\); \((\nabla g)_{kij}=\partial_kg_{ij}-\Gamma^l_{ki}g_{lj}-\Gamma^l_{kj}g_{il}\).</dd>
+<dt>Parameter</dt><dd>Metrik (chart), titik.</dd>
+<dt>Hasil</dt><dd>Tabel \(\Gamma\) dengan pembanding analitik, \(\max|T|\), \(\max|\nabla g|\).</dd>
+<dt>Invarian</dt><dd>\(T=0\) dan \(\nabla g=0\) adalah pernyataan tensorial: berlaku di setiap chart. Nilai \(\Gamma\) sendiri tidak invarian.</dd>
+<dt>Hubungan</dt><dd>Hukum transformasi \(\Gamma\) diuji lengkap di mesin invariansi (3.7).</dd>
+</dl>
+</figure>
+</div>
+<div class="wrap prose">
+<h3>Transport sejajar</h3>
+<p>Medan vektor \(V(t)\) sepanjang kurva \(\gamma\) disebut sejajar bila \(D_tV=\nabla_{\dot\gamma}V=0\):</p>
+\[\frac{dV^k}{dt}+\Gamma^k_{ij}\big(\gamma(t)\big)\,\dot\gamma^i(t)\,V^j(t)=0 .\]
+<p>Persamaan ini linear, jadi solusinya ada, tunggal, dan bergantung linear pada \(V(0)\): ia mendefinisikan isomorfisme \(P_\gamma\colon T_{\gamma(0)}M\to T_{\gamma(1)}M\). Untuk koneksi kompatibel metrik, \(P_\gamma\) adalah isometri: \(\tfrac{d}{dt}g(V,W)=g(D_tV,W)+g(V,D_tW)=0\). Hasilnya bergantung pada <em>koneksi</em> (ganti \(\Gamma\), ganti hasil) dan pada <em>lintasan</em> (dua lintasan dengan ujung sama umumnya memberi vektor berbeda). Ketergantungan lintasan inilah kelengkungan (3.5).</p>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="dv-transport">
+<h3>Tafel 3.4b · Laboratorium transport sejajar</h3>
+<p class="cap">Pilih permukaan, lintasan, dan vektor awal (biru). Geser \(t\) untuk menjalankan transport; jejak abu adalah vektor di sepanjang lintasan, merah adalah hasil di ujung. Panah putus-putus adalah vektor awal yang dibiarkan konstan di \(\mathbb R^3\): ia keluar dari bidang singgung, jadi bukan pengganti transport. Pada bidang, koneksi dapat diganti.</p>
+<div class="ctl"><span class="lbl">Permukaan</span><div class="seg" id="tp-s" role="group" aria-label="Permukaan"></div></div>
+<div class="ctl"><span class="lbl">Lintasan</span><div class="seg" id="tp-p" role="group" aria-label="Lintasan"></div></div>
+<div class="ctl" id="tp-cw"><span class="lbl">Koneksi</span><div class="seg" id="tp-c" role="group" aria-label="Koneksi"></div></div>
+<div class="params" id="tp-par"></div>
+<div class="dv2">
+<div class="cv drag c3"><canvas id="tp-cv" aria-label="Permukaan dengan lintasan dan vektor yang ditransport"></canvas><span class="cvlab">seret untuk memutar</span></div>
+<div><div class="cv c1"><canvas id="tp-pl" aria-label="Grafik komponen vektor terhadap t"></canvas><span class="cvlab">komponen V¹(t), V²(t) dan |V|_g(t)</span></div><div class="ro" id="tp-ro" aria-live="polite"></div></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(\dot V^k=-\Gamma^k_{ij}\dot\gamma^iV^j\), diintegrasikan dengan Runge–Kutta orde 4 per potong lintasan.</dd>
+<dt>Parameter</dt><dd>Permukaan, lintasan dan ukurannya, sudut vektor awal, koneksi (bidang), parameter \(t\).</dd>
+<dt>Hasil</dt><dd>Komponen \(V(t)\), \(|V|_g\), sudut putar akhir, dan untuk loop yang membatasi cakram, pembanding \(\iint K\,dA\).</dd>
+<dt>Invarian</dt><dd>\(|V|_g\) dan sudut antarvektor yang ditransport bersama (koneksi kompatibel metrik). Koneksi bertorsi juga mempertahankan panjang; koneksi tak kompatibel tidak.</dd>
+<dt>Hubungan</dt><dd>Holonomi dan kelengkungan (3.5); holonomi gauge \(P\exp(-\oint A)\) (3.6) adalah konsep yang sama pada bundle lain.</dd>
+</dl>
+</figure>
+</div>
+</section>
