@@ -159,6 +159,22 @@ function run(SY) {
     if (Math.max.apply(null, L) - Math.min.apply(null, L) > 1e-11 || Math.max.apply(null, E) - Math.min.apply(null, E) > 1e-3) return 'Kepler';
   });
 
+  check('5.7', 'Lorentz: ΛᵀηΛ = η untuk boost, rotasi, dan komposisi; rapiditas aditif; rotasi Wigner untuk boost tegak lurus; interval invarian', tick => {
+    const R = SY.rng(10), rb = () => { const v = [R() - 0.5, R() - 0.5, R() - 0.5], l = Math.hypot(...v), s = 0.95 * R() / l; return v.map(x => x * s); };
+    for (let k = 0; k < 20; k++) { tick(); const L = SY.rmul(SY.rmul(SY.boost(rb()), SY.rotation([R(), R(), R()], 6 * R())), SY.boost(rb())), c = SY.lorentzCheck(L); if (c.resid > 1e-12 || !c.proper || !c.ortho) return 'Λ';
+      const a = [R(), R(), R(), R()], b = [R(), R(), R(), R()]; if (!close(SY.interval(a, b).s2, SY.interval(SY.mv4(L, a), SY.mv4(L, b)).s2, 1e-11)) return 'interval'; }
+    tick(); if (!close(SY.rmul(SY.boost([0.5, 0, 0]), SY.boost([0.3, 0, 0]))[0][0], 1 / Math.sqrt(1 - SY.addVel(0.5, 0.3) ** 2), 1e-14)) return 'rapiditas';
+    tick(); const P = SY.polar(SY.rmul(SY.boost([0.6, 0, 0]), SY.boost([0, 0.7, 0]))); if (P.rotRes > 1e-12 || P.angle < 0.1) return 'Wigner';
+  });
+  check('5.7', 'Aljabar Lorentz: [J_i,J_j] = ε J_k, [J_i,K_j] = ε K_k, [K_i,K_j] = −ε J_k; SL(2,ℂ) → SO⁺(1,3) homomorfisme 2:1; momentum-4 p·p = −m²; waktu diri gerak hiperbolik', tick => {
+    const S = SY.structure(SY.ALG.so13.basis); for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) for (let k = 0; k < 3; k++) { tick(); const e = SY.eps3(i, j, k); if (!close(S.c[i][j][k], e, 1e-12) || !close(S.c[i][3 + j][3 + k], e, 1e-12) || !close(S.c[3 + i][3 + j][k], -e, 1e-12)) return 'komutator'; }
+    const R = SY.rng(12), rA = () => { const A = SY.C([[R(), R()], [R(), R()]], [[R(), R()], [R(), R()]]), d = SY.cdet(A), s = Math.sqrt(Math.hypot(d[0], d[1])), a = -Math.atan2(d[1], d[0]) / 2; return SY.csc(A, [Math.cos(a) / s, Math.sin(a) / s]); };
+    for (let k = 0; k < 8; k++) { tick(); const A = rA(), B = rA(), LA = SY.lambdaOf(A), LB = SY.lambdaOf(B), LAB = SY.lambdaOf(SY.cmul(A, B)), Lm = SY.lambdaOf(SY.csc(A, -1));
+      if (SY.lorentzCheck(LA).resid > 1e-10 || LAB.flat().some((v, i) => Math.abs(v - SY.rmul(LA, LB).flat()[i]) > 1e-10) || Lm.flat().some((v, i) => Math.abs(v - LA.flat()[i]) > 1e-12)) return 'SL(2,ℂ)'; }
+    tick(); const p = SY.fourMomentum(2, [0.3, 0.4, 0.5]); if (!close(SY.mdot(p, p), -4, 1e-12)) return 'massa';
+    tick(); const h = SY.hyperbolic(1.3); if (!close(SY.properTime(h.v, 0, 2), h.tau(2), 1e-10)) return 'τ';
+  });
+
   return out;
 }
 const api = { run: run };

@@ -1,0 +1,61 @@
+<section class="band chap" id="relativitas" data-nav="5.7 Relativitas">
+<div class="wrap prose">
+<h2>5.7 Relativitas khusus dan grup Lorentz</h2>
+<p class="lead">Ruang-waktu Minkowski adalah \(\mathbb R^4\) dengan bentuk bilinear tak definit. Grup simetrinya, Poincaré, mencampur ruang dan waktu; yang tetap adalah interval, struktur kerucut cahaya, dan urutan sebab-akibat.</p>
+<div class="cols2">
+<div>
+<h3>Konvensi dan definisi</h3>
+<p><b>Konvensi halaman ini</b>: \(\eta=\mathrm{diag}(-1,+1,+1,+1)\), koordinat \(x^\mu=(t,x,y,z)\), satuan \(c=1\). Interval \(s^2=\eta_{\mu\nu}\Delta x^\mu\Delta x^\nu=-\Delta t^2+|\Delta\vec x|^2\): \(s^2\lt0\) seperti-waktu, \(s^2=0\) seperti-cahaya, \(s^2>0\) seperti-ruang. Banyak buku fisika partikel memakai \(\eta=\mathrm{diag}(+,-,-,-)\); semua tanda \(s^2\) dan \(p\cdot p\) lalu terbalik (5.4b membahas akibatnya pada aljabar Clifford).</p>
+<p><b>Grup Lorentz</b> \(O(1,3)=\{\Lambda:\Lambda^{\top}\eta\Lambda=\eta\}\), empat komponen menurut \(\det\Lambda=\pm1\) dan tanda \(\Lambda^0{}_0\). Komponen identitas \(SO^+(1,3)\) (ortokron, sejati) dibangkitkan rotasi \(J_i\) dan boost \(K_i\):
+\[[J_i,J_j]=\epsilon_{ijk}J_k,\quad[J_i,K_j]=\epsilon_{ijk}K_k,\quad[K_i,K_j]=-\epsilon_{ijk}J_k\]
+(dengan generator real anti-simetri-\(\eta\); konvensi Hermitian fisika menambah faktor \(i\)). <b>Poincaré</b>: \((\Lambda,a)\) dengan \((\Lambda,a)(\Lambda',a')=(\Lambda\Lambda',a+\Lambda a')\).</p>
+</div>
+<div>
+<h3>Teorema</h3>
+<ul>
+<li>Interval invarian di bawah Poincaré; tanda \(s^2\) tidak bergantung kerangka, jadi urutan waktu peristiwa seperti-waktu tidak berubah oleh \(SO^+(1,3)\), sedangkan urutan peristiwa seperti-ruang bisa berbalik.</li>
+<li>Setiap \(\Lambda\in SO^+(1,3)\) terurai tunggal sebagai boost murni kali rotasi (polar). Dua boost tak sejajar menghasilkan boost kali rotasi Wigner (presesi Thomas adalah versi infinitesimalnya).</li>
+<li>\(SL(2,\mathbb C)\to SO^+(1,3)\), \(A\mapsto(X\mapsto AXA^\dagger)\) dengan \(X=t\,I+\vec x\cdot\vec\sigma\) dan \(\det X=-s^2\), adalah liputan ganda dengan kernel \(\{\pm I\}\).</li>
+<li>Waktu sejati \(\tau=\int\sqrt{1-v^2}\,dt\) adalah panjang Lorentz lintasan; lintasan inersia memaksimalkan \(\tau\) di antara lintasan seperti-waktu dengan ujung sama (kembaran).</li>
+</ul>
+<div class="box warn"><b>Diagram 1+1 adalah irisan</b><p>Diagram ruang-waktu di bawah hanya menampilkan \(t\) dan satu arah ruang. Rotasi, rotasi Wigner, dan arah boost yang tidak sejajar tidak terlihat di sana; kerucut cahaya tampil sebagai dua garis, padahal di 3+1 ia adalah hiperpermukaan tiga dimensi. Tafel 5.7b memakai matriks 4×4 lengkap untuk bagian yang tidak dapat diiris.</p></div>
+</div>
+</div>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="sy-mink">
+<h3>Tafel 5.7a · Diagram Minkowski 1+1: simultanitas, interval, kembaran, gerak hiperbolik</h3>
+<p class="cap">Sumbu tegak \(t\), mendatar \(x\). Penggeser \(\beta\) menggambar sumbu kerangka yang bergerak (\(t'\) dan \(x'\)) dengan hiperbola kalibrasi \(s^2=\mp1\). Seret peristiwa A, B, C. Garis putus melalui A adalah garis simultan \(t'=\)konstan. Lintasan kembaran pergi dengan laju \(v\) dan kembali pada \(t=T\); kurva hijau adalah gerak dengan percepatan sejati tetap \(a\).</p>
+<div class="params" id="mk-par"></div>
+<div class="dv2">
+<div class="cv drag c2"><canvas id="mk-cv" aria-label="Diagram Minkowski"></canvas><span class="cvlab" id="mk-lab"></span></div>
+<div class="ro" id="mk-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(t'=\gamma(t-\beta x)\), \(x'=\gamma(x-\beta t)\), \(\gamma=(1-\beta^2)^{-1/2}\); \(\beta_{1\oplus2}=\frac{\beta_1+\beta_2}{1+\beta_1\beta_2}\), rapiditas bertambah; gerak hiperbolik \(x=(\sqrt{1+a^2t^2}-1)/a\), \(\tau=\operatorname{arsinh}(at)/a\).</dd>
+<dt>Parameter</dt><dd>\(\beta\), laju kembaran \(v\), waktu kembali \(T\), percepatan \(a\); posisi peristiwa (seret).</dd>
+<dt>Hasil</dt><dd>Koordinat di dua kerangka, \(s^2\) dan jenisnya di kedua kerangka, urutan waktu, \(\tau\) kembaran (kuadratur dan rumus tertutup), \(\tau\) gerak hiperbolik.</dd>
+<dt>Status</dt><dd>Transformasi dan interval <span class="st st-num">numerik</span> (identitas <span class="st st-inv">eksak</span> secara aljabar); diagram <span class="st st-vis">demonstrasi visual</span> irisan 1+1.</dd>
+<dt>Hubungan</dt><dd>\(SO^+(1,1)\cong\mathbb R\) lewat rapiditas: grup Lie abelian satu dimensi (5.2); hiperbola kalibrasi adalah orbit grup itu, sama dengan orbit di Tafel 5.2a untuk \(\mathfrak{so}(1,1)\).</dd>
+</dl>
+</figure>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="sy-lorentz">
+<h3>Tafel 5.7b · Grup Lorentz 3+1: komposisi boost, rotasi Wigner, \(SL(2,\mathbb C)\), Poincaré</h3>
+<p class="cap">Dua boost dengan laju \(\beta_1,\beta_2\) dan sudut \(\alpha\) di antara arahnya. Gambar: triad ruang dirotasi oleh rotasi Wigner dari dekomposisi polar \(\Lambda=B_2B_1=B(w)R\), bersama arah boost dan kecepatan gabungan \(\vec w\). Bagian bawah readout memeriksa liputan ganda dan hukum grup Poincaré.</p>
+<div class="params" id="lz-par"></div>
+<div class="dv2">
+<div class="cv drag c3"><canvas id="lz-cv" aria-label="Rotasi Wigner"></canvas><span class="cvlab" id="lz-lab"></span></div>
+<div class="ro" id="lz-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(B(\vec\beta)\) boost murni; \(\Lambda^{\top}\eta\Lambda=\eta\); \(\Lambda=B(\vec w)R\) dengan \(\vec w\) dibaca dari kolom pertama; \(\Lambda(A)^\mu{}_\nu=\tfrac12\operatorname{tr}(\bar\sigma^\mu A\sigma_\nu A^\dagger)\) (diimplementasikan lewat \(X\mapsto AXA^\dagger\)); \(p^\mu=m\gamma(1,\vec v)\), \(p\cdot p=-m^2\).</dd>
+<dt>Parameter</dt><dd>\(\beta_1\), \(\beta_2\), \(\alpha\), massa \(m\).</dd>
+<dt>Hasil</dt><dd>Sisa \(\Lambda^{\top}\eta\Lambda-\eta\), komponen grup, sudut dan sumbu Wigner, \(|\vec w|\) dibanding penjumlahan kolinear, momentum-4 dan invariannya, \(\Lambda(A)=\Lambda(-A)\), hukum Poincaré.</dd>
+<dt>Status</dt><dd><span class="st st-num">numerik</span>; dekomposisi polar dan liputan ganda <span class="st st-el">teorema</span>; tafsiran momentum-4 <span class="st st-phy">interpretasi fisika</span>.</dd>
+<dt>Hubungan</dt><dd>\(\mathfrak{so}(1,3)\) di 5.2b; \(SL(2,\mathbb C)\) dan spinor Weyl di 5.4b; \(Spin(3)\subset SL(2,\mathbb C)\) di 5.4c.</dd>
+</dl>
+</figure>
+</div>
+</section>

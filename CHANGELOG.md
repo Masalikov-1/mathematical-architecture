@@ -6,6 +6,15 @@ Status hasil di halaman topologi: **eksak** (aritmetika bilangan bulat, rasional
 
 Status hasil di halaman simetri (fase 5): **eksak** (pemeriksaan tuntas, pecahan), **numerik** (floating point, toleransi disebut), **demonstrasi visual**, **interpretasi fisika**, **teorema** (dikutip).
 
+## 5.7 Relativitas khusus dan grup Lorentz — 2026-12-05
+
+Ditambahkan
+- Mesin `src/sym/sy-rel.cjs`: boost, rotasi, uji Lorentz dan komponen, dekomposisi polar, interval, waktu sejati, gerak hiperbolik, SL(2,ℂ) → SO⁺(1,3), Poincaré.
+- Tafel 5.7a diagram Minkowski 1+1 (irisan); 5.7b grup Lorentz 3+1 dengan rotasi Wigner.
+
+Validasi
+- `npm test`: 92 uji lulus. Uji asap Playwright pada kelima halaman (1280 dan 390 px, semua tombol mode diklik): tanpa galat konsol, tanpa luapan horizontal, tanpa widget gagal.
+
 ## 5.6 Mekanika klasik dan geometri simplektik — 2026-12-05
 
 Ditambahkan
