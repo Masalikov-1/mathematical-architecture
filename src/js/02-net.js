@@ -34,7 +34,7 @@ function netWidget(svgId,infoId,nodes,edges){
     edges.forEach(e=>{const on=inc.indexOf(e)>=0;e.g.classList.toggle('on',on);$$('.ed',e.g).forEach(z=>z.classList.toggle('on',on));if(e.tx)e.tx.classList.toggle('on',on);});
     svg.classList.add('dim');colorEdges();
     const li=inc.map(e=>{const o=e.a===n.id?byId[e.b]:byId[e.a];const dir=e.k==='two'?'↔':(e.a===n.id?'→':'←');return '<li><b>'+dir+' '+o.label+'</b>: '+e.d+'</li>';}).join('');
-    info.innerHTML='<h4>'+n.label+'</h4><p>'+n.d+'</p>'+(li?'<ul>'+li+'</ul>':'')+(n.lab?'<p><b>Coba di laboratorium:</b> '+n.lab.map(l=>'<a href="lab.html#'+l[0]+'">'+l[1]+'</a>').join(', ')+'</p>':'');
+    info.innerHTML='<h4>'+n.label+'</h4><p>'+n.d+'</p>'+(li?'<ul>'+li+'</ul>':'')+(n.lab?'<p><b>Coba di laboratorium:</b> '+n.lab.map(l=>'<a href="'+(/\.html|^#/.test(l[0])?l[0]:'lab.html#'+l[0])+'">'+l[1]+'</a>').join(', ')+'</p>':'');
   }
   colorEdges();
   return colorEdges;
@@ -53,14 +53,16 @@ widget('viz-map',()=>{
     {id:'T',x:470,y:360,label:'Tensor',lab:[['tensor-lab','aktif dan pasif']],d:'Unsur V⊗…⊗V*⊗…: representasi yang dibangun dari representasi dasar (Bab 8).'},
     {id:'S',x:630,y:360,label:'Spinor, Spin(n)',lab:[['spinor-lab','SU(2) → SO(3)']],d:'Representasi penutup ganda Spin(n) → SO(n) yang tidak turun ke SO(n) (Bab 10).'},
     {id:'Q',x:800,y:360,label:'Kuaternion ℍ',lab:[['kuaternion-lab','eksperimen kuaternion'],['lab3d','tiga representasi rotasi']],d:'Aljabar pembagian berdimensi 4; kuaternion satuan = Sp(1) ≅ SU(2) ≅ Spin(3) (Bab 9).'},
-    {id:'I',x:80,y:470,label:'Teori invarian',lab:[['lab2d','deteksi invarian dan bukti'],['lab3d','invarian 3D']],d:'Invarian = fungsi pada X/G; invarian relatif (determinan), diferensial, aljabar, topologis; dibedakan dari kovarian dan ekuivarian (Bab 2, 12).'},
+    {id:'I',x:80,y:470,label:'Teori invarian',lab:[['lab2d','deteksi invarian dan bukti'],['lab3d','invarian 3D'],['diferensial.html#invariansi','invariansi diferensial (fase 3)']],d:'Invarian = fungsi pada X/G; invarian relatif (determinan), diferensial, aljabar, topologis; dibedakan dari kovarian dan ekuivarian (Bab 2, 12).'},
     {id:'Act',x:80,y:360,label:'Aksi grup G×X→X',lab:[['lab2d','Lab 2D'],['komposisi','g₁(g₂x) = (g₁g₂)x']],d:'Homomorfisme G → Sym(X): e·x = x dan g·(h·x) = (gh)·x. Orbit dan stabilizer; aksi linear pada ruang vektor adalah representasi (Bab 2, 11).'},
-    {id:'D',x:270,y:480,label:'Bundle, koneksi',d:'Fiber bundle, bundle utama, koneksi, holonomi: Erlangen yang dilokalkan (Bab 13).'},
-    {id:'M',x:470,y:470,label:'Metrik g',lab:[['tensor-lab','metrik: komponen berubah, objek tetap']],d:'Tensor (0,2) simetris tak merosot; struktur yang dipertahankan O(n) atau O(p,q).'},
+    {id:'D',x:270,y:480,label:'Bundle, koneksi',lab:[['diferensial.html#koneksi','koneksi dan transport (fase 3)'],['diferensial.html#bundle','bundle dan gauge (fase 3)']],d:'Fiber bundle, bundle utama, koneksi, holonomi: Erlangen yang dilokalkan (Bab 13).'},
+    {id:'M',x:470,y:470,label:'Metrik g',lab:[['tensor-lab','metrik: komponen berubah, objek tetap'],['diferensial.html#metrik','tensor metrik (fase 3)']],d:'Tensor (0,2) simetris tak merosot; struktur yang dipertahankan O(n) atau O(p,q).'},
     {id:'O',x:630,y:470,label:'O(n), SO(n)',lab:[['lab3d','Lab 3D']],d:'Grup ortogonal dan rotasi: invarian hasil kali dalam; π₁(SO(n)) = ℤ₂ untuk n ≥ 3.'},
     {id:'N',x:80,y:600,label:'Hukum kekekalan',d:'Kuantitas yang konstan sepanjang gerak: energi, momentum, momentum sudut, muatan (Bab 12).'},
     {id:'Phi',x:340,y:600,label:'Fisika matematis',d:'Relativitas, mekanika kuantum, teori gauge, mekanika klasik.'},
-    {id:'K',x:560,y:600,label:'Kelengkungan',d:'Tensor Riemann, kelengkungan Gauss, kelengkungan koneksi F, holonomi (Bab 13).'}
+    {id:'Mf',x:800,y:470,label:'Manifold mulus',lab:[['diferensial.html#manifold','atlas dan ruang singgung (fase 3)']],d:'Ruang yang lokal seperti ℝⁿ, direkatkan transisi mulus; tempat hidup medan tensor, metrik, dan bundle singgung (fase 3, 3.1).'},
+    {id:'Om',x:800,y:600,label:'Bentuk diferensial',lab:[['diferensial.html#bentuk','bentuk dan Stokes (fase 3)']],d:'Seksi Λᵏ T*M; d, ∧, ⋆, integrasi, teorema Stokes, kohomologi de Rham (fase 3, 3.2).'},
+    {id:'K',x:560,y:600,label:'Kelengkungan',lab:[['diferensial.html#kelengkungan','kelengkungan dan holonomi (fase 3)']],d:'Tensor Riemann, kelengkungan Gauss, kelengkungan koneksi F, holonomi (Bab 13).'}
   ];
   const E=[
     {a:'F',b:'A',k:'k',d:'struktur aljabar = himpunan + operasi + aksioma.'},
@@ -90,7 +92,10 @@ widget('viz-map',()=>{
     {a:'I',b:'N',k:'two',lab:'Noether',d:'simetri kontinu aksi → kuantitas kekal; dalam bentuk Hamilton juga sebaliknya.'},
     {a:'N',b:'Phi',k:'k',d:'energi, momentum, muatan.'},
     {a:'K',b:'Phi',k:'k',lab:'Einstein',d:'G_μν = 8πG T_μν / c⁴: kelengkungan ruang-waktu dan materi.'},
-    {a:'D',b:'Phi',k:'k',lab:'gauge',d:'potensial gauge = koneksi, kuat medan = kelengkungan.'}
+    {a:'D',b:'Phi',k:'k',lab:'gauge',d:'potensial gauge = koneksi, kuat medan = kelengkungan.'},
+    {a:'Mf',b:'Om',k:'k',lab:'Λᵏ',d:'bentuk-k adalah seksi Λᵏ T*M.'},
+    {a:'Om',b:'K',k:'k',lab:'F=dA+A∧A',lt:0.5,dy:-8,d:'kelengkungan sebagai bentuk-2 bernilai aljabar Lie.'},
+    {a:'O',b:'Mf',k:'s',lab:'Lie',d:'grup Lie adalah manifold mulus.'}
   ];
   return netWidget('map-svg','map-info',N,E);
 });

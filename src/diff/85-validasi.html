@@ -1,0 +1,61 @@
+<section class="band chap" id="validasi-dg" data-nav="Validasi">
+<div class="wrap prose">
+<h2>Validasi matematis</h2>
+<p class="lead">Setiap mesin di halaman ini diuji otomatis. Tombol di bawah menjalankan rangkaian uji yang sama di peramban Anda; rangkaian lengkapnya dijalankan dengan <code>npm test</code> sebelum setiap commit.</p>
+<p><button class="btn" type="button" id="dvl-run">Jalankan validasi</button></p>
+<div id="dvl-out" aria-live="polite"></div>
+<h3>Standar dan di mana ia diperiksa</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Syarat</th><th>Pemeriksaan</th></tr></thead>
+<tbody>
+<tr><td>Simetri tensor metrik</td><td>matriks tak simetris ditolak, tidak disimetrikan diam-diam (Tafel 3.3a; uji 3.3)</td></tr>
+<tr><td>Definit positif, signature, kemerosotan</td><td>nilai eigen Jacobi; Riemann, Lorentz, merosot dibedakan (Tafel 3.3a, 3.3b; uji 3.3)</td></tr>
+<tr><td>Simbol Christoffel</td><td>rumus Levi-Civita dari turunan eksak, dibandingkan rumus tertutup bola, torus, polar, cakram, setengah bidang (Tafel 3.4a; uji 3.4)</td></tr>
+<tr><td>Koefisien koneksi dan hukum transformasinya</td><td>\(\Gamma'\) dari metrik chart kedua = \(\Gamma'\) dari hukum takhomogen (Tafel 3.7; uji 3.7)</td></tr>
+<tr><td>Torsi</td><td>\(T=0\) dan \(\nabla g=0\) untuk Levi-Civita; koneksi bertorsi dan tak kompatibel dibedakan (uji 3.4)</td></tr>
+<tr><td>Tensor kelengkungan</td><td>\(K\) dari metrik = \(K\) dari bentuk fundamental kedua (Theorema Egregium); Heisenberg \(-\tfrac34,\tfrac14,\tfrac14\); \(S^3\): \(K\equiv1\); de Sitter 2D: \(S=2\)</td></tr>
+<tr><td>Identitas Bianchi</td><td>I: sisa ≤ \(10^{-12}\); II: beda hingga orde 4, sisa relatif ≤ \(10^{-8}\) (uji 3.5)</td></tr>
+<tr><td>Persamaan geodesik</td><td>energi kekal, konstanta Clairaut kekal, lingkaran besar menutup setelah \(2\pi\) dengan ganti chart, kelengkapan cakram (uji 3.5)</td></tr>
+<tr><td>Turunan eksterior</td><td>\(d^2=0\), Leibniz, antisimetri baji, \(\star\star\) di empat signature (uji 3.2)</td></tr>
+<tr><td>Teorema Stokes</td><td>FTC, Green (cakram, persegi, anulus), Stokes setengah bola, divergensi bola; hipotesis kemulusan diperiksa terpisah (uji 3.2)</td></tr>
+<tr><td>Transport sejajar</td><td>\(|V|_g\) kekal; holonomi = \(\iint K\,dA\) mod \(2\pi\); defisit kerucut (uji 3.4, 3.5)</td></tr>
+<tr><td>Kelengkungan gauge</td><td>\(F'=gF g^{-1}\), \(\operatorname{tr}F^2\) dan loop Wilson invarian, holonomi terkonjugasi, \(U=1-\varepsilon^2F+O(\varepsilon^3)\) (uji 3.6)</td></tr>
+<tr><td>Singularitas dan kasus merosot</td><td>titik di luar domain chart ditolak; metrik singular ditolak; bentuk singular di dalam daerah Stokes terdeteksi; muatan monopol tak bulat ditolak; medan nol pada Poincaré–Hopf tidak diberi indeks</td></tr>
+<tr><td>Teorema vs eksperimen</td><td>setiap kecocokan numerik dilabeli "bukti numerik"; status "invarian" selalu menyebut teorema sumbernya</td></tr>
+</tbody></table></div>
+</div>
+</section>
+<section class="band chap" id="referensi-dg" data-nav="Referensi">
+<div class="wrap prose">
+<h2>Referensi</h2>
+<ol class="refs">
+<li>Ambrose, W. &amp; Singer, I. M. (1953). A theorem on holonomy. <i>Transactions of the American Mathematical Society</i> 75, 428–443.</li>
+<li>Baez, J. &amp; Muniain, J. P. (1994). <i>Gauge Fields, Knots and Gravity</i>. World Scientific.</li>
+<li>Blanes, S., Casas, F., Oteo, J. A. &amp; Ros, J. (2009). The Magnus expansion and some of its applications. <i>Physics Reports</i> 470, 151–238.</li>
+<li>Bott, R. &amp; Tu, L. W. (1982). <i>Differential Forms in Algebraic Topology</i>. Springer GTM 82.</li>
+<li>Dirac, P. A. M. (1931). Quantised singularities in the electromagnetic field. <i>Proceedings of the Royal Society A</i> 133, 60–72.</li>
+<li>do Carmo, M. P. (1976). <i>Differential Geometry of Curves and Surfaces</i>. Prentice-Hall. (§4-3 Theorema Egregium, §4-5 Gauss–Bonnet.)</li>
+<li>do Carmo, M. P. (1992). <i>Riemannian Geometry</i>. Birkhäuser.</li>
+<li>Fike, J. A. &amp; Alonso, J. J. (2011). The development of hyper-dual numbers for exact second-derivative calculations. AIAA 2011-886.</li>
+<li>Frankel, T. (2011). <i>The Geometry of Physics</i> (3rd ed.). Cambridge University Press.</li>
+<li>Gauss, C. F. (1827). <i>Disquisitiones generales circa superficies curvas</i>. Göttingen.</li>
+<li>Klein, F. (1872). <i>Vergleichende Betrachtungen über neuere geometrische Forschungen</i> (Program Erlangen).</li>
+<li>Lee, J. M. (2013). <i>Introduction to Smooth Manifolds</i> (2nd ed.). Springer GTM 218.</li>
+<li>Lee, J. M. (2018). <i>Introduction to Riemannian Manifolds</i> (2nd ed.). Springer GTM 176.</li>
+<li>Levi-Civita, T. (1917). Nozione di parallelismo in una varietà qualunque. <i>Rendiconti del Circolo Matematico di Palermo</i> 42, 173–205.</li>
+<li>Milnor, J. (1965). <i>Topology from the Differentiable Viewpoint</i>. University Press of Virginia.</li>
+<li>Milnor, J. (1976). Curvatures of left invariant metrics on Lie groups. <i>Advances in Mathematics</i> 21, 293–329.</li>
+<li>Misner, C. W., Thorne, K. S. &amp; Wheeler, J. A. (1973). <i>Gravitation</i>. Freeman. (Bab 2 dan 4: bentuk sebagai tumpukan.)</li>
+<li>Nakahara, M. (2003). <i>Geometry, Topology and Physics</i> (2nd ed.). IOP.</li>
+<li>Needham, T. (2021). <i>Visual Differential Geometry and Forms</i>. Princeton University Press.</li>
+<li>Olver, P. J. (1995). <i>Equivalence, Invariants, and Symmetry</i>. Cambridge University Press.</li>
+<li>O'Neill, B. (1983). <i>Semi-Riemannian Geometry with Applications to Relativity</i>. Academic Press.</li>
+<li>Riemann, B. (1854/1868). Über die Hypothesen, welche der Geometrie zu Grunde liegen. <i>Abh. Kgl. Ges. Wiss. Göttingen</i> 13.</li>
+<li>Sharpe, R. W. (1997). <i>Differential Geometry: Cartan's Generalization of Klein's Erlangen Program</i>. Springer GTM 166.</li>
+<li>Spivak, M. (1965). <i>Calculus on Manifolds</i>. Benjamin.</li>
+<li>Tu, L. W. (2017). <i>Differential Geometry: Connections, Curvature, and Characteristic Classes</i>. Springer GTM 275.</li>
+<li>Wu, T. T. &amp; Yang, C. N. (1975). Concept of nonintegrable phase factors and global formulation of gauge fields. <i>Physical Review D</i> 12, 3845–3857.</li>
+<li>Yang, C. N. &amp; Mills, R. L. (1954). Conservation of isotopic spin and isotopic gauge invariance. <i>Physical Review</i> 96, 191–195.</li>
+</ol>
+</div>
+</section>

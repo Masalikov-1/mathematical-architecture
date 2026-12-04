@@ -4,6 +4,7 @@ Penjelajahan interaktif berbahasa Indonesia: dari Program Erlangen Felix Klein (
 
 **Halaman langsung:** https://masalikov-1.github.io/mathematical-architecture/
 **Laboratorium (fase 2):** https://masalikov-1.github.io/mathematical-architecture/lab.html
+**Geometri diferensial (fase 3):** https://masalikov-1.github.io/mathematical-architecture/diferensial.html
 
 ## Isi
 
@@ -40,23 +41,40 @@ Laboratorium interaktif di atas skema *G bertindak pada X → objek ditransforma
 - **Panel "Mengapa ini invarian?"**: definisi, hukum transformasi, asumsi grup, derivasi, kesimpulan, dan batas berlakunya.
 - **Eksperimen**: komposisi grup (g₁g₂ vs g₂g₁, invers), geometri proyektif (w = 0, garis, konik, cross-ratio, dualitas), tensor dan representasi (aktif vs pasif, ρ(A) = A ⊗ A, …), kuaternion, spinor SU(2) → SO(3).
 
+## Fase 3: Differential Invariance & Geometric Structures (`diferensial.html`)
+
+Geometri diferensial interaktif, dibangun dalam delapan subfase (satu commit per subfase):
+
+- **3.1 Manifold:** ruang topologis, chart, atlas, struktur mulus; penjelajah atlas (lingkaran, garis dengan chart x³, bola stereografis, torus tiga chart, silinder, paraboloid, hiperboloid); ruang singgung dan kotangen, ganti basis, aktif vs pasif, kurung Lie.
+- **3.2 Bentuk diferensial:** baji dan orientasi, d dengan d² = 0, tarikan balik, ⋆ Hodge, integrasi; Green, Stokes, divergensi, FTC; bentuk tertutup tak eksak dθ.
+- **3.3 Metrik:** syarat metrik (simetri, definit positif, signature), isometri O(2)/O(1,1), indikatriks Tissot, panjang kurva, metrik sendiri dari ekspresi; intrinsik vs ekstrinsik (Theorema Egregium).
+- **3.4 Koneksi:** Christoffel, torsi, ∇g, Levi-Civita; transport sejajar pada tujuh permukaan, koneksi bertorsi dan tak kompatibel.
+- **3.5 Kelengkungan dan geodesik:** Riemann, Ricci, skalar, seksional (3D: S³, H³, S²×ℝ, Heisenberg), holonomi = ∬K dA, geodesik dengan ganti chart, kelengkapan, variasi kedua.
+- **3.6 Bundle dan gauge:** silinder vs Möbius, Poincaré–Hopf, gauge U(1) dan SU(2) (F′ = gFg⁻¹, loop Wilson), monopol dan kuantisasi.
+- **3.7 Differential Invariance Engine:** delapan skenario pasif/aktif dan dua gauge; memisahkan invariansi komponen dari invariansi objek, dengan derivasi per baris.
+- **3.8 Integrasi:** jaringan bertipe (definisional, struktural, representasional, aplikatif), validasi di peramban, referensi; simpul baru di peta utama.
+
+Mesinnya ada di `src/diff/dg-*.cjs` (murni, tanpa DOM). Turunan orde 1 dan 2 dihitung eksak dengan bilangan hyper-dual; ekspresi diurai tanpa `eval`.
+
 ## Uji
 
 ```bash
-npm test           # 20 kelompok uji mesin (ribuan kasus acak), tanpa dependensi
+npm test           # 20 uji mesin fase 2 + 27 uji mesin geometri diferensial fase 3
 ```
 
-Rangkaian yang lebih ringan (`src/lab/selftest.cjs`) juga dapat dijalankan langsung di halaman, bagian *Validasi*.
+Rangkaian yang lebih ringan (`src/lab/selftest.cjs`, `src/diff/dg-selftest.cjs`) juga dapat dijalankan langsung di halaman, bagian *Validasi*.
 
 ## Struktur repo
 
 ```
 index.html          halaman arsitektur (mandiri, tanpa server)
 lab.html            The Universal Invariance Laboratory (mandiri)
+diferensial.html    Differential Invariance & Geometric Structures (mandiri)
 src/                sumber halaman arsitektur: bagian HTML per bab dan js/ per visualisasi
 src/lab/            sumber laboratorium: engine.cjs, selftest.cjs, bagian HTML, js/
+src/diff/           sumber fase 3: dg-core/forms/struct/inv.cjs, dg-selftest.cjs, bagian HTML, js/
 tests/              uji node:test untuk mesin
-build.mjs           menyusun index.html dan lab.html, merender rumus dengan KaTeX
+build.mjs           menyusun index.html, lab.html, dan diferensial.html, merender rumus dengan KaTeX
 package.json        dependensi build (KaTeX)
 .nojekyll           GitHub Pages menyajikan berkas apa adanya
 ```
@@ -65,7 +83,7 @@ package.json        dependensi build (KaTeX)
 
 ```bash
 npm install
-npm run build      # menulis ulang index.html dan lab.html
+npm run build      # menulis ulang index.html, lab.html, dan diferensial.html
 ```
 
 Rumus ditulis di `src/*.html` dengan `\( ... \)` untuk inline dan `\[ ... \]` untuk display. Build gagal bila ada rumus yang tidak bisa dirender.
