@@ -1,0 +1,73 @@
+<section class="band chap" id="lie" data-nav="5.2 Lie">
+<div class="wrap prose">
+<h2>5.2 Grup Lie dan aljabar Lie</h2>
+<p class="lead">Simetri kontinu punya bagian infinitesimal: ruang singgung di identitas, dengan kurung yang mencatat seberapa jauh dua arah tidak komut. Peta eksponensial membawa arah itu kembali ke grup, tetapi tidak selalu bolak-balik dengan sempurna.</p>
+<div class="cols2">
+<div>
+<h3>Definisi</h3>
+<p><b>Grup Lie</b>: grup yang sekaligus manifold mulus, dengan perkalian dan invers mulus (fase 3, 3.1). <b>Subgrup Lie</b>: subgrup yang juga submanifold terbenam; setiap subgrup tertutup dari grup Lie adalah subgrup Lie (teorema Cartan).</p>
+<p><b>Aljabar Lie</b> \(\mathfrak g=T_eG\) dengan kurung bilinear yang antisimetris dan memenuhi identitas Jacobi:
+\[[X,Y]=-[Y,X],\qquad [X,[Y,Z]]+[Y,[Z,X]]+[Z,[X,Y]]=0.\]
+Untuk aljabar matriks \([X,Y]=XY-YX\). <b>Konstanta struktur</b>: \([T_a,T_b]=\sum_c c_{ab}{}^cT_c\).</p>
+<p><b>Peta eksponensial</b> \(\exp:\mathfrak g\to G\), untuk matriks \(e^X=\sum_{n\ge0}X^n/n!\). <b>Subgrup satu parameter</b> \(t\mapsto e^{tX}\) adalah homomorfisme \(\mathbb R\to G\) dengan \(\frac{d}{dt}e^{tX}\big|_0=X\). <b>Bentuk Maurer–Cartan</b> \(\theta=g^{-1}dg\) bernilai di \(\mathfrak g\); sepanjang \(e^{tX}\) ia konstan, \(g^{-1}\dot g=X\).</p>
+</div>
+<div>
+<h3>Representasi adjoin dan BCH</h3>
+<p><b>Aksi adjoin</b> \(\mathrm{Ad}_g(X)=gXg^{-1}\) adalah representasi \(G\to GL(\mathfrak g)\); turunannya \(\mathrm{ad}_X(Y)=[X,Y]\) adalah representasi \(\mathfrak g\to\mathfrak{gl}(\mathfrak g)\), dan \(\mathrm{Ad}_{e^X}=e^{\mathrm{ad}_X}\). <b>Bentuk Killing</b> \(K(X,Y)=\mathrm{tr}(\mathrm{ad}_X\mathrm{ad}_Y)\): tak merosot ⇔ semisederhana (Cartan), definit negatif untuk aljabar kompak semisederhana.</p>
+<p><b>Baker–Campbell–Hausdorff</b>: dekat identitas, \(e^Xe^Y=e^{Z}\) dengan
+\[Z=X+Y+\tfrac12[X,Y]+\tfrac1{12}\big([X,[X,Y]]+[Y,[Y,X]]\big)-\tfrac1{24}[Y,[X,[X,Y]]]+\cdots\]
+Semua suku setelah \(X+Y\) adalah kurung: struktur grup dekat identitas ditentukan oleh aljabar Lie.</p>
+<div class="box warn"><b>Aljabar Lie bukan grup Lie</b><p>\(SU(2)\) dan \(SO(3)\) punya aljabar Lie yang isomorfik tetapi grupnya berbeda (yang satu meliput yang lain dua kali). \(\exp\) tidak injektif (\(e^{2\pi J}=I\) di \(SO(2)\)) dan tidak selalu surjektif: di \(SL(2,\mathbb R)\), \(\operatorname{tr}e^X\ge-2\), jadi \(\mathrm{diag}(-2,-\tfrac12)\) bukan eksponensial apa pun; di \(GL(2,\mathbb R)\), \(\det e^X=e^{\operatorname{tr}X}>0\). Untuk grup kompak terhubung \(\exp\) surjektif (teorema), tetap tidak injektif.</p></div>
+</div>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Grup</th><th>Syarat pada \(M\)</th><th>Aljabar</th><th>Syarat pada \(X\)</th><th>dim</th></tr></thead>
+<tbody>
+<tr><td>\(GL(n,\mathbb R)\)</td><td>\(\det M\neq0\)</td><td>\(\mathfrak{gl}(n,\mathbb R)\)</td><td>apa saja</td><td>\(n^2\)</td></tr>
+<tr><td>\(SL(n,\mathbb R)\)</td><td>\(\det M=1\)</td><td>\(\mathfrak{sl}(n,\mathbb R)\)</td><td>\(\operatorname{tr}X=0\)</td><td>\(n^2-1\)</td></tr>
+<tr><td>\(O(n)\), \(SO(n)\)</td><td>\(M^{\top}M=I\) (\(\det=1\))</td><td>\(\mathfrak{so}(n)\)</td><td>\(X^{\top}=-X\)</td><td>\(n(n-1)/2\)</td></tr>
+<tr><td>\(U(n)\), \(SU(n)\)</td><td>\(M^\dagger M=I\) (\(\det=1\))</td><td>\(\mathfrak u(n)\), \(\mathfrak{su}(n)\)</td><td>\(X^\dagger=-X\) (\(\operatorname{tr}X=0\))</td><td>\(n^2\), \(n^2-1\)</td></tr>
+<tr><td>\(Sp(2n,\mathbb R)\)</td><td>\(M^{\top}\Omega M=\Omega\)</td><td>\(\mathfrak{sp}(2n,\mathbb R)\)</td><td>\(X^{\top}\Omega+\Omega X=0\)</td><td>\(n(2n+1)\)</td></tr>
+<tr><td>Lorentz \(O(1,3)\)</td><td>\(M^{\top}\eta M=\eta\)</td><td>\(\mathfrak{so}(1,3)\)</td><td>\(X^{\top}\eta+\eta X=0\)</td><td>6</td></tr>
+<tr><td>Poincaré \(\mathbb R^{1,3}\rtimes O(1,3)\)</td><td>\((\Lambda,a)\)</td><td>\(\mathfrak{so}(1,3)\ltimes\mathbb R^4\)</td><td>(5.7)</td><td>10</td></tr>
+</tbody></table></div>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="sy-exp">
+<h3>Tafel 5.2a · Peta eksponensial dan subgrup satu parameter</h3>
+<p class="cap">Pilih aljabar dan koefisien \(X=\sum a_iT_i\). Penggeser \(t\) berjalan di subgrup \(e^{tX}\). Gambar menyesuaikan grupnya: aksi pada bidang (\(2\times2\) real), kerangka berputar (\(SO(3)\), dan \(SU(2)\) lewat adjoin), orbit pada hiperboloid (Lorentz), atau peta panas entri matriks.</p>
+<div class="ctl"><span class="lbl">Aljabar</span><div class="seg" id="ex-a" role="group" aria-label="Aljabar Lie"></div></div>
+<div class="params" id="ex-par"></div>
+<div class="dv2">
+<div class="cv drag c3"><canvas id="ex-cv" aria-label="Aksi subgrup satu parameter"></canvas><span class="cvlab" id="ex-lab"></span></div>
+<div class="ro" id="ex-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(e^{tX}\) lewat penskalaan-pengkuadratan dan deret Taylor orde 20; \(\frac{d}{dt}e^{tX}=Xe^{tX}\); \(\det e^X=e^{\operatorname{tr}X}\).</dd>
+<dt>Parameter</dt><dd>Aljabar (9 pilihan), koefisien \(a_i\), parameter \(t\).</dd>
+<dt>Hasil</dt><dd>\(X\), \(e^{tX}\), sisa syarat keanggotaan grup, Maurer–Cartan, catatan surjektif dan injektif.</dd>
+<dt>Status</dt><dd>Eksponensial <span class="st st-num">numerik</span> (sisa keanggotaan ~10⁻¹⁵); kriteria bayangan \(SL(2,\mathbb R)\) dan surjektivitas grup kompak <span class="st st-el">teorema</span>; gambar <span class="st st-vis">demonstrasi visual</span>.</dd>
+<dt>Hubungan</dt><dd>Bab 7 (aljabar \(\mathfrak{sl}(2,\mathbb R)\)); koneksi dan holonomi fase 3 bernilai di aljabar Lie; 5.7 (Lorentz), 5.8 (\(SU(2)\) dan spin).</dd>
+</dl>
+</figure>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="sy-bracket">
+<h3>Tafel 5.2b · Kurung Lie, konstanta struktur, adjoin, dan BCH</h3>
+<p class="cap">Tabel memuat semua kurung tak nol antar basis. Grafik log–log membandingkan galat \(\|e^{tX}e^{tY}-e^{Z_k}\|\) untuk BCH terpotong orde \(k\), dan galat komutator grup terhadap \(I+t^2[X,Y]\); kemiringan garis adalah orde galat.</p>
+<div class="ctl"><span class="lbl">Aljabar</span><div class="seg" id="br-a" role="group" aria-label="Aljabar Lie"></div></div>
+<div class="params" id="br-par"></div>
+<div class="dv2">
+<div class="cv c2"><canvas id="br-cv" aria-label="Orde galat BCH"></canvas><span class="cvlab">log₁₀ galat terhadap log₁₀ t</span></div>
+<div class="ro" id="br-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\([T_a,T_b]=c_{ab}{}^cT_c\); \((\mathrm{ad}_a)_{cb}=c_{ab}{}^c\); \(K_{ab}=\mathrm{tr}(\mathrm{ad}_a\mathrm{ad}_b)\); \(e^{\mathrm{ad}_X}=\mathrm{Ad}_{e^X}\).</dd>
+<dt>Parameter</dt><dd>Aljabar, benih acak untuk \(X,Y\), skala.</dd>
+<dt>Hasil</dt><dd>Kurung basis, sisa ketertutupan, antisimetri, Jacobi, bentuk Killing dan signaturnya, \(\|e^{\mathrm{ad}X}-\mathrm{Ad}_{e^X}\|\), kemiringan BCH.</dd>
+<dt>Status</dt><dd>Konstanta struktur dan Jacobi <span class="st st-num">numerik</span> pada presisi mesin (koefisien sebenarnya bilangan sederhana); orde BCH adalah <span class="st st-num">bukti numerik</span> dari teorema BCH.</dd>
+<dt>Hubungan</dt><dd>\(\mathfrak{su}(2)\cong\mathfrak{so}(3)\) dari tabel yang sama (5.4, 5.8); \(\mathfrak{su}(3)\) adalah aljabar warna (5.9); \(\mathfrak{so}(1,3)\) memberi \([K,K]=-J\): dua boost menghasilkan rotasi Wigner (5.7).</dd>
+</dl>
+</figure>
+</div>
+</section>

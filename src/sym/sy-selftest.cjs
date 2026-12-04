@@ -43,6 +43,29 @@ function run(SY) {
     tick(); if (!SY.derivedSeries(g('S4')).solvable || SY.derivedSeries(g('A5')).solvable || !SY.isSimple(g('A5')) || SY.isSimple(g('A4'))) return 'solv/sederhana';
   });
 
+  check('5.2', 'Aljabar Lie: kurung tertutup (konstanta struktur, sisa 0), antisimetri dan Jacobi, nilai baku (𝔰𝔲(2), 𝔰𝔬(3), Killing, f₄₅₈ = √3/2)', tick => {
+    for (const id in SY.ALG) { tick(); const A = SY.ALG[id], S = SY.structure(A.basis), J = SY.jacobiCheck(A.basis, 7, 8); if (S.resid > 1e-12 || J.jacobi > 1e-12 || J.anti > 1e-14) return id; }
+    tick(); const su = SY.structure(SY.ALG.su2.basis); if (!close(su.c[0][1][2], 1, 1e-12)) return '[T₁,T₂]';
+    tick(); const K = SY.killing(SY.structure(SY.ALG.so3.basis)); if (K.some((r, i) => r.some((v, j) => !close(v, i === j ? -2 : 0, 1e-12)))) return 'Killing';
+    tick(); if (!close(SY.structure(SY.ALG.su3.basis).c[3][4][7], Math.sqrt(3) / 2, 1e-12)) return 'f₄₅₈';
+  });
+  check('5.2', 'Peta eksponensial: e^X ∈ G untuk X acak di sembilan aljabar; e^{ad X} = Ad(e^X); Maurer–Cartan g⁻¹g′ = X', tick => {
+    const R = SY.rng(13); for (const id in SY.ALG) for (let k = 0; k < 4; k++) { tick(); const A = SY.ALG[id], X = SY.comb(A.basis, A.basis.map(() => 2 * R() - 1)), e = SY.cexpm(X); if (A.member(e).some(m => m[1] > 1e-11)) return id; }
+    tick(); const B = SY.ALG.so3.basis, a = [0.4, -0.7, 0.2], ad = SY.adMats(SY.structure(B)).reduce((S, M, k) => SY.radd(S, M, a[k]), SY.zeros(3)), e1 = SY.rexpm(ad), e2 = SY.AdMat(B, SY.cexpm(SY.comb(B, a)));
+    if (e1.flat().some((v, i) => Math.abs(v - e2.flat()[i]) > 1e-12)) return 'Ad';
+    tick(); if (SY.maurerCartan(SY.comb(SY.ALG.su2.basis, [0.3, 0.5, -0.2]), 0.8) > 1e-8) return 'MC';
+  });
+  check('5.2', 'BCH: galat ‖e^{tX}e^{tY} − e^{Z_k}‖ berorde t^{k+1} (k = 1, 2, 3); komutator grup = I + t²[X,Y] + O(t³)', tick => {
+    const B = SY.ALG.su3.basis, R = SY.rng(21), X = SY.comb(B, B.map(() => 2 * R() - 1)), Y = SY.comb(B, B.map(() => 2 * R() - 1));
+    for (const k of [1, 2, 3]) { tick(); const e = SY.bchErrors(X, Y, k, [0.02, 0.01]), slope = Math.log2(e[0][1] / e[1][1]); if (Math.abs(slope - (k + 1)) > 0.25) return 'BCH k=' + k + ' kemiringan ' + slope.toFixed(2); }
+    tick(); const a = SY.groupComm(X, Y, 0.02).err, b = SY.groupComm(X, Y, 0.01).err, s = Math.log2(a / b); if (Math.abs(s - 3) > 0.3) return 'komutator ' + s.toFixed(2);
+  });
+  check('5.2', 'exp tidak injektif (e^{2πJ} = I di SO(2)) dan tidak surjektif di SL(2,ℝ): tr e^X ≥ −2, diag(−2, −½) di luar bayangan', tick => {
+    tick(); if (SY.cdist(SY.cexpm(SY.csc(SY.ALG.so2.basis[0], 2 * Math.PI)), SY.ceye(2)) > 1e-12) return 'injektif';
+    const R = SY.rng(5); for (let k = 0; k < 200; k++) { tick(); const e = SY.cexpm(SY.comb(SY.ALG.sl2.basis, [4 * R() - 2, 8 * R() - 4, 8 * R() - 4])); if (e.r[0][0] + e.r[1][1] < -2 - 1e-9) return 'tr < −2'; }
+    tick(); if (SY.sl2InImage(SY.C([[-2, 0], [0, -0.5]])).inImage) return 'diag(−2,−½)';
+  });
+
   return out;
 }
 const api = { run: run };
