@@ -6,6 +6,15 @@ Status hasil di halaman topologi: **eksak** (aritmetika bilangan bulat, rasional
 
 Status hasil di halaman simetri (fase 5): **eksak** (pemeriksaan tuntas, pecahan), **numerik** (floating point, toleransi disebut), **demonstrasi visual**, **interpretasi fisika**, **teorema** (dikutip).
 
+## 5.9 Teori gauge dan Model Standar — 2026-12-05
+
+Ditambahkan
+- Mesin `src/sym/sy-gauge.cjs`: kisi gauge U(1) dan SU(2), plaket, aksi dan loop Wilson, turunan kovarian; daftar medan Model Standar dan jumlah anomali dalam pecahan eksak; bobot SU(3).
+- Tafel 5.9a kisi gauge; 5.9b muatan, anomali, diagram bobot.
+
+Validasi
+- `npm test`: 96 uji lulus. Uji asap Playwright pada kelima halaman (1280 dan 390 px, semua tombol mode diklik): tanpa galat konsol, tanpa luapan horizontal, tanpa widget gagal.
+
 ## 5.8 Mekanika kuantum — 2026-12-05
 
 Ditambahkan

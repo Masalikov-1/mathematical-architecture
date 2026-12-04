@@ -193,6 +193,19 @@ function run(SY) {
     tick(); const s2 = Math.SQRT1_2, S = SY.chsh(SY.BELL['Ψ⁻'], [1, 0, 0], [0, 1, 0], [s2, s2, 0], [-s2, s2, 0]); if (!close(Math.abs(S), 2 * Math.SQRT2, 1e-12)) return 'CHSH ' + S;
   });
 
+  check('5.9', 'Kisi gauge U(1) dan SU(2): tr U_p, aksi Wilson, dan loop Wilson invarian; D_μψ kovarian, beda naif tidak; plaket SU(2) berubah (konjugasi); gauge murni datar', tick => {
+    for (const gid of ['U1', 'SU2']) for (const seed of [3, 7]) { tick(); const Lt = SY.lattice(5, gid, 'acak', seed), c = SY.gaugeChecks(Lt, SY.randField(5, gid, seed + 10));
+      if (c.trPlaq > 1e-13 || c.cov > 1e-13 || c.naive < 0.1 || Math.abs(c.S0 - c.S1) > 1e-11 || Math.abs(c.W0 - c.W1) > 1e-12) return gid + ' ' + seed; if (gid === 'U1' && c.plaq > 1e-13) return 'plaket U(1)'; if (gid === 'SU2' && c.plaq < 1e-3) return 'plaket SU(2) seharusnya berubah'; }
+    for (const gid of ['U1', 'SU2']) { tick(); if (SY.wilsonAction(SY.lattice(5, gid, 'murni', 4)) > 1e-12) return 'murni ' + gid; }
+    tick(); const Lt = SY.lattice(4, 'U1', 'acak', 5), U = Lt.U, p = SY.plaquette(Lt, 1, 2), curl = U[1][2][0] + U[2][2][1] - U[1][3][0] - U[1][2][1]; if (Math.abs(Math.cos(p) - Math.cos(curl)) > 1e-14 || Math.abs(Math.sin(p) - Math.sin(curl)) > 1e-14) return 'curl';
+  });
+  check('5.9', 'Model Standar (satu generasi, Q = T₃ + Y): muatan u, d, ν, e = 2/3, −1/3, 0, −1; enam syarat anomali nol secara rasional; 3 ⊗ 3̄ = 8 ⊕ 1 dari bobot', tick => {
+    const Q = {}; [...SY.SM, SY.HIGGS].forEach(f => f.comp.forEach(([nm, t3]) => (Q[nm] = SY.fstr(SY.fadd(t3, f.Y)))));
+    tick(); if (Q.u_L !== '2/3' || Q.d_L !== '−1/3' || Q['ν_L'] !== '0' || Q.e_L !== '−1' || Q['φ⁰'] !== '0' || Q['φ⁺'] !== '1') return JSON.stringify(Q);
+    const a = SY.anomalies(SY.SM); for (const k of ['SU(3)³', 'SU(3)²U(1)', 'SU(2)²U(1)', 'U(1)³', 'grav²U(1)']) { tick(); if (a[k][0] !== 0) return k + ' = ' + SY.fstr(a[k]); }
+    tick(); if (a.doublets % 2) return 'anomali Witten';
+    tick(); const w = SY.weightMult(SY.wsum(SY.W3, SY.W3b)), z = w.find(x => Math.hypot(x.w[0], x.w[1]) < 1e-12); if (w.length !== 7 || !z || z.n !== 3) return '3⊗3̄';
+  });
   return out;
 }
 const api = { run: run };

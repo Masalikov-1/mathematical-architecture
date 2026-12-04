@@ -86,6 +86,7 @@ Simetri, teori representasi, dan fisika matematis, dibangun dalam sepuluh subfas
 - **5.6 Mekanika simplektik:** lima integrator (Euler, RK4, Euler simplektik, Verlet, titik tengah) dengan galat energi, cacat simplektik, Liouville, Kepler dengan Runge–Lenz; kurung Poisson, Jacobi, transformasi kanonik.
 - **5.7 Relativitas khusus:** diagram Minkowski 1+1 (dinyatakan sebagai irisan) dengan simultanitas, interval, kembaran, gerak hiperbolik; grup Lorentz 3+1 dengan rotasi Wigner, dekomposisi polar, SL(2,ℂ) → SO⁺(1,3), momentum-4, hukum Poincaré. Konvensi η = diag(−1, 1, 1, 1), c = 1.
 - **5.8 Mekanika kuantum:** bola Bloch dengan presesi, aturan Born, sampel berbenih (bukan model pengukuran), Robertson, tr[A,B] = 0; dua qubit dengan Schmidt, entropi, invariansi lokal, CHSH; catatan domain operator tak terbatas.
+- **5.9 Gauge dan Model Standar:** kisi U(1) dan SU(2) (plaket, aksi dan loop Wilson, turunan kovarian), konfigurasi gauge murni; tabel muatan satu generasi dengan Q = T₃ + Y, pembatalan anomali dalam pecahan eksak, diagram bobot 3 ⊗ anti-3 = 8 ⊕ 1.
 
 Mesinnya ada di `src/sym/sy-*.cjs` (murni, tanpa DOM), berantai: `sy-grp` (grup hingga, aksi, kuosien, isomorfisme), `sy-lie` (matriks kompleks, exp, aljabar Lie, BCH), `sy-rep` (representasi, karakter, Clebsch–Gordan, Young, U_q(𝔰𝔩₂)), `sy-cliff` (Clifford, gamma, kuaternion, rotor), `sy-mech` (Lagrangian, Hamiltonian, integrator, Poisson), `sy-rel` (Lorentz, Poincaré, SL(2,ℂ)), `sy-qm` (qubit, Born, Schmidt, CHSH), `sy-gauge` (kisi gauge, Model Standar dengan pecahan eksak).
 

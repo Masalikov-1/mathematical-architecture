@@ -1,0 +1,62 @@
+<section class="band chap" id="gauge" data-nav="5.9 Gauge &amp; Model Standar">
+<div class="wrap prose">
+<h2>5.9 Teori gauge dan Model Standar</h2>
+<p class="lead">Teori gauge adalah geometri koneksi pada bundle utama: medan gauge adalah koneksi, kuat medan adalah kelengkungannya, dan medan materi adalah seksi bundle yang diasosiasikan lewat suatu representasi. Model Standar memilih grup, representasi, dan bilangan muatan tertentu, dan pilihan itu tunduk pada syarat konsistensi yang dapat diperiksa secara aritmetis.</p>
+<div class="cols2">
+<div>
+<h3>Tiga hal yang berbeda</h3>
+<ul>
+<li><b>Grup struktur abstrak</b> \(G\), misalnya \(SU(3)\times SU(2)\times U(1)\) (atau kuosiennya, lihat di bawah).</li>
+<li><b>Medan gauge</b>: koneksi \(A\) pada bundle utama \(P\to M\), bernilai di \(\mathfrak g\). Kuat medan \(F=dA+A\wedge A\) dengan konvensi \(D=d+A\) dan \(A\) anti-Hermitian; konvensi fisika \(D=\partial-igA\) dengan \(A\) Hermitian memberi \(F=\partial A-\partial A-ig[A,A]\). Di bawah \(g:M\to G\): \(A\mapsto gAg^{-1}+g\,dg^{-1}\) (atau tanda sejenis), \(F\mapsto gFg^{-1}\).</li>
+<li><b>Medan materi</b>: seksi bundle vektor \(P\times_\rho V\) untuk representasi \(\rho\); \(\psi\mapsto\rho(g)\psi\), \(D\psi\mapsto\rho(g)D\psi\).</li>
+</ul>
+<p>Pada kisi, koneksi menjadi tautan \(U_{x,\mu}\in G\), kelengkungan menjadi plaket \(U_{\square}\), dan \(\operatorname{tr}U_\square\) serta loop Wilson adalah besaran invarian gauge. Kisi adalah regularisasi; limit kontinu tidak diperiksa di sini.</p>
+<div class="box warn"><b>Gauge bukan perubahan koordinat</b><p>Transformasi gauge bertindak pada serat internal di atas setiap titik ruang-waktu tanpa memindahkan titik itu. Ia juga bukan simetri dalam arti 5.5c: konfigurasi yang berbeda hanya oleh transformasi gauge menggambarkan keadaan fisis yang sama. Hukum kekekalan muatan berasal dari bagian global, sedangkan bagian lokal menghasilkan kendala (hukum Gauss) lewat teorema kedua Noether.</p></div>
+</div>
+<div>
+<h3>Model Standar dalam bahasa representasi</h3>
+<p>Satu generasi fermion ditulis sebagai medan Weyl kiri (5.4b), masing-masing dalam representasi \((\mathbf r_3,\mathbf r_2)_Y\) dari \(SU(3)\times SU(2)\times U(1)_Y\), dengan \(Q=T_3+Y\) (normalisasi ini; sebagian buku memakai \(Q=T_3+Y/2\), sehingga semua \(Y\) dikalikan 2). Medan gauge ada di representasi adjoin: \(8+3+1=12\) boson gauge.</p>
+<p><b>Mekanisme Higgs</b>: doublet skalar \(H\sim(\mathbf1,\mathbf2)_{1/2}\) dengan nilai harap \(\langle H\rangle=(0,v/\sqrt2)\) dalam gauge tertentu. Komponen bawah punya \(T_3=-\tfrac12\), \(Y=\tfrac12\), jadi \(Q\langle H\rangle=0\): \(U(1)_{\rm em}\) dibangkitkan \(Q\) tidak pecah. Bahasa "pecah spontan" di sini adalah singkatan; simetri gauge lokal tidak pecah (Elitzur), yang terjadi adalah pemilihan gauge dan perubahan spektrum: pada orde pohon \(m_W=gv/2\), \(m_Z=\sqrt{g^2+g'^2}\,v/2\).</p>
+<p><b>Struktur global</b>: data perturbatif hanya menentukan aljabar Lie. Grup gaugenya dapat berupa \(\tilde G/\Gamma\) dengan \(\Gamma\subseteq\mathbb Z_6\) yang bertindak trivial pada semua medan; pilihan \(\Gamma\) memengaruhi operator garis yang diizinkan, bukan fisika lokal (Tong 2017).</p>
+</div>
+</div>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="sy-lattice">
+<h3>Tafel 5.9a · Kisi gauge: tautan, plaket, loop Wilson, turunan kovarian</h3>
+<p class="cap">Kisi \(L\times L\) periodik dengan tautan \(U_{x,\mu}\) di \(U(1)\) (sudut) atau \(SU(2)\) (kuaternion satuan) dan medan materi \(\psi_x\) di representasi dasar. Warna tautan: sudut rotasinya; isian plaket: \(1-\mathrm{Re}\operatorname{tr}U_\square/N\). Transformasi gauge acak \(g_x\) diterapkan; panel kanan menunjukkan konfigurasi sesudahnya.</p>
+<div class="ctl"><span class="lbl">Grup</span><div class="seg" id="lt-g" role="group" aria-label="Grup gauge"></div><span class="lbl">Konfigurasi</span><div class="seg" id="lt-m" role="group" aria-label="Jenis konfigurasi"></div></div>
+<div class="params" id="lt-par"></div>
+<div class="dv2">
+<div class="cv c2"><canvas id="lt-cv" aria-label="Kisi sebelum dan sesudah transformasi gauge"></canvas><span class="cvlab" id="lt-lab"></span></div>
+<div class="ro" id="lt-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(U_{x,\mu}\mapsto g_xU_{x,\mu}g_{x+\hat\mu}^{-1}\), \(\psi_x\mapsto g_x\psi_x\); \(U_\square=U_{x,1}U_{x+\hat1,2}U_{x+\hat2,1}^{-1}U_{x,2}^{-1}\); \(S_W=\sum_\square(1-\mathrm{Re}\operatorname{tr}U_\square/N)\); \(D_\mu\psi_x=U_{x,\mu}\psi_{x+\hat\mu}-\psi_x\).</dd>
+<dt>Parameter</dt><dd>Grup, ukuran \(L\), konfigurasi (acak, gauge murni, halus), benih, besaran \(g_x\), ukuran loop Wilson.</dd>
+<dt>Hasil</dt><dd>Perubahan tautan, \(\operatorname{tr}U_\square\), \(U_\square\) sendiri (berubah untuk \(SU(2)\): kovarian, bukan invarian), aksi, loop Wilson, kovarian \(D\psi\) vs beda naif.</dd>
+<dt>Status</dt><dd><span class="st st-num">numerik</span> pada presisi mesin; identitas invariansi <span class="st st-inv">eksak</span> secara aljabar; warna <span class="st st-vis">demonstrasi visual</span>.</dd>
+<dt>Hubungan</dt><dd>Rantai \(U(1)\) di 5.5c; koneksi, kelengkungan, holonomi kontinu di <a href="diferensial.html#bundle">fase 3.6</a>; bilangan Chern dan kelas karakteristik di <a href="topologi.html#karakteristik">fase 4.8</a>.</dd>
+</dl>
+</figure>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="sy-sm">
+<h3>Tafel 5.9b · Model Standar: muatan, pembatalan anomali, diagram bobot</h3>
+<p class="cap">Tabel dibangun dari daftar medan satu generasi dengan bilangan rasional eksak. Hapus satu medan untuk melihat jumlah anomali menjadi tak nol. Kanvas: bobot \(SU(3)\) di bidang \((T_3,T_8)\) untuk \(\mathbf3\), \(\bar{\mathbf3}\), dan \(\mathbf3\otimes\bar{\mathbf3}=\mathbf8\oplus\mathbf1\), serta muatan doublet di bidang \((T_3,Y)\).</p>
+<div class="ctl"><label>Hapus medan <select id="sm-x" aria-label="Medan yang dihapus"></select></label><span class="lbl">Diagram</span><div class="seg" id="sm-w" role="group" aria-label="Diagram bobot"></div></div>
+<div class="scroll" id="sm-tab"></div>
+<div class="dv2">
+<div class="cv c2"><canvas id="sm-cv" aria-label="Diagram bobot"></canvas><span class="cvlab" id="sm-lab"></span></div>
+<div class="ro" id="sm-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(Q=T_3+Y\); anomali (semua Weyl kiri): \(\sum A(\mathbf r_3)\dim\mathbf r_2\), \(\sum Y\,\dim\mathbf r_2\) atas triplet, \(\sum Y\dim\mathbf r_3\) atas doublet, \(\sum Y^3\dim\), \(\sum Y\dim\); banyak doublet genap (anomali Witten).</dd>
+<dt>Parameter</dt><dd>Medan yang dihapus, diagram bobot.</dd>
+<dt>Hasil</dt><dd>Tabel muatan, lima jumlah anomali dan paritas doublet, bobot dan kelipatan.</dd>
+<dt>Status</dt><dd>Aritmetika <span class="st st-inv">eksak</span> (pecahan); bahwa partikel di alam mengisi tabel ini <span class="st st-phy">interpretasi fisika</span> berdasar data eksperimen (Particle Data Group).</dd>
+<dt>Hubungan</dt><dd>\(\mathfrak{su}(3)\) dan Gell-Mann di 5.2; hasil kali tensor di 5.3c; spinor Weyl di 5.4b; Noether dan muatan di 5.5.</dd>
+</dl>
+</figure>
+</div>
+</section>
