@@ -6,6 +6,15 @@ Status hasil di halaman topologi: **eksak** (aritmetika bilangan bulat, rasional
 
 Status hasil di halaman simetri (fase 5): **eksak** (pemeriksaan tuntas, pecahan), **numerik** (floating point, toleransi disebut), **demonstrasi visual**, **interpretasi fisika**, **teorema** (dikutip).
 
+## 5.8 Mekanika kuantum — 2026-12-05
+
+Ditambahkan
+- Mesin `src/sym/sy-qm.cjs`: qubit, evolusi uniter, pengukuran dan aturan Born, Robertson, dua qubit (Schmidt, konkurensi, entropi), CHSH.
+- Tafel 5.8a bola Bloch; 5.8b dua qubit. Catatan domain operator tak terbatas dan batas tafsiran simulasi.
+
+Validasi
+- `npm test`: 94 uji lulus. Uji asap Playwright pada kelima halaman (1280 dan 390 px, semua tombol mode diklik): tanpa galat konsol, tanpa luapan horizontal, tanpa widget gagal.
+
 ## 5.7 Relativitas khusus dan grup Lorentz — 2026-12-05
 
 Ditambahkan

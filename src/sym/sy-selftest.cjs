@@ -175,6 +175,24 @@ function run(SY) {
     tick(); const h = SY.hyperbolic(1.3); if (!close(SY.properTime(h.v, 0, 2), h.tau(2), 1e-10)) return 'τ';
   });
 
+  check('5.8', 'Qubit: normalisasi, |r| = 1, U(t) tertutup = deret dan uniter, Pauli Hermitian, aturan Born = (1 ± r·m)/2 dan jumlah 1, Robertson, U(2π/ω) = −I', tick => {
+    const R = SY.rng(14);
+    for (let k = 0; k < 20; k++) { tick(); const v = SY.qubit(Math.PI * R(), 2 * Math.PI * R()), r = SY.bloch(v), m = SY.measure(v, [R() - 0.5, R() - 0.5, R() - 0.5]), rb = SY.robertson(SY.sig[0], SY.sig[1], v);
+      if (Math.abs(SY.vnorm(v) - 1) > 1e-14 || Math.abs(Math.hypot(...r) - 1) > 1e-14 || Math.abs(m.plus + m.minus - 1) > 1e-14 || Math.abs(m.plus - m.formula[1]) > 1e-12 || rb.lhs < rb.rhs - 1e-12) return 'qubit'; }
+    tick(); const n = [0.3, -0.5, 0.8], U = SY.Uclosed(1.7, n, 0.9); if (SY.cdist(U, SY.Useries(SY.Ham(1.7, n), 0.9)) > 1e-13 || SY.unitRes(U) > 1e-14) return 'U(t)';
+    tick(); if (SY.sig.some(s => SY.hermRes(s) > 0)) return 'Pauli';
+    tick(); if (SY.cdist(SY.Uclosed(2, [1, 2, 3], Math.PI), SY.csc(SY.ceye(2), -1)) > 1e-14) return '2π';
+    tick(); const E = SY.eig2(SY.nsig([0.2, 0.7, -0.4])); for (const e of E) { const Av = SY.apply(SY.nsig([0.2, 0.7, -0.4]), e.vec); if (Av.some((z, i) => Math.hypot(z[0] - e.val * e.vec[i][0], z[1] - e.val * e.vec[i][1]) > 1e-13)) return 'eigen'; }
+  });
+  check('5.8', 'Aljabar Pauli: [σ_i,σ_j] = 2iε σ_k dan T = −iσ/2 membentuk 𝔰𝔲(2); tr[A,B] = 0 (jadi [x,p] = i mustahil berdimensi hingga); belitan Bell, keadaan produk, invariansi lokal, CHSH = 2√2', tick => {
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { tick(); const k = 3 - i - j; const want = i === j ? SY.csc(SY.sig[0], 0) : SY.csc(SY.sig[k], [0, 2 * SY.eps3(i, j, k)]); if (SY.cdist(SY.cbr(SY.sig[i], SY.sig[j]), want) > 1e-15) return 'Pauli ' + i + j; }
+    tick(); const R = SY.rng(2), A = SY.C([[R(), R(), R()], [R(), R(), R()], [R(), R(), R()]], [[R(), R(), R()], [R(), R(), R()], [R(), R(), R()]]), B = SY.cdag(A); if (Math.hypot(...SY.traceComm(A, SY.cmul(B, A))) > 1e-14) return 'tr';
+    tick(); const b = SY.twoQubit(SY.BELL['Ψ⁻']); if (!close(b.concurrence, 1, 1e-14) || !close(b.entropy, 1, 1e-12)) return 'Bell';
+    tick(); if (SY.twoQubit(SY.kronV(SY.qubit(0.3, 0), SY.qubit(2, 1))).concurrence > 1e-14) return 'produk';
+    tick(); const v = SY.vnormalize([[0.8, 0], [0, 0.1], [0.2, 0.3], [0.1, -0.4]]), U = SY.ckron(SY.Uclosed(1, [1, 0, 1], 0.7), SY.Uclosed(2, [0, 1, 1], 0.4)), w = SY.apply(U, v); if (SY.maxDiff([SY.twoQubit(v).schmidt], [SY.twoQubit(w).schmidt]) > 1e-12) return 'lokal';
+    tick(); const s2 = Math.SQRT1_2, S = SY.chsh(SY.BELL['Ψ⁻'], [1, 0, 0], [0, 1, 0], [s2, s2, 0], [-s2, s2, 0]); if (!close(Math.abs(S), 2 * Math.SQRT2, 1e-12)) return 'CHSH ' + S;
+  });
+
   return out;
 }
 const api = { run: run };

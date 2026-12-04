@@ -1,0 +1,59 @@
+<section class="band chap" id="kuantum" data-nav="5.8 Kuantum">
+<div class="wrap prose">
+<h2>5.8 Mekanika kuantum dan ruang Hilbert</h2>
+<p class="lead">Keadaan kuantum adalah sinar dalam ruang Hilbert, besaran teramati adalah operator swa-adjoin, dan simetri bertindak lewat operator uniter. Spin ½ adalah tempat teori representasi \(SU(2)\) (5.3, 5.4) menjadi fisika yang dapat diukur.</p>
+<div class="cols2">
+<div>
+<h3>Struktur matematis</h3>
+<ul>
+<li><b>Keadaan</b>: vektor satuan \(\psi\in\mathcal H\) modulo fase, \(\psi\sim e^{i\alpha}\psi\). Untuk dua tingkat, sinar-sinar membentuk bola Bloch \(\mathbb{CP}^1\cong S^2\): \(\psi=\cos\tfrac\theta2|0\rangle+e^{i\varphi}\sin\tfrac\theta2|1\rangle\).</li>
+<li><b>Teramati</b>: operator swa-adjoin \(A\); nilai yang mungkin adalah spektrumnya. <b>Aturan Born</b> (aksioma, bukan teorema dari dinamika): \(P(a)=\|P_a\psi\|^2\).</li>
+<li><b>Dinamika</b>: \(\psi(t)=U(t)\psi\), \(U(t)=e^{-iHt}\) (\(\hbar=1\)). Teorema Stone: grup uniter satu parameter yang kontinu kuat berkorespondensi dengan generator swa-adjoin, yang bisa tak terbatas.</li>
+<li><b>Simetri</b>: teorema Wigner, setiap simetri sinar diwujudkan oleh operator uniter atau anti-uniter, unik hingga fase. Karena itu representasi proyektif muncul alami, dan \(SO(3)\) bertindak pada spin ½ lewat \(SU(2)\).</li>
+<li><b>Sistem gabungan</b>: \(\mathcal H_A\otimes\mathcal H_B\). Keadaan yang bukan hasil kali disebut terkait (entangled); dekomposisi Schmidt \(\psi=\sum_k\sqrt{\lambda_k}\,a_k\otimes b_k\) memberi ukuran yang invarian di bawah uniter lokal.</li>
+</ul>
+</div>
+<div>
+<div class="box warn"><b>Domain operator</b><p>Semua yang dihitung di halaman ini berdimensi hingga, jadi setiap operator terbatas dan terdefinisi di seluruh ruang. Di dimensi tak hingga tidak demikian. \([x,p]=i\) tidak dapat dipenuhi oleh matriks berhingga (ambil trace: \(\operatorname{tr}[A,B]=0\neq i\,n\)) dan bahkan tidak oleh operator terbatas mana pun (Wintner 1947, Wielandt 1949). Jadi \(x\) dan \(p\) tak terbatas dan hanya terdefinisi pada subruang padat. Operator simetris belum tentu swa-adjoin: \(-i\,d/dx\) di \(L^2[0,1]\) dengan syarat \(\psi(0)=\psi(1)=0\) simetris tetapi tidak swa-adjoin, dan perluasan swa-adjoinnya bergantung pada syarat batas (fase \(\psi(1)=e^{i\beta}\psi(0)\)). Pilihan domain mengubah spektrum dan fisikanya.</p></div>
+<div class="box"><b>Simulasi dan tafsiran</b><p>Pengambilan sampel acak di bawah hanya memperlihatkan bahwa frekuensi relatif mendekati peluang Born. Ia tidak memodelkan proses pengukuran dan tidak mendukung tafsiran tertentu (Kopenhagen, banyak dunia, Bohm, dan lainnya memberi peluang yang sama). Nilai CHSH \(2\sqrt2\) adalah fakta matematis tentang operator di \(\mathbb C^2\otimes\mathbb C^2\); bahwa alam melanggar batas \(2\) adalah hasil eksperimen (misalnya Aspect dkk. 1982; Hensen dkk. 2015), bukan hasil laboratorium ini.</p></div>
+</div>
+</div>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="sy-bloch">
+<h3>Tafel 5.8a · Bola Bloch: presesi, pengukuran, aturan Born, ketidakpastian</h3>
+<p class="cap">Keadaan \(\psi(\theta,\varphi)\) berevolusi di bawah \(H=\tfrac\omega2\,\hat n\cdot\vec\sigma\). Vektor Bloch \(\vec r=\langle\vec\sigma\rangle\) berpresesi di sekitar \(\hat n\) (lingkaran biru). Sumbu ukur \(\hat m\) (merah) menentukan peluang \(P_\pm=\tfrac12(1\pm\vec r\cdot\hat m)\). Sampel acak berbenih memberi frekuensi.</p>
+<div class="params" id="bl-par"></div>
+<div class="dv2">
+<div class="cv drag c3"><canvas id="bl-cv" aria-label="Bola Bloch"></canvas><span class="cvlab" id="bl-lab"></span></div>
+<div class="ro" id="bl-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(U(t)=\cos\tfrac{\omega t}2\,I-i\sin\tfrac{\omega t}2\,\hat n\cdot\vec\sigma\); \([\sigma_i,\sigma_j]=2i\epsilon_{ijk}\sigma_k\); \(\sigma_A\sigma_B\ge\tfrac12|\langle[A,B]\rangle|\) (Robertson).</dd>
+<dt>Parameter</dt><dd>\(\theta,\varphi\) keadaan; arah medan \(\hat n\), \(\omega\), \(t\); sumbu ukur \(\hat m\); banyak sampel \(N\), benih.</dd>
+<dt>Hasil</dt><dd>\(\psi(t)\), \(\vec r(t)\), uniteritas, kesesuaian bentuk tertutup dan deret, \(U(2\pi/\omega)=-I\), peluang Born dua cara, frekuensi sampel, Robertson untuk \(\sigma_x,\sigma_y\), \(\operatorname{tr}[\sigma_x,\sigma_y]\).</dd>
+<dt>Status</dt><dd>Evolusi dan peluang <span class="st st-num">numerik</span>; aturan Born adalah aksioma; frekuensi sampel <span class="st st-vis">demonstrasi visual</span> statistik; kaitan dengan alat ukur nyata <span class="st st-phy">interpretasi fisika</span>.</dd>
+<dt>Hubungan</dt><dd>\(U=e^{-i\theta\hat n\cdot\vec\sigma/2}\) adalah unsur \(SU(2)\) yang sama dengan Tafel 5.4c; generator \(\sigma/2\) adalah representasi spin ½ dari \(\mathfrak{su}(2)\) (5.3c).</dd>
+</dl>
+</figure>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="sy-entangle">
+<h3>Tafel 5.8b · Dua qubit: Schmidt, keterkaitan, invariansi lokal, CHSH</h3>
+<p class="cap">Pilih keadaan dua qubit. Dekomposisi Schmidt dihitung dari SVD matriks koefisien \(C_{ij}\). Uniter lokal acak \(U_A\otimes U_B\) dapat diterapkan; koefisien Schmidt tidak boleh berubah. Kiri: korelasi \(E(a,b)=\langle(\hat a\cdot\vec\sigma)\otimes(\hat b\cdot\vec\sigma)\rangle\) terhadap sudut \(b\) (dengan \(a=0\)) di bidang xz. Kanan: nilai CHSH untuk keluarga pengaturan dengan sudut putar \(\delta\).</p>
+<div class="ctl"><span class="lbl">Keadaan</span><div class="seg" id="en-s" role="group" aria-label="Keadaan"></div></div>
+<div class="params" id="en-par"></div>
+<div class="dv2">
+<div class="cv c2"><canvas id="en-cv" aria-label="Korelasi dan CHSH"></canvas><span class="cvlab" id="en-lab"></span></div>
+<div class="ro" id="en-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(\rho_A=\operatorname{tr}_B|\psi\rangle\langle\psi|=CC^\dagger\); \(S=-\sum\lambda_k\log_2\lambda_k\); konkurensi \(2|\det C|\); \(\mathrm{CHSH}=E(a,b)-E(a,b')+E(a',b)+E(a',b')\).</dd>
+<dt>Parameter</dt><dd>Keadaan (hasil kali, Bell, parametrik \(\cos\alpha|00\rangle+\sin\alpha|11\rangle\)), parameter, sudut \(\delta\), benih uniter lokal.</dd>
+<dt>Hasil</dt><dd>Koefisien Schmidt, entropi, kemurnian, konkurensi, invariansi di bawah uniter lokal, CHSH dibanding \(2\) dan \(2\sqrt2\).</dd>
+<dt>Status</dt><dd><span class="st st-num">numerik</span>; batas \(2\) untuk model variabel tersembunyi lokal dan batas Tsirelson \(2\sqrt2\) <span class="st st-el">teorema</span>; pelanggaran di alam <span class="st st-phy">interpretasi fisika</span> yang bertumpu pada eksperimen.</dd>
+<dt>Hubungan</dt><dd>Hasil kali tensor representasi (5.3c): singlet \(\Psi^-\) adalah satu-satunya komponen \(J=0\) di \(\tfrac12\otimes\tfrac12\), sehingga invarian di bawah \(U\otimes U\).</dd>
+</dl>
+</figure>
+</div>
+</section>
