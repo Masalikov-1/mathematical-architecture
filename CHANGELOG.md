@@ -6,6 +6,15 @@ Status hasil di halaman topologi: **eksak** (aritmetika bilangan bulat, rasional
 
 Status hasil di halaman simetri (fase 5): **eksak** (pemeriksaan tuntas, pecahan), **numerik** (floating point, toleransi disebut), **demonstrasi visual**, **interpretasi fisika**, **teorema** (dikutip).
 
+## 5.6 Mekanika klasik dan geometri simplektik — 2026-12-05
+
+Ditambahkan
+- Tafel 5.6a integrator Hamilton (energi, cacat simplektik, Liouville, Kepler dan Runge–Lenz); 5.6b kurung Poisson, Jacobi, transformasi kanonik.
+- Teks peta momen dan reduksi Marsden–Weinstein; batas integrator numerik dinyatakan.
+
+Validasi
+- `npm test`: 90 uji lulus. Uji asap Playwright pada kelima halaman (1280 dan 390 px, semua tombol mode diklik): tanpa galat konsol, tanpa luapan horizontal, tanpa widget gagal.
+
 ## 5.5 Simetri dan Noether — 2026-12-05
 
 Ditambahkan

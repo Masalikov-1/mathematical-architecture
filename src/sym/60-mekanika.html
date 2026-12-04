@@ -1,0 +1,64 @@
+<section class="band chap" id="mekanika" data-nav="5.6 Mekanika">
+<div class="wrap prose">
+<h2>5.6 Mekanika klasik dan geometri simplektik</h2>
+<p class="lead">Dalam rumusan Hamilton, ruang fase membawa struktur simplektik \(\omega=\sum_i dq_i\wedge dp_i\), dan setiap fungsi \(H\) menentukan aliran yang mempertahankan \(\omega\). Simetri, besaran kekal, dan kurung Poisson menjadi tiga wajah dari satu struktur.</p>
+<div class="cols2">
+<div>
+<h3>Definisi</h3>
+<p><b>Persamaan Hamilton</b>: \(\dot q=\partial H/\partial p\), \(\dot p=-\partial H/\partial q\), atau \(\dot z=J\nabla H\) dengan \(J=\begin{pmatrix}0&amp;I\\-I&amp;0\end{pmatrix}\). <b>Medan vektor Hamilton</b> \(X_f\): \(\iota_{X_f}\omega=-df\) (konvensi tanda bervariasi antar buku).</p>
+<p><b>Kurung Poisson</b> \(\{f,g\}=\sum_i\frac{\partial f}{\partial q_i}\frac{\partial g}{\partial p_i}-\frac{\partial f}{\partial p_i}\frac{\partial g}{\partial q_i}\): bilinear, antisimetris, Jacobi, Leibniz; \(\dot f=\{f,H\}+\partial_tf\). Jadi \(f\) kekal ⇔ \(\{f,H\}=0\) (untuk \(f\) tanpa \(t\) eksplisit), dan hubungan itu simetris: \(H\) juga kekal sepanjang aliran \(f\). Inilah Noether versi Hamilton.</p>
+<p><b>Transformasi kanonik</b>: peta \(\Phi\) dengan \(D\Phi^{\top}JD\Phi=J\), setara \(\{Q_i,P_j\}=\delta_{ij}\). Aliran Hamilton pada waktu tetap adalah kanonik.</p>
+</div>
+<div>
+<h3>Teorema dan reduksi</h3>
+<ul>
+<li><b>Liouville</b>: aliran Hamilton mempertahankan volume fase \(\omega^n/n!\); di satu derajat kebebasan, luas.</li>
+<li><b>Darboux</b>: secara lokal setiap bentuk simplektik dapat ditulis \(\sum dq_i\wedge dp_i\).</li>
+<li><b>Peta momen</b> untuk aksi \(G\) yang mempertahankan \(\omega\): \(\mu:M\to\mathfrak g^*\) dengan \(d\langle\mu,\xi\rangle=-\iota_{X_\xi}\omega\). Untuk rotasi bidang \(\mu=L_z\).</li>
+<li><b>Reduksi Marsden–Weinstein</b>: bila \(G\) bertindak bebas dan sepatutnya pada \(\mu^{-1}(c)\), maka \(\mu^{-1}(c)/G_c\) adalah manifold simplektik berdimensi \(2n-2\dim G\) (untuk \(G\) abelian). Kepler dengan \(L\) tetap tereduksi ke satu derajat kebebasan radial dengan potensial efektif \(-1/r+L^2/2r^2\).</li>
+</ul>
+<div class="box warn"><b>Metode numerik</b><p>Integrator simplektik (Euler simplektik, Verlet, titik tengah implisit) menghasilkan peta yang simplektik; energi tidak kekal tepat tetapi berosilasi dalam pita sempit untuk waktu yang sangat panjang bila \(h\) kecil dan \(H\) analitik (analisis galat mundur). Metode implisit di sini diselesaikan dengan iterasi titik tetap; sifat simplektiknya hanya sebaik toleransi iterasi. Euler eksplisit dan RK4 tidak simplektik. Tidak ada metode di halaman ini yang mempertahankan energi dan struktur simplektik secara eksak sekaligus.</p></div>
+</div>
+</div>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="sy-ham">
+<h3>Tafel 5.6a · Integrator Hamilton: energi, cacat simplektik, Liouville, Kepler</h3>
+<p class="cap">Sistem satu derajat kebebasan: potret fase dengan kontur \(H\), lintasan numerik, dan cakram keadaan awal yang dibawa aliran numerik. Kepler: orbit di bidang dengan vektor Runge–Lenz \(\vec A=\vec p\times\vec L-\hat r\). Sisipan: \(H(t)-H(0)\).</p>
+<div class="ctl"><span class="lbl">Sistem</span><div class="seg" id="hm-s" role="group" aria-label="Sistem"></div></div>
+<div class="ctl"><span class="lbl">Metode</span><div class="seg" id="hm-m" role="group" aria-label="Metode integrasi"></div></div>
+<div class="params" id="hm-par"></div>
+<div class="dv2">
+<div class="cv c2"><canvas id="hm-cv" aria-label="Potret fase dan lintasan numerik"></canvas><span class="cvlab" id="hm-lab"></span></div>
+<div class="ro" id="hm-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>Euler simplektik \(p'=p-hH_q(q,p')\), \(q'=q+hH_p(q,p')\); Verlet (Störmer) dalam bentuk umum dengan tiga substep; titik tengah \(z'=z+hJ\nabla H(\tfrac{z+z'}2)\); cacat \(\|D\Phi^{\top}JD\Phi-J\|\) dengan Jacobian beda pusat.</dd>
+<dt>Parameter</dt><dd>Sistem (bandul, osilator, sumur ganda, Kepler), metode, \(h\), banyak langkah, keadaan awal.</dd>
+<dt>Hasil</dt><dd>Rentang galat energi, cacat simplektik peta satu langkah, konvergensi iterasi implisit, rasio luas cakram, untuk Kepler \(E\), \(L\), \(|\vec A|\) dan putaran \(\vec A\) (presesi numerik).</dd>
+<dt>Status</dt><dd><span class="st st-num">numerik</span> (cacat simplektik dari beda hingga, ~10⁻¹⁰ menandakan nol sampai galat beda hingga); Liouville <span class="st st-el">teorema</span>.</dd>
+<dt>Hubungan</dt><dd>\(Sp(2n,\mathbb R)\) dan \(\mathfrak{sp}\) di 5.2; bentuk diferensial \(\omega\) di <a href="diferensial.html#bentuk">fase 3.2</a>; \(\vec A\) dan \(\vec L\) membangkitkan \(\mathfrak{so}(4)\) untuk orbit terikat, sebab Kepler "terlalu" simetris.</dd>
+</dl>
+</figure>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="sy-poisson">
+<h3>Tafel 5.6b · Kurung Poisson, identitas Jacobi, transformasi kanonik</h3>
+<p class="cap">Tulis \(f\), \(g\), \(h\) dalam \(q,p\) (satu derajat kebebasan) atau \(x,y,p_x,p_y\). Kurung dihitung dari turunan eksak (bilangan hiper-dual), Jacobi dari Hessian eksak. Kanvas (1 derajat kebebasan): medan \(X_f\) dan kontur \(g\); \(\{g,f\}\) adalah laju perubahan \(g\) sepanjang aliran \(f\).</p>
+<div class="ctl"><span class="lbl">Contoh</span><div class="seg" id="pb-p" role="group" aria-label="Contoh"></div></div>
+<div class="ctl expr" id="pb-in"></div>
+<div class="params" id="pb-par"></div>
+<div class="dv2">
+<div class="cv c2"><canvas id="pb-cv" aria-label="Medan Hamilton dan kontur"></canvas><span class="cvlab" id="pb-lab"></span></div>
+<div class="ro" id="pb-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>Definisi di atas; \(\{Q,P\}=1\) ⇔ kanonik (satu derajat kebebasan); \(\{L_z,H\}=0\), \(\{A_i,H\}=0\) untuk Kepler.</dd>
+<dt>Parameter</dt><dd>Contoh atau ekspresi sendiri; titik evaluasi.</dd>
+<dt>Hasil</dt><dd>\(\{f,g\}\), antisimetri, Jacobi di titik itu dan pada 20 titik acak, cek kanonik.</dd>
+<dt>Status</dt><dd>Nilai di titik <span class="st st-num">numerik</span> dengan turunan eksak; identitas pada sampel bukan bukti simbolik.</dd>
+<dt>Hubungan</dt><dd>Kurung Poisson menjadikan fungsi ruang fase aljabar Lie (5.2); kuantisasi kanonik menggantinya dengan komutator \(-\tfrac i\hbar[\cdot,\cdot]\) (5.8), dengan isu domain operator yang tidak muncul di sini.</dd>
+</dl>
+</figure>
+</div>
+</section>

@@ -134,6 +134,31 @@ function run(SY) {
     tick(); if (!close(th.reduce((a, b) => a + b, 0), lo.th.reduce((a, b) => a + b, 0), 1e-12)) return 'holonomi';
   });
 
+  check('5.6', 'Integrator: cacat simplektik ‖DΦᵀJDΦ − J‖ < 1e−8 untuk Euler simplektik, Verlet, titik tengah; > 1e−4 untuk Euler eksplisit; energi Verlet terbatas, Euler tumbuh', tick => {
+    const H = SY.hamiltonian('p^2/2 - cos(q)', 1);
+    for (const m of ['seuler', 'verlet', 'midpoint']) { tick(); if (SY.symplecticDefect(H, [1.2, 0.4], 0.1, m) > 1e-8) return m; }
+    tick(); if (SY.symplecticDefect(H, [1.2, 0.4], 0.1, 'euler') < 1e-4) return 'Euler';
+    tick(); const v = SY.integrateH(H, [1.5, 0], 200, 0.1, 'verlet').map(p => p.H), e = SY.integrateH(H, [1.5, 0], 200, 0.1, 'euler').map(p => p.H);
+    if (Math.max.apply(null, v) - Math.min.apply(null, v) > 5e-3 || Math.max.apply(null, e) - Math.min.apply(null, e) < 1) return 'energi';
+    tick(); const O = SY.hamiltonian('p^2/2 + q^2/2', 1), t = SY.integrateH(O, [1, 0], 5, 0.001, 'midpoint'); if (Math.abs(t[t.length - 1].z[0] - Math.cos(5)) > 1e-6) return 'osilator';
+  });
+  check('5.6', 'Kurung Poisson: {q,p} = 1, antisimetri, identitas Jacobi (1 dan 2 derajat kebebasan, Hessian eksak); {L_z, H_Kepler} = 0; transformasi kanonik {Q,P} = 1', tick => {
+    const DG = SY.DG, P1 = SY.poissonSys(1), P2 = SY.poissonSys(2), v1 = s => DG.vfun([s], ['q', 'p']), v2 = s => DG.vfun([s], ['x', 'y', 'px', 'py']), R = SY.rng(6);
+    tick(); if (!close(SY.bracketAt(P1, v1('q'), v1('p'), [0.3, 0.1]), 1, 1e-15)) return '{q,p}';
+    for (let k = 0; k < 10; k++) { const z = [R(), R()], f = v1('q^2*p'), gg = v1('sin(q)+p^3'), h = v1('q*p+exp(q)'); tick(); if (Math.abs(SY.bracketAt(P1, f, gg, z) + SY.bracketAt(P1, gg, f, z)) > 1e-14 || Math.abs(SY.jacobiPoisson(P1, f, gg, h, z)) > 1e-12) return 'Jacobi 1'; }
+    for (let k = 0; k < 10; k++) { const z = [R(), R() - 0.5, R(), R()]; tick(); if (Math.abs(SY.jacobiPoisson(P2, v2('x*py-y*px'), v2('x^2*px+y'), v2('px*py+x*y^2'), z)) > 1e-12) return 'Jacobi 2'; }
+    tick(); if (Math.abs(SY.bracketAt(P2, v2('x*py-y*px'), v2(SY.KEPLER), [0.7, -0.4, 0.2, 0.9])) > 1e-14) return '{L,H}';
+    tick(); const a = 0.7; if (!close(SY.bracketAt(P1, v1('q*cos(' + a + ')+p*sin(' + a + ')'), v1('-q*sin(' + a + ')+p*cos(' + a + ')'), [0.4, -0.3]), 1, 1e-14) || !close(SY.bracketAt(P1, v1('2*q'), v1('p'), [0.4, -0.3]), 2, 1e-14)) return 'kanonik';
+  });
+  check('5.6', 'Liouville: luas lingkaran awal di bidang fase bandul dipertahankan Verlet dan titik tengah (galat diskretisasi poligon < 2·10⁻³), tidak oleh Euler eksplisit; Kepler: L kekal di Verlet, E terbatas', tick => {
+    const H = SY.hamiltonian('p^2/2 - cos(q)', 1), P0 = [...Array(400).keys()].map(k => [1 + 0.3 * Math.cos(2 * Math.PI * k / 400), 0.3 * Math.sin(2 * Math.PI * k / 400)]), A0 = SY.polyArea(P0);
+    const flow = (m, n) => P0.map(z => { let w = z; for (let i = 0; i < n; i++) w = SY.step(H, w, 0.1, m).z; return w; });
+    for (const m of ['verlet', 'midpoint']) { tick(); const r = SY.polyArea(flow(m, 30)) / A0 - 1; if (Math.abs(r) > 2e-3) return 'luas ' + m + ' ' + r; }
+    tick(); const E1 = SY.polyArea(flow('euler', 30)); if (Math.abs(E1 / A0 - 1) < 0.05) return 'Euler mempertahankan luas?';
+    tick(); const K = SY.hamiltonian(SY.KEPLER, 2), tr = SY.integrateH(K, [1, 0, 0, 1.2], 30, 0.01, 'verlet'), L = tr.map(p => SY.keplerInvariants(p.z).L), E = tr.map(p => p.H);
+    if (Math.max.apply(null, L) - Math.min.apply(null, L) > 1e-11 || Math.max.apply(null, E) - Math.min.apply(null, E) > 1e-3) return 'Kepler';
+  });
+
   return out;
 }
 const api = { run: run };
