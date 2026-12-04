@@ -1,0 +1,48 @@
+<!--LABCSS-->
+<style>
+.dv2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px 22px;align-items:start}
+@media(max-width:1020px){.dv2{grid-template-columns:minmax(0,1fr)}}
+.cv.c3{height:clamp(300px,46vw,470px)}
+.cv.c2{height:clamp(240px,34vw,360px)}
+.cv.c1{height:clamp(200px,26vw,280px)}
+table.kv{border-collapse:collapse;font-size:14px;margin:6px 0;width:100%}
+table.kv th{text-align:left;font-weight:400;color:var(--mut);padding:4px 10px 4px 0;vertical-align:top;white-space:nowrap;font-family:"IBM Plex Mono",monospace;font-size:13px}
+table.kv td{padding:4px 0;font-family:"IBM Plex Mono",monospace;font-size:13px;overflow-wrap:anywhere}
+@media(max-width:600px){table.kv th{white-space:normal}}
+.kbar{display:flex;align-items:center;gap:8px;font:12px "IBM Plex Mono",monospace;color:var(--mut);margin:4px 0}
+.kbar i{display:inline-block;width:120px;height:10px;border-radius:2px;background:linear-gradient(90deg,var(--blue),var(--panel),var(--red))}
+.box{border-left:3px solid var(--ink);padding:6px 0 6px 14px;margin:16px 0;max-width:78ch}
+.box.thm{border-color:var(--yel)}
+.box.warn{border-color:var(--red)}
+.box>b:first-child{display:block;font:13px "IBM Plex Mono",monospace;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+.expr{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:6px 0}
+.expr label{display:flex;align-items:center;gap:6px;font:14px "IBM Plex Mono",monospace;flex:1 1 220px}
+.expr input{flex:1;min-width:0;font:15px "IBM Plex Mono",monospace;padding:8px 6px;border:1px solid var(--rule);border-radius:3px;background:var(--bg);color:var(--ink)}
+.expr input:focus-visible{outline:2px solid var(--blue)}
+.small{font-size:14px;color:var(--mut)}
+.prose{max-width:78ch}
+.prose h3{margin-top:1.6em}
+.prose h4{margin:1.3em 0 .3em}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 32px}
+@media(max-width:860px){.cols2{grid-template-columns:minmax(0,1fr)}}
+.tafel.dv{max-width:none;margin-right:0}
+.inv-tab td.v small{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font:13px "IBM Plex Mono",monospace;color:var(--mut);margin:6px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend svg{flex:none}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.rng{grid-template-columns:minmax(4.5em,auto) minmax(90px,1fr) minmax(4.6em,auto)}
+</style>
+<header class="band top">
+<div class="wrap">
+<div>
+<h1>Differential Invariance &amp; Geometric Structures</h1>
+<p class="sub">Geometri diferensial, metrik, koneksi, kelengkungan, dan struktur geometris intrinsik. Bagian ketiga dari <a href="index.html">The Mathematical Architecture of Transformation, Geometry &amp; Invariance</a>, setelah <a href="lab.html">The Universal Invariance Laboratory</a>.</p>
+</div>
+<p class="q"><b>Prinsip</b>Geometri tidak hanya mempelajari transformasi objek dalam suatu ruang, tetapi juga struktur intrinsik ruang itu sendiri: bagaimana jarak, arah, kelengkungan, dan hubungan geometris didefinisikan serta dipertahankan.</p>
+</div>
+</header>
+<nav class="toc" aria-label="Bagian halaman">
+<a href="index.html">← Arsitektur</a><a href="lab.html">Lab invarian</a><!--NAV-->
+</nav>
+<main>

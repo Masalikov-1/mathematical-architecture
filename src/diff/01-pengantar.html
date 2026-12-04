@@ -1,0 +1,25 @@
+<section class="band chap" id="pengantar" data-nav="Pengantar">
+<div class="wrap prose">
+<h2>Dari grup transformasi ke struktur ruang</h2>
+<p class="lead">Fase 1 dan 2 bertanya: grup apa yang bertindak pada ruang, dan sifat apa yang bertahan di bawah tindakannya? Fase ini bertanya hal yang lebih dasar: struktur apa yang dimiliki ruang itu sendiri, titik demi titik, dan bagaimana struktur itu dinyatakan tanpa bergantung pada pilihan koordinat?</p>
+<p>Program Erlangen (Klein 1872) mengklasifikasi geometri lewat grup \(G\) yang bertindak transitif pada ruang homogen \(X\cong G/H\). Geometri Riemann (Riemann 1854) lahir dari arah lain: metrik boleh berubah dari titik ke titik, dan ruang Riemann yang umum tidak punya isometri tak trivial sama sekali. Ia bukan geometri Klein, dan bukan turunan Program Erlangen. Kedua tradisi bertemu dalam karya Élie Cartan: <em>geometri Cartan</em> memodelkan ruang pada \(G/H\) di setiap titik dan menyambungkan model-model itu dengan koneksi. Kelengkungan mengukur seberapa jauh ruang menyimpang dari model Klein yang datar (Sharpe 1997). Peta di <a href="#peta-dg">bagian 3.8</a> menandai perbedaan ini dengan jenis hubungan yang berbeda.</p>
+<div class="box"><b>Konvensi halaman ini</b>
+<ul>
+<li>Penjumlahan Einstein atas indeks yang muncul sekali di atas dan sekali di bawah. Indeks atas: komponen vektor \(X^i\); indeks bawah: komponen kovektor \(\alpha_i\).</li>
+<li>Koneksi: \(\nabla_{\partial_i}\partial_j=\Gamma^k_{ij}\,\partial_k\), indeks bawah pertama adalah arah turunan. Levi-Civita: \(\Gamma^k_{ij}=\tfrac12 g^{kl}(\partial_i g_{jl}+\partial_j g_{il}-\partial_l g_{ij})\).</li>
+<li>Kelengkungan: \(R(X,Y)Z=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z\), \(R(\partial_c,\partial_d)\partial_b=R^a{}_{bcd}\,\partial_a\), \(\mathrm{Ric}_{bd}=R^a{}_{bad}\), \(S=g^{bd}\mathrm{Ric}_{bd}\). Dengan konvensi ini bola satuan punya \(K=+1\).</li>
+<li>Signature Minkowski \((-,+)\): \(\eta=\mathrm{diag}(-1,1)\) di \(\mathbb R^{1,1}\).</li>
+<li>Bentuk diferensial: \(dx^{i_1}\wedge\cdots\wedge dx^{i_k}\) dengan \(i_1<\dots<i_k\); orientasi baku \(dx^1\wedge\cdots\wedge dx^n\).</li>
+</ul></div>
+<div class="box thm"><b>Teorema atau bukti numerik?</b>
+<p>Setiap eksperimen menghitung ulang kuantitasnya dengan presisi ganda. Angka yang cocok adalah <em>bukti numerik</em> bahwa perhitungan konsisten dengan teorema, bukan bukti teorema itu. Status di tabel memisahkan keduanya:</p>
+<ul>
+<li><span class="st st-inv">invarian</span> skalar yang dijamin teorema sama di kedua representasi, dan angkanya cocok dalam toleransi.</li>
+<li><span class="st st-el">kovarian</span> komponen berubah menurut hukum tensor; objek geometrisnya sama.</li>
+<li><span class="st st-num">bukan tensor</span> komponen berubah takhomogen (simbol Christoffel, potensial gauge).</li>
+<li><span class="st st-chg">berubah</span> kuantitas bergantung pada pilihan (koordinat titik, \(\det g\), metrik di bawah difeomorfisme non-isometrik).</li>
+<li><span class="st st-bad">gagal</span> sisa numerik melewati toleransi. Status ini seharusnya tidak pernah muncul; uji otomatis memeriksanya.</li>
+</ul>
+<p>Turunan dihitung eksak sampai pembulatan dengan bilangan <em>hyper-dual</em> \(a+b\varepsilon_1+c\varepsilon_2+d\varepsilon_1\varepsilon_2\) dengan \(\varepsilon_1^2=\varepsilon_2^2=0\) (Fike &amp; Alonso 2011), bukan dengan beda hingga. Beda hingga hanya dipakai di tempat yang disebutkan, dan toleransinya disesuaikan.</p></div>
+</div>
+</section>

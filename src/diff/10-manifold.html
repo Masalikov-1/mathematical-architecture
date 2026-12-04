@@ -1,0 +1,103 @@
+<section class="band chap" id="manifold" data-nav="3.1 Manifold">
+<div class="wrap prose">
+<h2>3.1 Manifold, chart, dan ruang singgung</h2>
+<p class="lead">Manifold adalah ruang yang di sekitar setiap titik tampak seperti \(\mathbb R^n\), tetapi secara keseluruhan bisa sangat berbeda dari \(\mathbb R^n\). Koordinat adalah alat lokal; objek geometris adalah yang tetap sama ketika alat itu diganti.</p>
+
+<h3>Ruang topologis</h3>
+<p><b>Definisi.</b> Topologi pada himpunan \(M\) adalah keluarga \(\mathcal T\) subhimpunan (himpunan buka) yang memuat \(\varnothing\) dan \(M\), tertutup terhadap gabungan sembarang dan irisan berhingga. Fungsi \(f\colon M\to N\) kontinu bila prapeta setiap himpunan buka adalah buka. Homeomorfisme adalah bijeksi kontinu dengan invers kontinu.</p>
+<p>Dua syarat tambahan menyingkirkan ruang patologis. <em>Hausdorff</em>: dua titik berbeda punya lingkungan buka yang saling asing. Contoh yang gagal: garis dengan dua titik asal, yaitu dua salinan \(\mathbb R\) yang direkatkan di semua titik kecuali 0. Setiap titik punya lingkungan homeomorfik dengan \(\mathbb R\), tetapi kedua titik asal tidak dapat dipisahkan, sehingga limit barisan tidak tunggal. <em>Terhitung kedua</em>: ada basis topologi yang terhitung. Syarat ini menjamin partisi satuan, alat untuk merekatkan objek lokal menjadi objek global (misalnya metrik Riemann pada manifold mana pun).</p>
+
+<h3>Chart, atlas, dan struktur mulus</h3>
+<p><b>Definisi.</b> Chart berdimensi \(n\) adalah pasangan \((U,x)\) dengan \(U\subset M\) buka dan \(x\colon U\to x(U)\subset\mathbb R^n\) homeomorfisme ke himpunan buka. Dua chart \((U_\alpha,x_\alpha)\), \((U_\beta,x_\beta)\) <em>kompatibel mulus</em> bila peta transisi</p>
+\[\tau_{\beta\alpha}=x_\beta\circ x_\alpha^{-1}\colon x_\alpha(U_\alpha\cap U_\beta)\to x_\beta(U_\alpha\cap U_\beta)\]
+<p>mulus (\(C^\infty\)) beserta inversnya. Atlas adalah keluarga chart yang saling kompatibel dan menutupi \(M\). <em>Manifold mulus</em> adalah ruang Hausdorff terhitung kedua dengan atlas maksimal. Kompatibilitas adalah syarat pada transisi, bukan pada chart sendiri: \(x\mapsto x^3\) adalah homeomorfisme \(\mathbb R\to\mathbb R\), tetapi transisinya dengan chart identitas, \(x\mapsto x^{1/3}\), tidak terdiferensialkan di 0. Atlas \(\{x^3\}\) mendefinisikan struktur mulus yang berbeda pada \(\mathbb R\), walau difeomorfik dengan struktur baku lewat \(x\mapsto x^{1/3}\).</p>
+<p>Manifold kompak berdimensi \(n\ge1\) tidak dapat ditutup satu chart: citra chart adalah himpunan buka tak kosong di \(\mathbb R^n\), yang tidak kompak, sedangkan citra homeomorfik dari ruang kompak pasti kompak. Lingkaran, bola, dan torus karena itu butuh atlas berisi lebih dari satu chart.</p>
+
+<div class="cols2">
+<p><b>Peta mulus.</b> \(F\colon M\to N\) mulus bila untuk setiap chart, \(y\circ F\circ x^{-1}\) mulus di \(\mathbb R^n\). Definisi ini tidak bergantung pada chart yang dipilih <em>karena</em> transisi mulus: inilah gunanya syarat kompatibilitas.</p>
+<p><b>Difeomorfisme.</b> Bijeksi mulus dengan invers mulus. \(x\mapsto x^3\) pada \(\mathbb R\) adalah homeomorfisme mulus tetapi bukan difeomorfisme: inversnya tidak mulus di 0. Difeomorfisme adalah "kesamaan" dalam kategori manifold mulus, seperti isometri dalam geometri metrik.</p>
+</div>
+
+<div class="scroll"><table class="stack">
+<thead><tr><th>Manifold</th><th>Dimensi</th><th>Atlas di halaman ini</th><th>Satu chart global?</th><th>Kompak</th><th>\(\chi\)</th><th>Kelengkungan intrinsik</th></tr></thead>
+<tbody>
+<tr><td>Garis \(\mathbb R\)</td><td>1</td><td>identitas; juga \(x\mapsto x^3\) (tidak kompatibel)</td><td>ya</td><td>tidak</td><td>1</td><td>tidak ada: setiap manifold Riemann berdimensi 1 isometrik lokal dengan \(\mathbb R\)</td></tr>
+<tr><td>Lingkaran \(S^1\)</td><td>1</td><td>dua chart sudut \(\theta\in(-\pi,\pi)\), \(\theta'\in(0,2\pi)\)</td><td>tidak (kompak)</td><td>ya</td><td>0</td><td>tidak ada (dimensi 1)</td></tr>
+<tr><td>Bola \(S^2\)</td><td>2</td><td>stereografis dari kutub utara dan selatan; juga \((\theta,\varphi)\) lokal</td><td>tidak (kompak)</td><td>ya</td><td>2</td><td>\(K=1\)</td></tr>
+<tr><td>Torus \(T^2\)</td><td>2</td><td>tiga chart sudut bergeser 0, \(\pi\), \(\pi/2\)</td><td>tidak (kompak)</td><td>ya</td><td>0</td><td>\(K=\cos\theta/(r(R+r\cos\theta))\), berganti tanda</td></tr>
+<tr><td>Silinder \(S^1\times\mathbb R\)</td><td>2</td><td>dua chart sudut \((\varphi,z)\)</td><td>ya, misalnya \((\varphi,z)\mapsto e^{z}(\cos\varphi,\sin\varphi)\) ke \(\mathbb R^2\setminus\{0\}\); sudut \(\varphi\) sendiri bukan koordinat global</td><td>tidak</td><td>0</td><td>\(K=0\)</td></tr>
+<tr><td>Paraboloid \(z=a(x^2+y^2)\)</td><td>2</td><td>chart graf \((x,y)\); chart polar \((\rho,\varphi)\)</td><td>ya, chart graf</td><td>tidak</td><td>1</td><td>\(K=4a^2/(1+4a^2\rho^2)^2>0\)</td></tr>
+<tr><td>Hiperboloid \(x^2+y^2-z^2=1\)</td><td>2</td><td>\((s,\varphi)\) dengan \(\varphi\) sudut</td><td>ya (homeomorfik dengan silinder)</td><td>tidak</td><td>0</td><td>\(K=-1/\cosh^2 2s<0\)</td></tr>
+</tbody></table></div>
+<p class="small">Bilangan Euler \(\chi\) adalah invarian topologis global; sumber: Lee (2013) bab 1–2 untuk definisi, Milnor (1965) untuk \(\chi\) lewat medan vektor (bagian 3.6).</p>
+
+<h3>Lokal sama, global berbeda</h3>
+<p>Setiap dua manifold berdimensi sama difeomorfik secara lokal: di sekitar titik mana pun keduanya tampak seperti bola buka di \(\mathbb R^n\). Struktur mulus lokal karena itu tidak membedakan bola dari bidang. Yang membedakan adalah sifat global (kompak, \(\chi\), keterorientasian, grup fundamental) dan struktur tambahan seperti metrik, yang membawa invarian lokal: kelengkungan. Eksperimen di bawah memperlihatkan keduanya. Setiap chart hanya melihat sepotong ruang; transisi menjahit potongan itu; dan titik yang hilang dari satu chart muncul di chart lain.</p>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="dv-atlas">
+<h3>Tafel 3.1a · Penjelajah atlas</h3>
+<p class="cap">Pilih manifold. Kanvas kiri memperlihatkan domain chart A (biru), chart B (merah), dan irisannya (kuning). Seret titik \(p\) di panel chart A atau B; keduanya selalu menunjuk titik yang sama di manifold. Seret kanvas kiri untuk memutar kamera.</p>
+<div class="ctl"><span class="lbl">Manifold</span><div class="seg" id="at-m" role="group" aria-label="Pilih manifold"></div></div>
+<div class="dv2">
+<div class="cv drag c3"><canvas id="at-cv" aria-label="Manifold dengan domain dua chart"></canvas><span class="cvlab">seret untuk memutar</span></div>
+<div>
+<div class="cv drag c1"><canvas id="at-a" aria-label="Panel koordinat chart A"></canvas><span class="cvlab" id="at-la">chart A</span></div>
+<div class="cv drag c1" style="margin-top:8px"><canvas id="at-b" aria-label="Panel koordinat chart B"></canvas><span class="cvlab" id="at-lb">chart B</span></div>
+</div>
+</div>
+<div class="ro" id="at-ro" aria-live="polite"></div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(\tau_{BA}=x_B\circ x_A^{-1}\) pada \(x_A(U_A\cap U_B)\); Jacobian \(\partial x_B^a/\partial x_A^i\) dihitung eksak dengan bilangan hyper-dual.</dd>
+<dt>Parameter</dt><dd>Manifold, posisi titik \(p\).</dd>
+<dt>Hasil</dt><dd>Koordinat \(p\) di setiap chart yang memuatnya, peta transisi, \(\det\) Jacobian, komponen irisan.</dd>
+<dt>Invarian</dt><dd>Titik \(p\) sendiri. Koordinatnya berubah; transisinya mulus dan dapat dibalik, sehingga "mulus di \(p\)" tidak bergantung chart.</dd>
+<dt>Hubungan</dt><dd>Fungsi transisi bundle singgung adalah Jacobian \(\tau_{BA}\) ini (3.6); orientasi ada bila semua \(\det\) dapat dibuat positif.</dd>
+</dl>
+</figure>
+</div>
+
+<div class="wrap prose">
+<h3>Ruang singgung \(T_pM\)</h3>
+<p><b>Definisi.</b> Vektor singgung di \(p\) adalah derivasi \(v\colon C^\infty(M)\to\mathbb R\): linear dan memenuhi \(v(fg)=f(p)\,v(g)+g(p)\,v(f)\). Himpunan derivasi di \(p\) adalah ruang vektor \(T_pM\). Definisi setara: kelas ekuivalensi kurva \(\gamma\) dengan \(\gamma(0)=p\), di mana dua kurva setara bila \((x\circ\gamma)'(0)\) sama di satu (dan karena itu setiap) chart. Dalam chart \((U,x)\), derivasi \(\partial_i|_p\colon f\mapsto\partial(f\circ x^{-1})/\partial x^i\) membentuk basis, jadi \(\dim T_pM=n\) dan \(v=v^i\,\partial_i|_p\) dengan \(v^i=v(x^i)\).</p>
+<p><b>Perubahan basis.</b> Untuk chart kedua \(x'\), aturan rantai memberi \(\partial_i=\dfrac{\partial x'^a}{\partial x^i}\partial'_a\). Karena \(v\) sama, \(v^i\partial_i=v'^a\partial'_a\), sehingga</p>
+\[v'^a=\frac{\partial x'^a}{\partial x^i}\,v^i\qquad\text{(kontravarian)}.\]
+
+<h3>Ruang kotangen \(T_p^*M\)</h3>
+<p><b>Definisi.</b> \(T_p^*M=(T_pM)^*\), ruang fungsional linear pada \(T_pM\). Diferensial \(df|_p(v)=v(f)\). Basis dual \(dx^i|_p\) memenuhi \(dx^i(\partial_j)=\delta^i_j\), dan \(df=\partial_if\,dx^i\). Dari \(dx'^a=\frac{\partial x'^a}{\partial x^i}dx^i\) dan \(\alpha_i\,dx^i=\alpha'_a\,dx'^a\):</p>
+\[\alpha'_a=\frac{\partial x^i}{\partial x'^a}\,\alpha_i\qquad\text{(kovarian)},\qquad \alpha'_a v'^a=\alpha_i\frac{\partial x^i}{\partial x'^a}\frac{\partial x'^a}{\partial x^j}v^j=\alpha_iv^i.\]
+<p>Komponen vektor berubah dengan Jacobian, komponen kovektor dengan invers-transposnya. Pasangan \(\alpha(v)\) adalah skalar. Tanpa metrik tidak ada cara kanonis untuk mengubah vektor menjadi kovektor: \(T_pM\) dan \(T_p^*M\) berdimensi sama tetapi isomorfisme antar keduanya butuh struktur tambahan. Metrik \(g\) memberikannya: \(v^\flat=g(v,\cdot)\), \(v_i=g_{ij}v^j\) (bagian 3.3).</p>
+<p>Gambar kovektor sebagai keluarga garis sejajar \(\{w:\alpha(w)=k\}\) di \(T_pM\), \(k\in\mathbb Z\). Nilai \(\alpha(v)\) adalah banyaknya garis yang ditembus panah \(v\) (dengan tanda): gambar ini berasal dari Misner, Thorne &amp; Wheeler (1973, bab 2).</p>
+
+<h3>Aktif dan pasif</h3>
+<p><em>Pasif</em>: titik dan vektor tetap; chart diganti; komponen berubah menurut aturan di atas. <em>Aktif</em>: difeomorfisme \(\psi\colon M\to M\) memindahkan titik ke \(\psi(p)\) dan mendorong vektor, \((\psi_*v)(f)=v(f\circ\psi)\), dalam chart \((\psi_*v)^a=\frac{\partial\psi^a}{\partial x^i}v^i\). Rumusnya serupa, tetapi pasif adalah dua deskripsi satu objek, sedangkan aktif adalah dua objek di dua titik. Pada eksperimen di bawah, rotasi terhadap sumbu \(z\) adalah difeomorfisme aktif (dan isometri) dari setiap permukaan putar.</p>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="dv-tangent">
+<h3>Tafel 3.1b · Ruang singgung dan kotangen</h3>
+<p class="cap">Seret titik \(p\) dan ujung panah \(X\) di panel chart. Bidang singgung digambar di \(p\): basis koordinat \(\partial_1,\partial_2\) (tinta), vektor \(X\) (biru), garis-garis \(\alpha=k\) (merah putus-putus). Ganti chart B untuk melihat komponen berubah sementara \(\alpha(X)\) tetap; geser \(\beta\) untuk rotasi aktif (merah).</p>
+<div class="ctl"><span class="lbl">Permukaan</span><div class="seg" id="tg-s" role="group" aria-label="Permukaan"></div></div>
+<div class="ctl"><span class="lbl">Chart B</span><div class="seg" id="tg-c" role="group" aria-label="Chart kedua"></div></div>
+<div class="params" id="tg-par"></div>
+<div class="dv2">
+<div class="cv drag c3"><canvas id="tg-cv" aria-label="Permukaan dengan bidang singgung, vektor, dan kovektor"></canvas><span class="cvlab">seret untuk memutar</span></div>
+<div class="cv drag c3"><canvas id="tg-ch" aria-label="Panel chart A: titik dan vektor dapat diseret"></canvas><span class="cvlab" id="tg-lab">chart A</span></div>
+</div>
+<div class="ro" id="tg-ro" aria-live="polite"></div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(X'^a=\frac{\partial x'^a}{\partial x^i}X^i\), \(\alpha'_a=\frac{\partial x^i}{\partial x'^a}\alpha_i\), \(\alpha(X)=\alpha_iX^i\), \(X_i=g_{ij}X^j\); aktif: \((\psi_*X)^a=\frac{\partial\psi^a}{\partial x^i}X^i\).</dd>
+<dt>Parameter</dt><dd>Permukaan, chart B, titik \(p\), komponen \(X^i\) dan \(\alpha_i\) di chart A, sudut rotasi aktif \(\beta\).</dd>
+<dt>Hasil</dt><dd>Komponen di dua chart, Jacobian, \(\alpha(X)\), \(g_{ij}\), \(X^\flat\), \(g(X,X)\), dan citra aktif.</dd>
+<dt>Invarian</dt><dd>\(\alpha(X)\) dan \(g(X,X)\) di bawah ganti chart; \(g(X,X)=g(\psi_*X,\psi_*X)\) karena rotasi adalah isometri.</dd>
+<dt>Hubungan</dt><dd>Panel tensor di <a href="lab.html#tensor-lab">lab fase 2</a> (aktif dan pasif untuk peta linear); mesin invariansi diferensial (3.7).</dd>
+</dl>
+</figure>
+</div>
+<div class="wrap prose">
+<h3>Medan vektor, kurung Lie, medan tensor</h3>
+<p>Medan vektor adalah pilihan mulus \(p\mapsto X_p\in T_pM\), yaitu seksi bundle singgung \(TM\) (3.6). Sebagai derivasi pada \(C^\infty(M)\), dua medan punya komutator \([X,Y]f=X(Yf)-Y(Xf)\), yang ternyata medan vektor lagi:</p>
+\[[X,Y]^k=X^i\partial_iY^k-Y^i\partial_iX^k.\]
+<p>Medan koordinat selalu komutatif, \([\partial_i,\partial_j]=0\), karena turunan parsial komutatif. Kebalikannya tidak berlaku: bingkai ortonormal pada bola \(e_\theta=\partial_\theta\), \(e_\varphi=\tfrac1{\sin\theta}\partial_\varphi\) memberi \([e_\theta,e_\varphi]=-\cot\theta\,e_\varphi\neq0\). Tidak ada chart yang medan koordinatnya ortonormal di bola; alasannya adalah kelengkungan, dan suku \(\nabla_{[X,Y]}\) di definisi \(R(X,Y)\) (3.5) ada justru karena \([X,Y]\) umumnya tidak nol.</p>
+<p><b>Medan tensor</b> bertipe \((r,s)\) memberi di setiap titik unsur \(T_pM^{\otimes r}\otimes T_p^*M^{\otimes s}\). Komponennya berubah dengan \(r\) faktor \(\partial x'/\partial x\) dan \(s\) faktor \(\partial x/\partial x'\). Inilah definisi operasional "tensorial": persamaan antara tensor yang berlaku di satu chart berlaku di semua chart, karena kedua ruas berubah dengan faktor yang sama.</p>
+</div>
+</section>

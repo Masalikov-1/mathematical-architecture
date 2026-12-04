@@ -1,4 +1,4 @@
-// Menyusun index.html dan lab.html dari src/: merender semua rumus dengan KaTeX dan menyisipkan CSS + font KaTeX.
+// Menyusun index.html, lab.html, dan diferensial.html dari src/: merender semua rumus dengan KaTeX dan menyisipkan CSS + font KaTeX.
 // Pemakaian: npm install && npm run build      (BUILD_ID opsional untuk penanda versi)
 import fs from 'fs';
 import path from 'path';
@@ -23,8 +23,8 @@ let css = read(path.join(KDIR, 'katex.min.css'));
 css = css.replace(/src:url\(([^)]+?\.woff2)\)\s*format\("woff2"\)[^;}]*/g, (m, u) =>
   'src:url(data:font/woff2;base64,' + fs.readFileSync(path.join(KDIR, u)).toString('base64') + ') format("woff2")');
 
-function page(htmlFiles, jsFiles, title) {
-  let html = htmlFiles.map(read).join('\n');
+function page(htmlFiles, jsFiles, title) { return pageFrom(htmlFiles.map(read).join('\n'), jsFiles, title); }
+function pageFrom(html, jsFiles, title) {
   html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="build" content="' + BUILD + '">');
   if (title) html = html.replace(/<title>[^<]*<\/title>/, '<title>' + title + '</title>');
   html = html.replace(/\\begin\{psmallmatrix\}/g, '\\left(\\begin{smallmatrix}').replace(/\\end\{psmallmatrix\}/g, '\\end{smallmatrix}\\right)');
@@ -42,5 +42,19 @@ const lab = page([path.join(SRC, '00-head.html')].concat(files(path.join(SRC, 'l
   'Laboratorium Invariansi Universal');
 fs.writeFileSync(path.join(ROOT, 'index.html'), index);
 fs.writeFileSync(path.join(ROOT, 'lab.html'), lab);
-console.log('build:', BUILD, '| rumus:', n, '| galat:', errs, '| index:', (index.length / 1024).toFixed(0), 'KB | lab:', (lab.length / 1024).toFixed(0), 'KB');
+let msg = 'build: ' + BUILD + ' | index: ' + (index.length / 1024).toFixed(0) + ' KB | lab: ' + (lab.length / 1024).toFixed(0) + ' KB';
+/* Fase 3: diferensial.html. Navigasi disusun dari <section … data-nav="…"> yang ada, jadi tiap subfase membangun halaman yang konsisten. */
+const DIFF = path.join(SRC, 'diff');
+if (fs.existsSync(DIFF)) {
+  const labCss = read(path.join(SRC, 'lab', '00-top.html')).match(/<style>[\s\S]*?<\/style>/)[0];
+  let body = files(DIFF, '.html').map(read).join('\n');
+  const nav = [];
+  body.replace(/<section[^>]*\bid="([^"]+)"[^>]*\bdata-nav="([^"]+)"/g, (m, id, lb) => { nav.push('<a href="#' + id + '">' + lb + '</a>'); return m; });
+  body = body.replace('<!--NAV-->', nav.join('')).replace('<!--LABCSS-->', labCss);
+  const dgjs = ['dg-core.cjs', 'dg-forms.cjs', 'dg-struct.cjs', 'dg-inv.cjs', 'dg-selftest.cjs'].map(f => path.join(DIFF, f)).filter(f => fs.existsSync(f));
+  const dpage = pageFrom(read(path.join(SRC, '00-head.html')) + '\n' + body, [core, path.join(SRC, 'js', '02-net.js')].concat(dgjs, files(path.join(DIFF, 'js'), '.js')), 'Invariansi Diferensial &amp; Struktur Geometris');
+  fs.writeFileSync(path.join(ROOT, 'diferensial.html'), dpage);
+  msg += ' | diferensial: ' + (dpage.length / 1024).toFixed(0) + ' KB';
+}
+console.log(msg + ' | rumus: ' + n + ' | galat: ' + errs);
 if (errs) process.exit(1);
