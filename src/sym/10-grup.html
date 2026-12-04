@@ -1,0 +1,97 @@
+<section class="band chap" id="grup" data-nav="5.1 Grup">
+<div class="wrap prose">
+<h2>5.1 Teori grup lanjut</h2>
+<p class="lead">Bab 1 dan 3 memperkenalkan grup sebagai transformasi. Di sini grup diperlakukan sebagai struktur abstrak yang dapat dibandingkan, dipecah, dan disusun: subgrup normal dan kuosien, aksi pada objek, kelas konjugasi, serta hasil kali langsung dan semilangsung.</p>
+<h3>Definisi</h3>
+<div class="cols2">
+<div>
+<p><b>Grup</b> \((G,\cdot)\): operasi biner tertutup, asosiatif, dengan identitas \(e\) dan invers. <b>Subgrup</b> \(H\le G\): tak kosong, tertutup terhadap hasil kali dan invers. <b>Normal</b> \(N\trianglelefteq G\): \(gNg^{-1}=N\) untuk semua \(g\), setara dengan koset kiri sama dengan koset kanan. Hanya untuk \(N\) normal operasi \((aN)(bN)=abN\) terdefinisi baik, dan \(G/N\) menjadi <b>grup kuosien</b>.</p>
+<p><b>Homomorfisme</b> \(\varphi(ab)=\varphi(a)\varphi(b)\); intinya selalu normal, dan teorema isomorfisme pertama memberi \(G/\ker\varphi\cong\operatorname{im}\varphi\). <b>Isomorfisme</b>: homomorfisme bijektif. Dua grup dengan statistik orde unsur yang sama belum tentu isomorfik; bukti isomorfisme adalah peta eksplisit.</p>
+<p><b>Kelas konjugasi</b> \(\{gxg^{-1}\}\), <b>sentralisator</b> \(C(x)=\{g:gx=xg\}\), <b>normalisator</b> \(N(H)=\{g:gHg^{-1}=H\}\), <b>pusat</b> \(Z(G)\). Persamaan kelas: \(|G|=|Z(G)|+\sum[G:C(x_i)]\) atas wakil kelas tak sentral.</p>
+</div>
+<div>
+<p><b>Aksi</b> \(G\times X\to X\) dengan \(e\cdot x=x\), \(g\cdot(h\cdot x)=(gh)\cdot x\). <b>Orbit</b> \(Gx\), <b>stabilizer</b> \(G_x\). Teorema orbit–stabilizer (grup hingga): \(|G|=|Gx|\,|G_x|\). Lemma Burnside: banyak orbit \(=\frac1{|G|}\sum_g|X^g|\).</p>
+<p><b>Hasil kali semilangsung</b> \(N\rtimes_\varphi H\) dengan \(\varphi:H\to\operatorname{Aut}(N)\): \((n,h)(n',h')=(n\,\varphi_h(n'),hh')\). Aksi trivial memberi hasil kali langsung. <b>Ekstensi</b> \(1\to N\to G\to Q\to1\) <em>terpecah</em> tepat bila ada komplemen \(K\) dengan \(N\cap K=\{e\}\), \(NK=G\); maka \(G\cong N\rtimes K\). \(Q_8\) adalah ekstensi \(\mathbb Z_4\) oleh \(\mathbb Z_2\) yang tidak terpecah.</p>
+<p><b>Terselesaikan</b>: deret turunan \(G\supseteq[G,G]\supseteq\cdots\) mencapai \(\{e\}\). <b>Sederhana</b>: tidak punya subgrup normal selain \(\{e\}\) dan \(G\). \(A_5\) adalah grup sederhana tak abelian terkecil, dan karena itu tidak terselesaikan (Galois: persamaan kuintik umum tidak terselesaikan dengan akar).</p>
+</div>
+</div>
+<div class="box warn"><b>Hingga versus tak hingga</b><p>Pada grup hingga, setiap aksioma dan setiap sifat di bawah diperiksa <em>tuntas</em> atas semua unsur, jadi hasilnya bukti. Untuk \(\mathbb Z\), \(\mathbb R\), \(GL(n,\mathbb R)\), \(SO(n)\), \(U(n)\), atau \(Sp(2n,\mathbb R)\) pemeriksaan pada sejumlah sampel hanya dapat <em>menyanggah</em> (dengan kontra-contoh), tidak membuktikan. Grup-grup kontinu itu dibahas lewat aljabar Lie di 5.2.</p></div>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="sy-group">
+<h3>Tafel 5.1a · Penjelajah grup: tabel Cayley, subgrup, koset, kuosien</h3>
+<p class="cap">Setiap sel tabel adalah \(g_i\cdot g_j\) (baris kali kolom), diwarnai menurut unsurnya. Pilih subgrup: warna berubah menjadi koset kiri \(gH\) atau kanan \(Hg\). Bila subgrup normal, tabel kuosien \(G/H\) dibangun dan jenis isomorfismenya dikenali dengan peta eksplisit.</p>
+<div class="ctl"><span class="lbl">Grup</span><div class="seg" id="gr-g" role="group" aria-label="Grup"></div></div>
+<div class="params" id="gr-par"></div>
+<div class="cx-tools"><label class="chk">Subgrup <select id="gr-h" aria-label="Subgrup"></select></label><div class="seg" id="gr-side" role="group" aria-label="Sisi koset"></div></div>
+<div class="dv2">
+<div class="cv c3"><canvas id="gr-cv" aria-label="Tabel Cayley"></canvas><span class="cvlab" id="gr-lab"></span></div>
+<div class="ro" id="gr-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(H\trianglelefteq G\iff gHg^{-1}=H\ \forall g\); \(|G|=|H|\,[G:H]\) (Lagrange); \(|G|=|Z|+\sum[G:C(x_i)]\).</dd>
+<dt>Parameter</dt><dd>Grup dari katalog (siklik, dihedral, simetrik, alternating, kuaternion, hasil kali, semilangsung, grup rotasi polihedron), subgrup, sisi koset.</dd>
+<dt>Hasil</dt><dd>Aksioma, orde unsur, pusat, kelas konjugasi, deret turunan, sederhana atau tidak, subgrup terpilih: indeks, normal, normalisator, koset, kuosien.</dd>
+<dt>Status</dt><dd><span class="st st-inv">eksak</span>: semua sifat diperiksa atas seluruh unsur (aksioma: |G|³ triple). Daftar subgrup dibangun dengan menambah pembangkit satu per satu sampai tertutup, untuk |G| ≤ 60.</dd>
+<dt>Hubungan</dt><dd>Grup transformasi fase 1; aksi pada objek (5.1c); tabel karakter memakai kelas konjugasi (5.3); \(\pi_1\) dan grup dek di fase 4 adalah contoh grup yang sama-sama dibandingkan lewat isomorfisme.</dd>
+</dl>
+</figure>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="sy-axioms">
+<h3>Tafel 5.1b · Uji aksioma: tuntas pada himpunan hingga, sampel pada himpunan tak hingga</h3>
+<p class="cap">Mode hingga: operasi \(a\ast b=f(a,b)\bmod n\) pada \(\{0,\dots,n-1\}\) diperiksa untuk semua pasangan dan triple. Mode tak hingga: operasi pada \(\mathbb R\), \(\mathbb R_{>0}\), \(\mathbb R\setminus\{0\}\), atau \(\mathbb Z\), dengan calon identitas dan rumus invers, diuji pada sampel acak berbenih.</p>
+<div class="ctl"><span class="lbl">Mode</span><div class="seg" id="ax-m" role="group" aria-label="Mode"></div></div>
+<div class="ctl"><span class="lbl">Contoh</span><div class="seg" id="ax-pre" role="group" aria-label="Contoh operasi"></div></div>
+<div class="expr" id="ax-in"></div>
+<div class="params" id="ax-par"></div>
+<div class="dv2">
+<div class="cv c2"><canvas id="ax-cv" aria-label="Tabel operasi atau sampel"></canvas><span class="cvlab" id="ax-lab"></span></div>
+<div class="ro" id="ax-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\((a\ast b)\ast c=a\ast(b\ast c)\); \(e\ast a=a\ast e=a\); \(a\ast a^{-1}=a^{-1}\ast a=e\).</dd>
+<dt>Parameter</dt><dd>Ekspresi \(f(a,b)\), \(n\) atau domain, calon \(e\) dan \(a^{-1}\), banyak sampel.</dd>
+<dt>Hasil</dt><dd>Saksi kegagalan pertama tiap aksioma, atau "lulus".</dd>
+<dt>Status</dt><dd>Hingga: <span class="st st-inv">eksak</span> (bukti tuntas). Tak hingga: kegagalan adalah sanggahan <span class="st st-inv">eksak</span>; kelulusan hanya <span class="st st-num">bukti numerik</span>, bukan bukti. Contoh \(a+b+ab\) di \(\mathbb R\) lulus pada sampel, padahal \(-1\) tidak punya invers.</dd>
+<dt>Hubungan</dt><dd>Aksioma yang sama dipakai di mesin fase 2 untuk grup matriks; operasi \(a+b+ab=(1+a)(1+b)-1\) adalah perkalian \(\mathbb R^\times\) yang digeser, grup tepat pada \(\mathbb R\setminus\{-1\}\).</dd>
+</dl>
+</figure>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="sy-action">
+<h3>Tafel 5.1c · Aksi grup pada objek geometris: orbit, stabilizer, Burnside</h3>
+<p class="cap">Pilih objek dan unsur grup. Titik kuning: titik terpilih; biru: orbitnya. Panah menunjukkan ke mana unsur terpilih memindahkan setiap titik. Lemma Burnside menghitung pewarnaan yang berbeda sampai simetri, dibandingkan dengan enumerasi langsung.</p>
+<div class="ctl"><span class="lbl">Objek</span><div class="seg" id="ac-o" role="group" aria-label="Objek"></div></div>
+<div class="cx-tools"><label class="chk">Unsur <select id="ac-g" aria-label="Unsur grup"></select></label><label class="chk">Titik <select id="ac-x" aria-label="Titik"></select></label></div>
+<div class="params" id="ac-par"></div>
+<div class="dv2">
+<div class="cv drag c3"><canvas id="ac-cv" aria-label="Objek dan aksi"></canvas><span class="cvlab" id="ac-lab"></span></div>
+<div class="ro" id="ac-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(|G|=|Gx|\,|G_x|\); \(\#\text{orbit pewarnaan}=\frac1{|G|}\sum_g k^{c(g)}\), \(c(g)\) = banyak siklus permutasi \(g\) pada titik.</dd>
+<dt>Parameter</dt><dd>Segi-\(n\) dengan \(D_n\), kubus dengan \(O\) (titik sudut, rusuk, muka), tetrahedron dengan \(T\) atau \(T_d\); unsur, titik, banyak warna \(k\).</dd>
+<dt>Hasil</dt><dd>Permutasi titik oleh unsur, orbit, stabilizer, pemeriksaan orbit–stabilizer, hitungan Burnside dan enumerasi.</dd>
+<dt>Status</dt><dd><span class="st st-inv">eksak</span>. Gambar adalah <span class="st st-vis">demonstrasi visual</span> dari permutasi yang dihitung dari matriks rotasi bulat.</dd>
+<dt>Hubungan</dt><dd>Orbit dan stabilizer di Bab 2 (ruang homogen \(G/H\)); aksi pada ruang vektor adalah representasi (5.3).</dd>
+</dl>
+</figure>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="sy-prod">
+<h3>Tafel 5.1d · Hasil kali langsung, semilangsung, dan isomorfisme</h3>
+<p class="cap">Bangun \(\mathbb Z_n\rtimes_r\mathbb Z_m\) dengan \(b\,a\,b^{-1}=a^r\). Mesin memeriksa syarat automorfisme, lalu membandingkan grup hasil dengan grup lain lewat invarian, dan mencari isomorfisme eksplisit (atau membuktikan tidak ada dengan pencarian tuntas).</p>
+<div class="params" id="pr-par"></div>
+<div class="cx-tools"><label class="chk">Bandingkan dengan <select id="pr-cmp" aria-label="Grup pembanding"></select></label></div>
+<div class="ro" id="pr-ro" aria-live="polite"></div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\((a^i b^j)(a^k b^l)=a^{i+r^jk}b^{j+l}\); syarat \(\gcd(r,n)=1\), \(r^m\equiv1\pmod n\).</dd>
+<dt>Parameter</dt><dd>\(n\), \(m\), \(r\); grup pembanding.</dd>
+<dt>Hasil</dt><dd>Invarian kedua grup, isomorfisme eksplisit atau bukti ketiadaannya, ekstensi \(1\to\langle a\rangle\to G\to G/\langle a\rangle\to1\) dan komplemennya.</dd>
+<dt>Status</dt><dd><span class="st st-inv">eksak</span>. Invarian yang berbeda membuktikan non-isomorfisme; invarian yang sama tidak, sehingga mesin selalu mencari peta eksplisit.</dd>
+<dt>Hubungan</dt><dd>Grup Poincaré \(\mathbb R^{1,3}\rtimes O(1,3)\) (5.7) dan grup Euklides \(\mathbb R^n\rtimes O(n)\) adalah hasil kali semilangsung yang sama polanya.</dd>
+</dl>
+</figure>
+</div>
+</section>

@@ -4,6 +4,20 @@ Perubahan penting proyek ini, per subfase, terbaru di atas. Fase 1–3 (halaman 
 
 Status hasil di halaman topologi: **eksak** (aritmetika bilangan bulat, rasional, ℤ₂), **numerik** (kuadratur atau ODE, toleransi disebut), **teorema** (dikutip dari teorema yang disebut).
 
+Status hasil di halaman simetri (fase 5): **eksak** (pemeriksaan tuntas, pecahan), **numerik** (floating point, toleransi disebut), **demonstrasi visual**, **interpretasi fisika**, **teorema** (dikutip).
+
+## 5.1 Teori grup lanjut — 2026-12-05
+
+Ditambahkan
+- Halaman baru `simetri.html` (Symmetry, Representation Theory & Mathematical Physics Laboratory), dibangun dari `src/sym/` oleh `build.mjs`.
+- Mesin `src/sym/sy-grp.cjs`: tabel Cayley, katalog grup, uji aksioma tuntas dan uji sampel untuk himpunan tak hingga, subgrup, koset, kuosien, kelas konjugasi, deret turunan, isomorfisme, aksi dan Burnside, hasil kali langsung dan semilangsung.
+- Tafel 5.1a–d: penjelajah grup, uji aksioma, aksi pada objek, hasil kali semilangsung.
+- Uji `tests/sy.test.mjs` dan rangkaian `src/sym/sy-selftest.cjs`.
+- Tautan ke `simetri.html` dari navigasi keempat halaman lain.
+
+Validasi
+- `npm test`: 73 uji lulus. Uji asap Playwright pada kelima halaman (1280 dan 390 px, semua tombol mode diklik): tanpa galat konsol, tanpa luapan horizontal, tanpa widget gagal.
+
 ## 4.10 Integrasi dan verifikasi — 2026-12-04
 
 Ditambahkan

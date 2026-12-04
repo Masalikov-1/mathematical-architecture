@@ -58,11 +58,13 @@ function subpage(dirName, outName, title, jsFiles) {
   fs.writeFileSync(path.join(ROOT, outName), pg);
   msg += ' | ' + outName.replace('.html', '') + ': ' + (pg.length / 1024).toFixed(0) + ' KB';
 }
-const DIFF = path.join(SRC, 'diff'), TOPO = path.join(SRC, 'topo'), NET = path.join(SRC, 'js', '02-net.js');
+const DIFF = path.join(SRC, 'diff'), TOPO = path.join(SRC, 'topo'), SYM = path.join(SRC, 'sym'), NET = path.join(SRC, 'js', '02-net.js');
 subpage('diff', 'diferensial.html', 'Invariansi Diferensial &amp; Struktur Geometris',
   [core, NET].concat(['dg-core.cjs', 'dg-forms.cjs', 'dg-struct.cjs', 'dg-inv.cjs', 'dg-selftest.cjs'].map(f => path.join(DIFF, f))));
 subpage('topo', 'topologi.html', 'Topologi Aljabar &amp; Geometri Global',
   [core, NET].concat(['dg-core.cjs', 'dg-forms.cjs', 'dg-struct.cjs'].map(f => path.join(DIFF, f)), [path.join(DIFF, 'js', '00-dcore.js')],
     ['tp-core.cjs', 'tp-geo.cjs', 'tp-inv.cjs', 'tp-selftest.cjs'].map(f => path.join(TOPO, f))));
+subpage('sym', 'simetri.html', 'Simetri, Teori Representasi &amp; Fisika Matematis',
+  [core, NET, path.join(DIFF, 'dg-core.cjs'), path.join(DIFF, 'js', '00-dcore.js')].concat(['sy-grp.cjs', 'sy-lie.cjs', 'sy-rep.cjs', 'sy-cliff.cjs', 'sy-mech.cjs', 'sy-rel.cjs', 'sy-qm.cjs', 'sy-gauge.cjs', 'sy-selftest.cjs'].map(f => path.join(SYM, f))));
 console.log(msg + ' | rumus: ' + n + ' | galat: ' + errs);
 if (errs) process.exit(1);

@@ -6,6 +6,7 @@ Penjelajahan interaktif berbahasa Indonesia: dari Program Erlangen Felix Klein (
 **Laboratorium (fase 2):** https://masalikov-1.github.io/mathematical-architecture/lab.html
 **Geometri diferensial (fase 3):** https://masalikov-1.github.io/mathematical-architecture/diferensial.html
 **Topologi aljabar dan geometri global (fase 4):** https://masalikov-1.github.io/mathematical-architecture/topologi.html
+**Simetri, representasi, dan fisika matematis (fase 5):** https://masalikov-1.github.io/mathematical-architecture/simetri.html
 
 ## Isi
 
@@ -73,13 +74,21 @@ Topologi aljabar dan geometri global, dibangun dalam sepuluh subfase (satu commi
 - **4.10 Integrasi:** validasi di peramban, referensi, sintesis 14.7, tautan antarhalaman.
 Mesinnya ada di `src/topo/tp-*.cjs` (murni, tanpa DOM): `tp-core` (topologi hingga, kompleks simplisial dan sel, bentuk normal Smith, homologi, kohomologi, cup, π₁, uji permukaan, kelas Wu), `tp-geo` (loop dan liputan, Gauss–Bonnet, medan Jacobi, Morse, Chern–Weil, de Rham), `tp-inv` (profil invarian dan perbandingan). Kesimpulan "homeomorfik" hanya diberikan lewat teorema klasifikasi permukaan kompak; invarian yang sama tanpa teorema dilaporkan sebagai "tidak dapat disimpulkan".
 
+## Fase 5: Symmetry, Representation Theory & Mathematical Physics Laboratory (`simetri.html`)
+
+Simetri, teori representasi, dan fisika matematis, dibangun dalam sepuluh subfase (satu commit per subfase). Setiap hasil diberi status: **eksak** (pemeriksaan tuntas atau aritmetika rasional), **numerik** (floating point, toleransi disebut), **demonstrasi visual**, **interpretasi fisika**, atau **teorema** (dikutip). Prinsip: ketelitian matematis dahulu, konsistensi struktural kedua, visualisasi ketiga, interpretasi fisika keempat.
+
+- **5.1 Teori grup lanjut:** katalog 14 entri grup hingga, dua di antaranya berparameter (siklik, dihedral, simetrik, alternating, Q₈, hasil kali, semilangsung, grup rotasi polihedron) dengan tabel Cayley penuh; aksioma diperiksa tuntas, subgrup, koset kiri/kanan, kuosien (ditolak untuk subgrup tak normal), kelas konjugasi dan persamaan kelas, deret turunan; uji aksioma untuk himpunan tak hingga yang hanya dapat menyanggah, tidak membuktikan; aksi pada segi-n, kubus, tetrahedron dengan orbit–stabilizer dan Burnside; hasil kali semilangsung dengan isomorfisme eksplisit atau bukti tidak isomorfik.
+
+Mesinnya ada di `src/sym/sy-*.cjs` (murni, tanpa DOM), berantai: `sy-grp` (grup hingga, aksi, kuosien, isomorfisme), `sy-lie` (matriks kompleks, exp, aljabar Lie, BCH), `sy-rep` (representasi, karakter, Clebsch–Gordan, Young, U_q(𝔰𝔩₂)), `sy-cliff` (Clifford, gamma, kuaternion, rotor), `sy-mech` (Lagrangian, Hamiltonian, integrator, Poisson), `sy-rel` (Lorentz, Poincaré, SL(2,ℂ)), `sy-qm` (qubit, Born, Schmidt, CHSH), `sy-gauge` (kisi gauge, Model Standar dengan pecahan eksak).
+
 ## Uji
 
 ```bash
-npm test           # uji mesin fase 2, geometri diferensial fase 3, dan topologi fase 4
+npm test           # uji mesin fase 2, geometri diferensial fase 3, topologi fase 4, dan simetri fase 5
 ```
 
-Rangkaian yang lebih ringan (`src/lab/selftest.cjs`, `src/diff/dg-selftest.cjs`, `src/topo/tp-selftest.cjs`) juga dapat dijalankan langsung di halaman, bagian *Validasi*.
+Rangkaian yang lebih ringan (`src/lab/selftest.cjs`, `src/diff/dg-selftest.cjs`, `src/topo/tp-selftest.cjs`, `src/sym/sy-selftest.cjs`) juga dapat dijalankan langsung di halaman, bagian *Validasi*.
 
 ## Struktur repo
 
@@ -88,12 +97,14 @@ index.html          halaman arsitektur (mandiri, tanpa server)
 lab.html            The Universal Invariance Laboratory (mandiri)
 diferensial.html    Differential Invariance & Geometric Structures (mandiri)
 topologi.html       Algebraic Topology & Global Geometry Laboratory (mandiri)
+simetri.html        Symmetry, Representation Theory & Mathematical Physics Laboratory (mandiri)
 src/                sumber halaman arsitektur: bagian HTML per bab dan js/ per visualisasi
 src/lab/            sumber laboratorium: engine.cjs, selftest.cjs, bagian HTML, js/
 src/diff/           sumber fase 3: dg-core/forms/struct/inv.cjs, dg-selftest.cjs, bagian HTML, js/
 src/topo/           sumber fase 4: tp-core/geo/inv.cjs, tp-selftest.cjs, bagian HTML, js/
+src/sym/            sumber fase 5: sy-grp/lie/rep/cliff/mech/rel/qm/gauge.cjs, sy-selftest.cjs, bagian HTML, js/
 tests/              uji node:test untuk mesin
-build.mjs           menyusun index.html, lab.html, diferensial.html, dan topologi.html, merender rumus dengan KaTeX
+build.mjs           menyusun index.html, lab.html, diferensial.html, topologi.html, dan simetri.html, merender rumus dengan KaTeX
 CHANGELOG.md        catatan perubahan per subfase
 package.json        dependensi build (KaTeX)
 .nojekyll           GitHub Pages menyajikan berkas apa adanya
@@ -103,7 +114,7 @@ package.json        dependensi build (KaTeX)
 
 ```bash
 npm install
-npm run build      # menulis ulang index.html, lab.html, diferensial.html, dan topologi.html
+npm run build      # menulis ulang index.html, lab.html, diferensial.html, topologi.html, dan simetri.html
 ```
 
 Rumus ditulis di `src/*.html` dengan `\( ... \)` untuk inline dan `\[ ... \]` untuk display. Build gagal bila ada rumus yang tidak bisa dirender.
