@@ -1,0 +1,117 @@
+<section class="band chap" id="bundle" data-nav="3.6 Bundle &amp; gauge">
+<div class="wrap prose">
+<h2>3.6 Fiber bundle dan geometri gauge</h2>
+<p class="lead">Bundle adalah ruang yang secara lokal berupa hasil kali \(U\times F\), tetapi direkatkan dengan pelintiran. Koneksi pada bundle menentukan transport sejajar; kelengkungannya adalah medan gauge.</p>
+<h3>Struktur umum \(\pi\colon E\to M\)</h3>
+<p><b>Definisi.</b> Fiber bundle dengan ruang total \(E\), ruang basis \(M\), fiber \(F\), dan grup struktur \(G\) yang bertindak pada \(F\) adalah peta mulus surjektif \(\pi\colon E\to M\) beserta tutupan \(\{U_\alpha\}\) dan <em>trivialisasi lokal</em> \(\phi_\alpha\colon\pi^{-1}(U_\alpha)\to U_\alpha\times F\) yang memenuhi \(\mathrm{pr}_1\circ\phi_\alpha=\pi\). Pada irisan, \(\phi_\alpha\circ\phi_\beta^{-1}(x,f)=(x,g_{\alpha\beta}(x)\cdot f)\) dengan <em>fungsi transisi</em> \(g_{\alpha\beta}\colon U_\alpha\cap U_\beta\to G\) yang memenuhi kosiklus</p>
+\[g_{\alpha\alpha}=1,\qquad g_{\alpha\beta}\,g_{\beta\gamma}=g_{\alpha\gamma}\ \text{ pada } U_\alpha\cap U_\beta\cap U_\gamma .\]
+<p>Sebaliknya, kosiklus apa pun menentukan bundle hingga isomorfisme: bundle adalah resep perekatan. <em>Seksi</em> \(s\colon M\to E\) dengan \(\pi\circ s=\mathrm{id}\) secara lokal adalah fungsi \(s_\alpha\colon U_\alpha\to F\) yang memenuhi \(s_\alpha=g_{\alpha\beta}s_\beta\).</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Bundle</th><th>Fiber</th><th>Grup struktur</th><th>Fungsi transisi</th><th>Seksi</th></tr></thead>
+<tbody>
+<tr><td>Bundle singgung \(TM\)</td><td>\(\mathbb R^n\)</td><td>\(\mathrm{GL}(n)\)</td><td>Jacobian \(\partial x_\alpha/\partial x_\beta\) transisi chart (3.1)</td><td>medan vektor</td></tr>
+<tr><td>Bundle kotangen \(T^*M\)</td><td>\(\mathbb R^n\)</td><td>\(\mathrm{GL}(n)\)</td><td>invers-transpos Jacobian</td><td>bentuk-1</td></tr>
+<tr><td>Bundle bingkai \(FM\)</td><td>\(\mathrm{GL}(n)\)</td><td>\(\mathrm{GL}(n)\), aksi kanan</td><td>Jacobian, bertindak di kiri</td><td>bingkai bergerak</td></tr>
+<tr><td>Bundle Möbius</td><td>\(\mathbb R\)</td><td>\(\mathbb Z_2=\{\pm1\}\)</td><td>\(+1\) dan \(-1\) pada dua komponen irisan</td><td>fungsi antiperiodik</td></tr>
+<tr><td>Bundle U(1) monopol atas \(S^2\)</td><td>\(\mathrm U(1)\)</td><td>\(\mathrm U(1)\)</td><td>\(e^{in\varphi}\) di ekuator</td><td>tidak ada global bila \(n\neq0\)</td></tr>
+</tbody></table></div>
+<p><b>Bundle utama</b> \(P\to M\) punya fiber \(G\) sendiri dan aksi kanan \(G\) yang bebas dan transitif pada fiber. Dari \(P\) dan representasi \(\rho\colon G\to\mathrm{GL}(V)\) dibangun <em>bundle terasosiasi</em> \(P\times_GV=(P\times V)/(p,v)\sim(pg,\rho(g)^{-1}v)\). Contoh utama: \(TM=FM\times_{\mathrm{GL}(n)}\mathbb R^n\). Dengan metrik, bingkai ortonormal membentuk bundle \(\mathrm O(n)\); dengan orientasi, \(\mathrm{SO}(n)\). Pengurangan grup struktur seperti ini adalah cara bundle mencatat struktur geometris, dan menghubungkan bagian ini dengan teori representasi fase 1.</p>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="dv-bundle">
+<h3>Tafel 3.6a · Silinder dan pita Möbius: lokal sama, global berbeda</h3>
+<p class="cap">Keduanya bundle garis atas lingkaran, sama-sama trivial di atas setiap busur. Bedanya hanya fungsi transisi pada komponen irisan bawah: \(+1\) atau \(-1\). Atur seksi lewat koefisien Fourier; titik merah adalah nol seksi.</p>
+<div class="ctl"><span class="lbl">Bundle</span><div class="seg" id="bd2-t" role="group" aria-label="Jenis bundle"><button class="btn" type="button" data-v="0" aria-pressed="false">silinder (trivial)</button><button class="btn" type="button" data-v="1" aria-pressed="true">Möbius</button></div></div>
+<div class="params" id="bd2-par"></div>
+<div class="dv2">
+<div class="cv drag c3"><canvas id="bd2-cv" aria-label="Pita dengan seksi dan nol-nolnya"></canvas><span class="cvlab">seret untuk memutar</span></div>
+<div class="ro" id="bd2-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(U_A=S^1\setminus\{\pi\}\), \(U_B=S^1\setminus\{0\}\); \(s_B=g_{BA}s_A\), \(g_{BA}=+1\) di setengah atas, \(\pm1\) di setengah bawah. Seksi Möbius: \(s(\theta)=\sum_k a_k\cos\tfrac{(2k+1)\theta}2+b_k\sin\tfrac{(2k+1)\theta}2\).</dd>
+<dt>Parameter</dt><dd>Jenis bundle, koefisien seksi.</dd>
+<dt>Hasil</dt><dd>Banyak nol seksi dan paritasnya.</dd>
+<dt>Invarian</dt><dd>Paritas banyak nol (untuk nol sederhana) adalah invarian topologis: selalu ganjil di Möbius, genap di silinder. Teorema nilai antara: \(s(2\pi)=-s(0)\) memaksa satu nol.</dd>
+<dt>Hubungan</dt><dd>Kelas Stiefel–Whitney pertama \(w_1\); orientasi (3.1) adalah pertanyaan apakah \(TM\) dapat diberi transisi berdeterminan positif.</dd>
+</dl>
+</figure>
+<figure class="tafel wide dv" id="dv-hopf">
+<h3>Tafel 3.6b · Medan vektor, indeks, dan Poincaré–Hopf</h3>
+<p class="cap">Medan vektor adalah seksi \(TM\). Pada bola, kombinasi medan apa pun punya nol, dan jumlah indeksnya selalu 2; pada torus selalu 0. Indeks dihitung sebagai bilangan lilitan medan pada lingkaran kecil di sekitar setiap nol.</p>
+<div class="ctl"><span class="lbl">Permukaan</span><div class="seg" id="hf-s" role="group" aria-label="Permukaan"><button class="btn" type="button" data-v="S2" aria-pressed="true">bola S²</button><button class="btn" type="button" data-v="T2" aria-pressed="false">torus T²</button></div></div>
+<div class="params" id="hf-par"></div>
+<div class="dv2">
+<div class="cv drag c3"><canvas id="hf-cv" aria-label="Medan vektor dengan nol dan indeksnya"></canvas><span class="cvlab">seret untuk memutar</span></div>
+<div class="ro" id="hf-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(\mathrm{ind}_p(V)=\frac1{2\pi}\oint_{|x-p|=r}d\arg V\); \(\sum_p\mathrm{ind}_p(V)=\chi(M)\).</dd>
+<dt>Parameter</dt><dd>Bobot medan dasar (bola: gradien tinggi, rotasi, dipol, gradien miring) atau medan torus.</dd>
+<dt>Hasil</dt><dd>Lokasi nol, indeks masing-masing, jumlahnya.</dd>
+<dt>Invarian</dt><dd>\(\sum\mathrm{ind}=\chi(M)\) tidak bergantung medan (Poincaré–Hopf; Milnor 1965). Lokasi dan banyak nol berubah; jumlahnya tidak.</dd>
+<dt>Hubungan</dt><dd>Gauss–Bonnet \(\int K\,dA=2\pi\chi\) (3.5); teorema bola berbulu; tidak ada metrik Lorentz pada \(S^2\) (3.3).</dd>
+</dl>
+</figure>
+</div>
+<div class="wrap prose">
+<h3>Koneksi utama dan medan gauge</h3>
+<p>Koneksi pada bundle utama adalah bentuk-1 \(\omega\) pada \(P\) bernilai di aljabar Lie \(\mathfrak g\). Seksi lokal \(s\colon U\to P\) menariknya balik menjadi <em>potensial gauge</em> \(A=s^*\omega\in\Omega^1(U,\mathfrak g)\). Pada bundle vektor terasosiasi ia memberi turunan kovarian \(D\psi=d\psi+A\psi\). Mengganti seksi lokal, \(s'=s\,g^{-1}\), adalah <em>transformasi gauge</em>; dengan \(\psi'=g\psi\):</p>
+\[A'=gAg^{-1}-(dg)g^{-1},\qquad F=dA+A\wedge A,\qquad F'=gFg^{-1}.\]
+<p><b>Derivasi \(F'\).</b> Dari \(D'\psi'=gD\psi\) diperoleh \(D'=gDg^{-1}\), dan \(F\) adalah \(D\circ D\) sebagai operator: \(D(D\psi)=(dA+A\wedge A)\psi\). Jadi \(F'=D'D'=gDDg^{-1}=gFg^{-1}\). Komponen \(F_{xy}=\partial_xA_y-\partial_yA_x+[A_x,A_y]\). Identitas Bianchi \(DF=dF+[A\wedge F]=0\) berlaku otomatis.</p>
+<div class="cols2">
+<div>
+<h4>Yang berubah, yang tetap</h4>
+<p>\(A\) berubah takhomogen (seperti \(\Gamma\)); \(F\) berubah secara adjoin, jadi <em>komponennya berubah</em> untuk grup non-abelian; untuk U(1) \(gFg^{-1}=F\), sehingga komponen \(F\) sendiri invarian. Yang invarian gauge: \(\operatorname{tr}F^2\), nilai eigen \(F\), jejak holonomi (loop Wilson) \(W(\gamma)=\operatorname{tr}P\exp(-\oint_\gamma A)\). Kesamaan angka tidak cukup sebagai definisi invariansi gauge: pernyataannya adalah bahwa struktur geometris (koneksi pada \(P\)) sama, dan setiap kuantitas yang dibangun darinya secara kovarian berubah menurut hukumnya.</p>
+</div>
+<div>
+<h4>Kamus Wu–Yang (1975)</h4>
+<ul>
+<li>potensial gauge ↔ koneksi</li>
+<li>kuat medan ↔ kelengkungan</li>
+<li>transformasi gauge ↔ ganti seksi lokal</li>
+<li>faktor fase ↔ holonomi / transport sejajar</li>
+<li>monopol Dirac ↔ bundle U(1) tak trivial atas \(S^2\)</li>
+<li>medan Yang–Mills ↔ koneksi SU(2)</li>
+</ul>
+<p>Fungsional Yang–Mills \(\mathrm{YM}(A)=\tfrac12\int_M|F|^2\,dV\) memberi persamaan \(D\star F=0\) (Yang &amp; Mills 1954). Dalam geometri Riemann, Levi-Civita adalah koneksi pada \(FM\): \(\Gamma\) memainkan peran \(A\), \(R^a{}_{bcd}\) adalah kelengkungan bernilai \(\mathfrak{so}(n)\) pada indeks \(a,b\).</p>
+</div>
+</div>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="dv-gauge">
+<h3>Tafel 3.6c · Laboratorium gauge: U(1) dan SU(2)</h3>
+<p class="cap">Panah: potensial (U(1): \(a\); SU(2): komponen \(\sigma_3\) dari \(A_x,A_y\)), biru sebelum dan merah putus-putus sesudah transformasi gauge. Latar: kuat medan (U(1): \(f\); SU(2): \(|f|\)). Seret titik \(p\); lingkaran kuning adalah loop Wilson. Geser \(s\) dari 0 untuk melihat komponen berubah sementara kuantitas invarian tetap.</p>
+<div class="ctl"><span class="lbl">Grup</span><div class="seg" id="gg-g" role="group" aria-label="Grup gauge"><button class="btn" type="button" data-v="u1" aria-pressed="true">U(1)</button><button class="btn" type="button" data-v="su2" aria-pressed="false">SU(2)</button></div></div>
+<div class="ctl"><span class="lbl">Potensial</span><div class="seg" id="gg-p" role="group" aria-label="Potensial"></div></div>
+<div class="ctl"><span class="lbl">Fungsi gauge</span><div class="seg" id="gg-q" role="group" aria-label="Fungsi gauge"></div></div>
+<div class="params" id="gg-par"></div>
+<div class="dv2">
+<div class="cv drag sq2"><canvas id="gg-cv" aria-label="Potensial gauge, kuat medan, dan loop"></canvas><span class="cvlab">seret titik p</span></div>
+<div class="ro" id="gg-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>U(1): \(a'=a-d\lambda\), \(f=\partial_xa_y-\partial_ya_x\). SU(2): \(A_\mu=i\,a_\mu\!\cdot\!\sigma\), \(A'=gAg^{-1}-(dg)g^{-1}\), \(g=\exp(i\lambda\cdot\sigma)\), \(F_{xy}=\partial_xA_y-\partial_yA_x+[A_x,A_y]\); holonomi lewat ekspansi Magnus orde 4.</dd>
+<dt>Parameter</dt><dd>Grup, potensial dan kekuatannya \(k\), fungsi gauge dan kekuatannya \(s\), titik \(p\), jari-jari loop.</dd>
+<dt>Hasil</dt><dd>Komponen \(A\), \(F\), holonomi \(U\) sebelum dan sesudah; \(\operatorname{tr}F^2\) dan \(W\).</dd>
+<dt>Invarian</dt><dd>\(F\) (U(1)); \(\operatorname{tr}F^2\), \(W(\gamma)\) (keduanya). Komponen \(F\) SU(2) dan matriks \(U\) hanya kovarian. Turunan \(dg\) dihitung dengan beda hingga orde 4, jadi toleransinya \(10^{-7}\).</dd>
+<dt>Hubungan</dt><dd>Aljabar Lie \(\mathfrak{su}(2)\) dan \(\mathrm{SU}(2)\cong\) kuaternion satuan (fase 1 bab 7, 9; <a href="lab.html#spinor-lab">lab spinor</a>); holonomi Riemann (3.5).</dd>
+</dl>
+</figure>
+<figure class="tafel wide dv" id="dv-mono">
+<h3>Tafel 3.6d · Monopol: bundle U(1) atas S² dan kuantisasi</h3>
+<p class="cap">Dua potensial lokal \(a_N=\tfrac n2(1-\cos\theta)\,d\varphi\) (belahan utara, biru) dan \(a_S=-\tfrac n2(1+\cos\theta)\,d\varphi\) (selatan, merah) memberi \(f\) yang sama. Di ekuator keduanya berbeda oleh transformasi gauge \(g=e^{in\varphi}\); panah kuning menggambar fasenya. Bila \(n\) tidak bulat, fasenya tidak kembali setelah satu putaran: kedua patch tidak dapat direkatkan.</p>
+<div class="params" id="mo-par"></div>
+<div class="dv2">
+<div class="cv drag c3"><canvas id="mo-cv" aria-label="Bola dengan dua patch dan fungsi transisi di ekuator"></canvas><span class="cvlab">seret untuk memutar</span></div>
+<div class="ro" id="mo-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(a_N-a_S=n\,d\varphi=-i\,g^{-1}dg\); \(\int_{S^2}f=\oint_{\text{ekuator}}(a_N-a_S)=2\pi n\); \(c_1=\tfrac1{2\pi}\int f=n\).</dd>
+<dt>Parameter</dt><dd>Muatan \(n\) (langkah setengah agar kasus tak bulat terlihat).</dd>
+<dt>Hasil</dt><dd>\(\int_{S^2}f\) dari dua belahan, \(\oint a_N\), \(\oint a_S\), bilangan Chern, uji bernilai tunggal.</dd>
+<dt>Invarian</dt><dd>\(c_1\in\mathbb Z\) adalah invarian topologis bundle: tidak berubah oleh transformasi gauge atau deformasi koneksi. Tidak ada satu potensial mulus di seluruh \(S^2\) bila \(n\neq0\).</dd>
+<dt>Hubungan</dt><dd>Kohomologi de Rham (3.2): \(f\) tertutup tetapi tidak eksak di \(S^2\); kuantisasi Dirac (1931) dalam bahasa Wu–Yang (1975).</dd>
+</dl>
+</figure>
+</div>
+</section>
