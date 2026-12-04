@@ -1,0 +1,63 @@
+<section class="band chap" id="global" data-nav="4.6 Geometri global">
+<div class="wrap prose">
+<h2>4.6 Geometri diferensial global</h2>
+<p class="lead">Kelengkungan adalah besaran lokal, topologi adalah sifat global. Teorema-teorema di bagian ini menyatakan bahwa keduanya tidak bebas: total kelengkungan dipaksa oleh \(\chi\), batas kelengkungan memaksa ukuran dan grup fundamental, dan bentuk global menentukan di mana geodesik berhenti meminimalkan.</p>
+<div class="cols2">
+<div>
+<h3>Gauss–Bonnet</h3>
+<p><b>Lokal.</b> Untuk segitiga geodesik \(T\) dengan sudut dalam \(\alpha_i\): \(\iint_TK\,dA=\alpha_1+\alpha_2+\alpha_3-\pi\).</p>
+<p><b>Global.</b> Untuk permukaan Riemann kompak \(M\) dengan batas mulus sepotong-sepotong, kelengkungan geodesik \(k_g\) dan sudut luar \(\varepsilon_j\) di titik sudut:
+\[\iint_MK\,dA+\oint_{\partial M}k_g\,ds+\sum_j\varepsilon_j=2\pi\,\chi(M).\]</p>
+<p><b>Yang invarian dan yang tidak.</b> Nilai \(K(p)\) bukan invarian topologis: ia berubah setiap kali permukaan dideformasi, dan sebagai besaran intrinsik ia invarian di bawah isometri (Theorema Egregium, 3.5), bukan di bawah homeomorfisme. Hanya integral totalnya yang topologis. Akibatnya: torus tidak punya metrik dengan \(K>0\) di mana-mana, bola tidak punya metrik dengan \(K\le0\) di mana-mana, dan setiap metrik pada \(\Sigma_g\), \(g\ge2\), punya titik dengan \(K\lt 0\).</p>
+<p><b>Poincaré–Hopf.</b> Medan vektor dengan nol terisolasi pada manifold kompak tanpa batas memenuhi \(\sum\operatorname{ind}=\chi(M)\); teorema bola berbulu (3.6) adalah kasus \(\chi(S^2)=2\neq0\).</p>
+</div>
+<div>
+<h3>Geodesik global</h3>
+<p><b>Hopf–Rinow.</b> Untuk manifold Riemann terhubung, setara: lengkap sebagai ruang metrik; setiap geodesik terdefinisi untuk semua waktu; himpunan tertutup terbatas kompak. Maka dua titik selalu dihubungkan geodesik peminimal.</p>
+<p><b>Medan Jacobi dan titik konjugat.</b> Variasi geodesik memenuhi \(J''+K\,J=0\) (dimensi 2). Titik \(\gamma(s_0)\) <em>konjugat</em> bila ada \(J\neq0\) dengan \(J(0)=J(s_0)=0\). Setelah titik konjugat pertama, geodesik tidak lagi meminimalkan panjang.</p>
+<p><b>Lokus potong</b> \(\mathrm{Cut}(p)\): titik tempat geodesik dari \(p\) berhenti meminimalkan. Penyebabnya dua: titik konjugat (kelengkungan) atau dua geodesik peminimal yang bertemu (topologi). Di torus datar tidak ada titik konjugat sama sekali, tetapi lokus potong tetap ada.</p>
+<p><b>Perbandingan.</b> Bonnet–Myers: \(\mathrm{Ric}\ge(n-1)k>0\) dan lengkap ⇒ diameter \(\le\pi/\sqrt k\), kompak, \(\pi_1\) berhingga. Cartan–Hadamard: lengkap dan \(K\le0\) ⇒ \(\exp_p\colon T_pM\to M\) adalah peta liput, jadi liputan universalnya \(\mathbb R^n\) dan \(\pi_n=0\) untuk \(n\ge2\). Synge: kompak, terorientasi, berdimensi genap, \(K>0\) ⇒ terhubung sederhana.</p>
+</div>
+</div>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="tp-gb">
+<h3>Tafel 4.6a · Gauss–Bonnet: kelengkungan lokal, jumlah global</h3>
+<p class="cap">Pilih permukaan dan deformasikan. Warna adalah \(K\) (biru negatif, merah positif); \(K\) dihitung dari turunan eksak sematan (\(\det\mathrm{II}/\det\mathrm I\)). Mode "dengan batas" memotong tudung \(\theta\le\theta_0\) (kurva kuning) dan menambah suku \(\oint k_g\,ds\).</p>
+<div class="ctl"><span class="lbl">Permukaan</span><div class="seg" id="gb-s" role="group" aria-label="Permukaan"></div></div>
+<div class="ctl" id="gb-bw"><span class="lbl">Batas</span><div class="seg" id="gb-b" role="group" aria-label="Batas"></div></div>
+<div class="params" id="gb-par"></div>
+<div class="kbar">K: <i></i> negatif · nol · positif</div>
+<div class="dv2">
+<div class="cv drag c3"><canvas id="gb-cv" aria-label="Permukaan berwarna kelengkungan"></canvas><span class="cvlab">seret untuk memutar</span></div>
+<div class="ro" id="gb-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(K=\dfrac{LN-M^2}{EG-F^2}\), \(dA=\sqrt{EG-F^2}\,du\,dv\); \(k_g=\langle c'',N\times c'\rangle/|c'|^3\); target \(2\pi\chi\).</dd>
+<dt>Parameter</dt><dd>Parameter bentuk (sumbu elipsoid, amplitudo gelombang, jari-jari torus), batas tudung \(\theta_0\).</dd>
+<dt>Hasil</dt><dd>\(\iint K\,dA\), \(\oint k_g\,ds\), jumlah, \(2\pi\chi\), selisih, luas, rentang \(K\).</dd>
+<dt>Invarian</dt><dd>Jumlah sama dengan \(2\pi\chi\) untuk setiap deformasi; \(K\) titik demi titik dan luas berubah. Integral <span class="st st-num">numerik</span> (Gauss–Legendre komposit 10×10 panel, 12 titik); rumus <span class="st st-el">teorema</span>.</dd>
+<dt>Hubungan</dt><dd>\(\chi\) dari 4.4; kelengkungan dari 3.5; \(\frac1{2\pi}\iint K\,dA\) adalah kelas Euler \(e(TM)\) dan, untuk permukaan, \(c_1\) dari 4.8.</dd>
+</dl>
+</figure>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="tp-global">
+<h3>Tafel 4.6b · Kipas geodesik, titik konjugat, lokus potong</h3>
+<p class="cap">Geodesik dari satu titik diintegrasi bersama medan Jacobi \(J''+KJ=0\), \(J(0)=0\), \(J'(0)=1\). Titik kuning: nol pertama \(J\) (titik konjugat). Pada torus datar, garis merah putus-putus adalah lokus potong dan lingkaran biru adalah bola geodesik berjari-jari \(r\).</p>
+<div class="ctl"><span class="lbl">Ruang</span><div class="seg" id="gl-s" role="group" aria-label="Ruang"></div></div>
+<div class="params" id="gl-par"></div>
+<div class="dv2">
+<div class="cv drag c3"><canvas id="gl-cv" aria-label="Kipas geodesik"></canvas><span class="cvlab" id="gl-lab"></span></div>
+<div class="ro" id="gl-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(\ddot x^k+\Gamma^k_{ij}\dot x^i\dot x^j=0\); \(J''+K(\gamma(s))J=0\). Bola: \(J=\sin s\). Hiperbolik: \(J=\sinh s\). Datar: \(J=s\).</dd>
+<dt>Parameter</dt><dd>Titik awal, panjang kipas \(T\), jari-jari bola geodesik \(r\) (torus datar).</dd>
+<dt>Hasil</dt><dd>Jarak ke titik konjugat pertama per arah, jarak ke antipoda, radius injektivitas, status minimal.</dd>
+<dt>Invarian</dt><dd>Titik konjugat adalah sifat metrik (isometri), bukan topologis. Lokus potong torus datar dan radius injektivitas \(\tfrac12\) <span class="st st-inv">eksak</span>; titik konjugat <span class="st st-num">numerik</span> (RK4, interpolasi nol).</dd>
+<dt>Hubungan</dt><dd>Geodesik dan Christoffel dari 3.4; \(\exp_p\) sebagai peta liput (Cartan–Hadamard) menghubungkan geometri dengan liputan universal 4.3.</dd>
+</dl>
+</figure>
+</div>
+</section>

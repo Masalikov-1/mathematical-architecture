@@ -88,6 +88,16 @@ function run(TP) {
     for (const [m, n] of [[1, 0], [0, 1], [2, -1], [3, 2]]) { tick(); const f = TP.torusForm(0.7, -1.3, 0.4), I = TP.lineIntegral(f, TP.torusLoop(m, n, 1, 2)); if (!close(I, 0.7 * m - 1.3 * n, 1e-8)) return '(' + m + ',' + n + ') ' + I; }
     for (let i = 0; i < 5; i++) { tick(); if (Math.abs(TP.curlForm(TP.torusForm(0.2, 0.5, 0.9), [0.13 * i + 0.05, 0.31 * i])) > 1e-6) return 'dω ≠ 0'; }
   }, 'geo');
+  check('4.6', 'Gauss–Bonnet: ∫K dA = 2πχ (bola, elipsoid, bola bergelombang, torus, torus bergelombang); tudung dengan suku batas ∮k_g', tick => {
+    for (const id in TP.GB) { tick(); const r = TP.gaussBonnet(id); if (r.diff > 1e-7 * Math.max(1, Math.abs(r.rhs))) return id + ' selisih ' + r.diff; }
+    for (const cap of [0.5, 1.3, 2.6]) { tick(); const r = TP.gaussBonnet('bola', null, cap); if (r.diff > 1e-9) return 'tudung ' + cap; }
+    tick(); if (TP.gaussBonnet('elipsoid', null, 1.1).diff > 1e-9) return 'tudung elipsoid';
+  });
+  check('4.6', 'Titik konjugat pertama di bola satuan pada s = π; torus datar: radius injektivitas ½', tick => {
+    const DG = root.DG || require('../diff/dg-core.cjs');
+    for (const v of [[0, 1], [0.6, 0.8 / Math.sin(1.2)], [1, 0]]) { tick(); const r = TP.jacobiRay(DG.CH.sph, [1.2, 0.3], v, 4, 900); if (!r.conj || Math.abs(r.conj.s - Math.PI) > 1e-5) return 'konjugat ' + (r.conj && r.conj.s); }
+    tick(); if (TP.flatTorusCut([0.3, 0.9]).inj !== 0.5) return 'inj';
+  });
   return out;
 }
 const api = { run: run };

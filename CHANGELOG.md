@@ -4,6 +4,16 @@ Perubahan penting proyek ini, per subfase, terbaru di atas. Fase 1–3 (halaman 
 
 Status hasil di halaman topologi: **eksak** (aritmetika bilangan bulat, rasional, ℤ₂), **numerik** (kuadratur atau ODE, toleransi disebut), **teorema** (dikutip dari teorema yang disebut).
 
+## 4.6 Geometri diferensial global — 2026-12-04
+
+Ditambahkan
+- Tafel 4.6a Gauss–Bonnet pada lima permukaan dengan deformasi, K berwarna dari turunan eksak sematan, tudung bertepi dengan ∮k_g.
+- Tafel 4.6b kipas geodesik dan medan Jacobi: bola (konjugat di s = π), torus sisi luar dan dalam, torus datar (lokus potong, radius injektivitas ½), cakram hiperbolik (tanpa konjugat).
+- Hopf–Rinow, Bonnet–Myers, Cartan–Hadamard, Synge, Poincaré–Hopf.
+
+Validasi
+- `npm test`: 63 uji lulus. Uji asap keempat halaman lulus.
+
 ## 4.5 Kohomologi dan de Rham — 2026-12-04
 
 Ditambahkan
