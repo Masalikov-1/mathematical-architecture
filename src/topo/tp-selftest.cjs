@@ -72,6 +72,22 @@ function run(TP) {
     tick(); if (TP.surfaceInfo(TP.cplx('S1')).surface || TP.surfaceInfo(TP.cplx('wedge')).surface) return 'bukan dimensi 2 murni';
     tick(); if (TP.surfaceInfo(TP.complex([[0, 1, 2], [0, 1, 3], [0, 1, 4]])).surface) return 'sisi di 3 segitiga';
   });
+  check('4.5', 'δ∘δ = 0, syarat kosiklus representatif, UCT: H^k ≅ ℤ^{b_k} ⊕ torsi(H_{k−1})', tick => {
+    for (const id of ids) { const C = TP.chain(TP.cplx(id)), h = TP.homology(C), co = TP.cohomology(C);
+      for (let k = 0; k < C.dims.length; k++) { tick(); if (co[k].rank !== h[k].betti || co[k].torsion.join() !== (k ? h[k - 1].torsion.join() : '')) return id + ' UCT k=' + k;
+        if (k + 1 < C.dims.length) for (const a of TP.reps(C, k, TP.FQ, true)) { const d = TP.coboundary(C, k, a); if (d.some(v => v)) return id + ' kosiklus k=' + k; } } }
+  });
+  check('4.5', 'Hasil kali cup: derajat p+q, a⌣b = −b⌣a ≠ 0 di T², nol di S¹∨S¹∨S², w⌣w ≠ 0 di ℝP² (ℤ₂)', tick => {
+    const K = TP.cplx('T2'), C = TP.chain(K), a = TP.reps(C, 1, TP.FQ, true), z = TP.reps(C, 2, TP.FQ, false), e = (x, y) => TP.pair(TP.cup(K, 1, x, 1, y), z[0]);
+    tick(); if (TP.cup(K, 1, a[0], 1, a[1]).length !== K.f[2]) return 'derajat';
+    tick(); if (!e(a[0], a[1]) || e(a[0], a[1]) !== -e(a[1], a[0]) || e(a[0], a[0]) || e(a[1], a[1])) return 'torus';
+    tick(); const W = TP.cplx('wedge'), Cw = TP.chain(W), aw = TP.reps(Cw, 1, TP.FQ, true), zw = TP.reps(Cw, 2, TP.FQ, false); if (aw.some(x => aw.some(y => TP.pair(TP.cup(W, 1, x, 1, y), zw[0])))) return 'wedge';
+    tick(); const R = TP.cplx('RP2'), Cr = TP.chain(R), ar = TP.reps(Cr, 1, TP.FZ2, true), zr = TP.reps(Cr, 2, TP.FZ2, false); if (TP.pair(TP.cup(R, 1, ar[0], 1, ar[0], 2), zr[0], 2) !== 1) return 'ℝP²';
+  });
+  check('4.5', 'de Rham di torus datar: periode ∮ω = ma + nb untuk loop goyang; bagian eksak tidak berkontribusi; dω = 0', tick => {
+    for (const [m, n] of [[1, 0], [0, 1], [2, -1], [3, 2]]) { tick(); const f = TP.torusForm(0.7, -1.3, 0.4), I = TP.lineIntegral(f, TP.torusLoop(m, n, 1, 2)); if (!close(I, 0.7 * m - 1.3 * n, 1e-8)) return '(' + m + ',' + n + ') ' + I; }
+    for (let i = 0; i < 5; i++) { tick(); if (Math.abs(TP.curlForm(TP.torusForm(0.2, 0.5, 0.9), [0.13 * i + 0.05, 0.31 * i])) > 1e-6) return 'dω ≠ 0'; }
+  }, 'geo');
   return out;
 }
 const api = { run: run };

@@ -4,6 +4,15 @@ Perubahan penting proyek ini, per subfase, terbaru di atas. Fase 1–3 (halaman 
 
 Status hasil di halaman topologi: **eksak** (aritmetika bilangan bulat, rasional, ℤ₂), **numerik** (kuadratur atau ODE, toleransi disebut), **teorema** (dikutip dari teorema yang disebut).
 
+## 4.5 Kohomologi dan de Rham — 2026-12-04
+
+Ditambahkan
+- Tafel 4.5a: H_k vs H^k lewat dua jalur SNF terpisah, prediksi koefisien universal, kokantai representatif, tabel cup (T², buket, ℝP² dan botol Klein atas ℤ₂).
+- Tafel 4.5b: a dθ + e d(xy) di ℝ²∖{0}, bentuk di torus dengan periode a·m + b·n, dan x dy yang tidak tertutup; integral numerik dibandingkan teorema.
+
+Validasi
+- `npm test`: 61 uji lulus. Uji asap keempat halaman lulus.
+
 ## 4.4 Homologi dan karakteristik Euler — 2026-12-04
 
 Ditambahkan

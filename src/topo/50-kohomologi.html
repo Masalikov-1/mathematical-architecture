@@ -1,0 +1,68 @@
+<section class="band chap" id="kohomologi" data-nav="4.5 Kohomologi">
+<div class="wrap prose">
+<h2>4.5 Kohomologi dan kohomologi de Rham</h2>
+<p class="lead">Kohomologi membaca ruang dari sisi fungsi: bukan siklus, tetapi aturan yang memberi bilangan pada siklus. Pergeseran sudut pandang ini memberi dua hal yang tidak dimiliki homologi: hasil kali (cup product) dan jembatan ke kalkulus bentuk diferensial.</p>
+<h3>Definisi</h3>
+<div class="cols2">
+<div>
+<p><b>Kokantai</b> \(C^k(K;R)=\operatorname{Hom}(C_k,R)\). <b>Kobatas</b> \((\delta\varphi)(\sigma)=\varphi(\partial\sigma)\), jadi matriks \(\delta^k\) adalah transpos \(\partial_{k+1}\) dan \(\delta\circ\delta=0\). <b>Kosiklus</b> \(\ker\delta\), <b>kobatas</b> \(\operatorname{im}\delta\), \(H^k=\ker\delta^k/\operatorname{im}\delta^{k-1}\).</p>
+<p><b>Koefisien universal.</b> \(H^k(X;\mathbb Z)\cong\operatorname{Hom}(H_k,\mathbb Z)\oplus\operatorname{Ext}(H_{k-1},\mathbb Z)\cong\mathbb Z^{b_k}\oplus T_{k-1}\), dengan \(T_{k-1}\) torsi \(H_{k-1}\). Jadi homologi dan kohomologi <em>tidak selalu sama</em>: torsi naik satu derajat. \(\mathbb{RP}^2\): \(H_1=\mathbb Z/2,\;H_2=0\), tetapi \(H^1=0,\;H^2=\mathbb Z/2\). Atas medan, \(H^k\cong(H_k)^*\) berdimensi sama.</p>
+</div>
+<div>
+<p><b>Cup product</b> (Alexander–Whitney, verteks berurut): \((\alpha\smile\beta)[v_0..v_{p+q}]=\alpha[v_0..v_p]\,\beta[v_p..v_{p+q}]\). Ia menurun ke \(H^p\times H^q\to H^{p+q}\), asosiatif, komutatif bertingkat \(\alpha\smile\beta=(-1)^{pq}\beta\smile\alpha\).</p>
+<p><b>Dualitas Poincaré.</b> Untuk manifold tertutup terorientasi berdimensi \(n\): \(H^k\cong H_{n-k}\), dan pasangan \((\alpha,\beta)\mapsto\langle\alpha\smile\beta,[M]\rangle\) tak merosot (atas \(\mathbb Z_2\) untuk manifold tak terorientasi).</p>
+<p><b>Gelanggang membedakan lebih banyak.</b> \(T^2\) dan \(S^1\vee S^1\vee S^2\) punya grup (ko)homologi yang sama, \(\mathbb Z,\mathbb Z^2,\mathbb Z\). Di \(T^2\), \(a\smile b\) membangkitkan \(H^2\); di buket semua hasil kali derajat 1 nol. Maka keduanya tidak ekuivalen homotopi, walaupun grupnya identik.</p>
+</div>
+</div>
+<h3>Bentuk diferensial dan teorema de Rham</h3>
+<div class="cols2">
+<div>
+<p>Pada manifold mulus \(M\), \(\Omega^k(M)\) adalah bentuk-\(k\) mulus dan \(d\colon\Omega^k\to\Omega^{k+1}\) turunan luar dari 3.2, dengan \(d\circ d=0\). Bentuk <b>tertutup</b>: \(d\omega=0\). Bentuk <b>eksak</b>: \(\omega=d\eta\). Setiap bentuk eksak tertutup; <em>kebalikannya tidak berlaku secara universal</em>. \(H^k_{dR}(M)=\{\text{tertutup}\}/\{\text{eksak}\}\) mengukur seberapa jauh kebalikan itu gagal.</p>
+<p><b>Lemma Poincaré.</b> Pada domain berbentuk bintang (misalnya bola buka di \(\mathbb R^n\)), setiap bentuk tertutup berderajat \(k\ge1\) eksak. Jadi kegagalan selalu global.</p>
+</div>
+<div>
+<p><b>Contoh baku.</b> Pada \(\mathbb R^2\setminus\{0\}\), \(d\theta=\dfrac{x\,dy-y\,dx}{x^2+y^2}\) tertutup, tetapi \(\oint_{S^1}d\theta=2\pi\neq0\), jadi tidak eksak (Stokes: integral bentuk eksak pada loop selalu 0). Notasi \(d\theta\) menyesatkan: \(\theta\) bukan fungsi global.</p>
+<p><b>Teorema de Rham.</b> \(H^k_{dR}(M)\cong H^k(M;\mathbb R)\) lewat integrasi pada rantai mulus. Akibatnya bentuk tertutup eksak tepat bila semua periodenya (integral pada siklus pembangkit \(H_k\)) nol. Di torus, \(H^1_{dR}(T^2)=\mathbb R\,dx\oplus\mathbb R\,dy\).</p>
+</div>
+</div>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="tp-cohom">
+<h3>Tafel 4.5a · Kohomologi, koefisien universal, dan cup product</h3>
+<p class="cap">Pilih ruang dan koefisien. Tabel membandingkan \(H_k\) dan \(H^k\), dihitung lewat dua jalur bentuk normal Smith yang terpisah (dari \(\partial\) dan dari \(\partial^{\!\top}\)), dengan prediksi koefisien universal. Kokantai representatif digambar merah. Tabel cup mengevaluasi \(\langle\alpha_i\smile\alpha_j,[z]\rangle\) pada siklus-2 pembangkit.</p>
+<div class="ctl"><span class="lbl">Ruang</span><div class="seg" id="ch-s" role="group" aria-label="Ruang"></div></div>
+<div class="ctl"><span class="lbl">Koefisien</span><div class="seg" id="ch-f" role="group" aria-label="Koefisien"></div></div>
+<div class="ctl"><span class="lbl">Kokantai</span><div class="seg" id="ch-g" role="group" aria-label="Kokantai yang digambar"></div></div>
+<div class="dv2">
+<div class="cv c3"><canvas id="ch-cv" aria-label="Kompleks dengan kokantai"></canvas><span class="cvlab" id="ch-lab"></span></div>
+<div class="ro" id="ch-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(\delta^k=\partial_{k+1}^{\!\top}\); UCT \(H^k\cong\mathbb Z^{b_k}\oplus T_{k-1}\); \(\langle\alpha\smile\beta,z\rangle=\sum_\sigma z_\sigma\,\alpha[v_0v_1]\,\beta[v_1v_2]\).</dd>
+<dt>Parameter</dt><dd>Kompleks katalog; koefisien \(\mathbb Q\) atau \(\mathbb Z_2\); kokantai yang digambar.</dd>
+<dt>Hasil</dt><dd>\(H_k(\mathbb Z)\), \(H^k(\mathbb Z)\), prediksi UCT, \(\delta\alpha=0\) untuk tiap representatif, matriks cup.</dd>
+<dt>Invarian</dt><dd>Gelanggang kohomologi adalah invarian homotopi. Semua angka <span class="st st-inv">eksak</span>. Kokantai representatif bergantung pilihan; kelasnya, dan matriks cup sampai perubahan basis, tidak.</dd>
+<dt>Hubungan</dt><dd>Matriks cup \(T^2\) adalah bentuk simplektik baku (dualitas Poincaré); \(w\smile w\neq0\) di \(\mathbb{RP}^2\) adalah kelas Stiefel–Whitney \(w_1^2=w_2\) (4.8).</dd>
+</dl>
+</figure>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="tp-derham">
+<h3>Tafel 4.5b · Tertutup, eksak, dan periode</h3>
+<p class="cap">Medan panah adalah \(\omega^\sharp\) (bentuk dibaca sebagai vektor lewat metrik Euklides). Loop biru dapat digeser. Integral dihitung dengan kuadratur; \(d\omega\) dengan beda pusat. Bandingkan dengan nilai yang diramalkan teorema.</p>
+<div class="ctl"><span class="lbl">Bentuk</span><div class="seg" id="dr-m" role="group" aria-label="Bentuk diferensial"></div></div>
+<div class="params" id="dr-par"></div>
+<div class="dv2">
+<div class="cv c3"><canvas id="dr-cv" aria-label="Medan bentuk dan loop"></canvas><span class="cvlab" id="dr-lab"></span></div>
+<div class="ro" id="dr-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>Bidang tertusuk: \(\omega=a\,d\theta+e\,d(xy)\), \(\oint_\gamma\omega=2\pi a\,w(\gamma,0)\). Torus: \(\omega=a\,dx+b\,dy+c\,d(\sin2\pi x\cos2\pi y)\), \(\oint_{(m,n)}\omega=am+bn\). Tak tertutup: \(\omega=x\,dy\), \(d\omega=dx\wedge dy\), \(\oint_{\partial D}\omega=\operatorname{luas}(D)\).</dd>
+<dt>Parameter</dt><dd>Koefisien bentuk; pusat dan jari-jari loop atau kelas \((m,n)\) dan goyangan.</dd>
+<dt>Hasil</dt><dd>\(\oint\omega\) numerik dan nilai teorema, \(\max|d\omega|\) pada grid, status tertutup atau eksak, kelas \([\omega]\).</dd>
+<dt>Invarian</dt><dd>Untuk \(\omega\) tertutup, \(\oint_\gamma\omega\) hanya bergantung kelas homologi \(\gamma\) (Stokes). Integral berstatus <span class="st st-num">numerik</span> (Gauss–Legendre, galat dilaporkan); rumus periode berstatus <span class="st st-el">teorema</span>.</dd>
+<dt>Hubungan</dt><dd>\(d\) dan Stokes dari 3.2; lilitan dari 4.2; periode \((a,b)\) adalah pasangan \(H^1_{dR}\times H_1\to\mathbb R\) yang menjadi pasangan kokantai–rantai di Tafel 4.5a.</dd>
+</dl>
+</figure>
+</div>
+</section>
