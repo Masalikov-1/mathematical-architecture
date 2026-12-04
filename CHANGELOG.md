@@ -6,6 +6,15 @@ Status hasil di halaman topologi: **eksak** (aritmetika bilangan bulat, rasional
 
 Status hasil di halaman simetri (fase 5): **eksak** (pemeriksaan tuntas, pecahan), **numerik** (floating point, toleransi disebut), **demonstrasi visual**, **interpretasi fisika**, **teorema** (dikutip).
 
+## 5.5 Simetri dan Noether — 2026-12-05
+
+Ditambahkan
+- Mesin `src/sym/sy-mech.cjs`: Lagrangian dengan Euler–Lagrange dari turunan hiper-dual, uji simetri, muatan Noether, Hamiltonian dan integrator, kurung Poisson, Kepler, minimum potensial, rantai gauge.
+- Tafel 5.5a laboratorium Noether; 5.5b pecah simetri; 5.5c gauge global vs lokal.
+
+Validasi
+- `npm test`: 87 uji lulus. Uji asap Playwright pada kelima halaman (1280 dan 390 px, semua tombol mode diklik): tanpa galat konsol, tanpa luapan horizontal, tanpa widget gagal.
+
 ## 5.4 Tensor, Clifford, spinor — 2026-12-05
 
 Ditambahkan

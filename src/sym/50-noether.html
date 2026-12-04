@@ -1,0 +1,78 @@
+<section class="band chap" id="noether" data-nav="5.5 Noether">
+<div class="wrap prose">
+<h2>5.5 Simetri dan teorema Noether</h2>
+<p class="lead">Simetri kontinu dari aksi memberi besaran kekal. Arah sebaliknya tidak otomatis, dan tidak semua "simetri" punya arti yang sama: simetri global mengubah keadaan fisis menjadi keadaan fisis lain, sedangkan simetri gauge lokal adalah kelebihan dalam cara menuliskan satu keadaan.</p>
+<div class="cols2">
+<div>
+<h3>Teorema pertama Noether (mekanika titik)</h3>
+<p>Aksi \(S=\int L(q,\dot q,t)\,dt\). Transformasi infinitesimal \(q\mapsto q+\epsilon\,\xi(q,t)\), \(t\mapsto t+\epsilon\,\tau\), adalah <b>simetri</b> bila \(\delta L=0\), dan <b>simetri kuasi</b> bila \(\delta L=\frac{d\Lambda}{dt}\). Maka sepanjang solusi persamaan Euler–Lagrange
+\[Q=\sum_i\frac{\partial L}{\partial\dot q_i}\xi_i-\Big(\sum_i\dot q_i\frac{\partial L}{\partial\dot q_i}-L\Big)\tau-\Lambda\]
+kekal. Contoh: translasi waktu \(\Rightarrow\) energi, translasi ruang \(\Rightarrow\) momentum, rotasi \(\Rightarrow\) momentum sudut.</p>
+<p><b>Syarat</b>: Lagrangian reguler (\(\det\partial^2L/\partial\dot q\partial\dot q\neq0\)), transformasi bergantung kontinu pada parameter, dan kekekalan hanya berlaku pada solusi (on-shell). Simetri diskret (paritas, pembalikan waktu) tidak memberi besaran kekal lewat teorema ini.</p>
+</div>
+<div>
+<h3>Pecahnya simetri dan simetri gauge</h3>
+<p><b>Pecah spontan</b>: persamaan simetris, keadaan dasar tidak. Untuk potensial \(V(\phi)=\frac\lambda4(|\phi|^2-v^2)^2\) dengan \(\phi\in\mathbb C\), minimumnya adalah lingkaran; memilih satu titik memecah \(U(1)\). Arah di sepanjang lingkaran tidak berbiaya (mode Goldstone, nilai eigen Hessian nol). Suku \(h\,\mathrm{Re}\,\phi\) memecah simetri secara eksplisit dan memberi mode itu massa kecil.</p>
+<p><b>Global vs lokal</b>: simetri global \(\psi\mapsto e^{i\alpha}\psi\) dengan \(\alpha\) konstan memberi muatan kekal. Menuntut invariansi untuk \(\alpha(x)\) yang bebas di tiap titik memaksa adanya medan koneksi \(A\) dengan \(A\mapsto A+d\alpha\) (atau \(e^{i\theta_x}\) pada tautan kisi). Transformasi lokal seperti ini tidak menghasilkan keadaan fisis baru: dua konfigurasi yang dihubungkannya menggambarkan hal yang sama. Yang teramati adalah besaran invarian gauge, seperti holonomi atau loop Wilson.</p>
+<div class="box warn"><b>Batas yang dijaga</b><p>Model di bawah berdimensi hingga. Dalam mekanika kuantum berdimensi hingga, keadaan dasar sistem simetris biasanya unik dan simetris; pecah spontan yang sebenarnya memerlukan volume tak hingga atau limit termodinamik. Simetri gauge lokal tidak dapat pecah spontan (teorema Elitzur); istilah "pecahnya simetri elektrolemah" merujuk pada mekanisme Higgs yang dibahas dengan hati-hati di 5.9. Gauge juga bukan perubahan koordinat ruang-waktu: ia bertindak pada serat internal di atas tiap titik.</p></div>
+</div>
+</div>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="sy-noether">
+<h3>Tafel 5.5a · Laboratorium Noether: simetri Lagrangian dan besaran kekal</h3>
+<p class="cap">Pilih Lagrangian (atau tulis sendiri dalam variabel <code>x, y, vx, vy, t</code>). Untuk tiap generator, laboratorium menghitung \(\delta L\) pada 200 titik sampel (turunan eksak lewat bilangan hiper-dual), lalu mengintegrasikan lintasan dengan RK4 dan mengukur penyimpangan muatan Noether. Kiri: lintasan. Kanan: \(\log_{10}|Q(t)-Q(0)|\).</p>
+<div class="ctl"><span class="lbl">Lagrangian</span><div class="seg" id="no-p" role="group" aria-label="Lagrangian contoh"></div></div>
+<div class="ctl expr"><label>L = <input id="no-L" spellcheck="false" autocomplete="off" aria-label="Lagrangian"></label><label>dimensi <select id="no-d" aria-label="Derajat kebebasan"><option value="1">1</option><option value="2" selected>2</option></select></label></div>
+<div class="params" id="no-par"></div>
+<div class="dv2">
+<div class="cv c2"><canvas id="no-cv" aria-label="Lintasan dan penyimpangan muatan"></canvas><span class="cvlab" id="no-lab"></span></div>
+<div class="ro" id="no-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(\frac{d}{dt}\frac{\partial L}{\partial\dot q}=\frac{\partial L}{\partial q}\); \(\delta L\) untuk \(\partial_t\), \(\partial_x\), \(\partial_y\), dan \(-y\partial_x+x\partial_y\) (diperpanjang ke kecepatan); \(E=\dot q\cdot p-L\), \(p=\partial L/\partial\dot q\), \(L_z=xp_y-yp_x\).</dd>
+<dt>Parameter</dt><dd>Lagrangian, keadaan awal, waktu \(T\), langkah \(h\).</dd>
+<dt>Hasil</dt><dd>Tabel simetri × kekekalan, muatan termodifikasi untuk simetri kuasi (medan magnet), pesan galat untuk Lagrangian singular.</dd>
+<dt>Status</dt><dd>Uji \(\delta L=0\) pada sampel adalah <span class="st st-num">bukti numerik</span>, bukan bukti simbolik; penyimpangan muatan berasal dari galat RK4 (<span class="st st-num">numerik</span>), yang tidak kekal secara eksak; teorema Noether <span class="st st-el">teorema</span>.</dd>
+<dt>Hubungan</dt><dd>Generator di sini adalah unsur aljabar Lie (5.2) dari grup Galilei; versi Hamiltonian lewat kurung Poisson (5.6b); simetri Lorentz memberi momentum-4 (5.7).</dd>
+</dl>
+</figure>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="sy-ssb">
+<h3>Tafel 5.5b · Pecahnya simetri: topi Meksiko, mode Goldstone, pemecah eksplisit</h3>
+<p class="cap">\(V(a,b)=\tfrac\lambda4(a^2+b^2-v^2)^2+h\,a\) untuk \(\phi=a+ib\). Minimum dicari dengan Newton pada gradien eksak; nilai eigen Hessian di minimum adalah kuadrat massa mode kecil. Panah biru: arah nilai eigen terkecil.</p>
+<div class="params" id="sb-par"></div>
+<div class="dv2">
+<div class="cv drag c3"><canvas id="sb-cv" aria-label="Permukaan potensial"></canvas><span class="cvlab" id="sb-lab"></span></div>
+<div class="ro" id="sb-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>Untuk \(h=0\): minimum \(|\phi|=v\), nilai eigen \(0\) dan \(2\lambda v^2\). Untuk \(h\) kecil: \(m_\theta^2\approx|h|/v\) (orde pertama).</dd>
+<dt>Parameter</dt><dd>\(\lambda\), \(v\), \(h\), titik awal pencarian (sudut).</dd>
+<dt>Hasil</dt><dd>Minimum, nilai potensial, nilai eigen, banyak mode tanpa massa, perbandingan dengan rumus orde pertama, apakah titik awal berbeda memberi minimum berbeda.</dd>
+<dt>Status</dt><dd><span class="st st-num">numerik</span>; tafsiran sebagai partikel tak bermassa <span class="st st-phy">interpretasi fisika</span> yang hanya sah dalam teori medan.</dd>
+<dt>Hubungan</dt><dd>Potensial Higgs dan \(SU(2)\times U(1)\to U(1)_{\rm em}\) di 5.9; gradien dan Hessian dari fase 3.</dd>
+</dl>
+</figure>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="sy-ring">
+<h3>Tafel 5.5c · Simetri global dan gauge lokal pada rantai melingkar</h3>
+<p class="cap">Rantai \(N\) situs dengan \(\psi_x\in\mathbb C\) (panah di tiap situs) dan tautan \(U_x=e^{i\theta_x}\) dari \(x\) ke \(x+1\) (busur berwarna). Energi naif \(\sum|\psi_{x+1}-\psi_x|^2\) dan energi kovarian \(\sum|e^{i\theta_x}\psi_{x+1}-\psi_x|^2\) dihitung sebelum dan sesudah transformasi.</p>
+<div class="ctl"><span class="lbl">Transformasi</span><div class="seg" id="rg-m" role="group" aria-label="Jenis transformasi"></div></div>
+<div class="params" id="rg-par"></div>
+<div class="dv2">
+<div class="cv c2"><canvas id="rg-cv" aria-label="Rantai dengan fase dan tautan"></canvas><span class="cvlab" id="rg-lab"></span></div>
+<div class="ro" id="rg-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(\psi_x\mapsto e^{i\alpha_x}\psi_x\), \(\theta_x\mapsto\theta_x+\alpha_x-\alpha_{x+1}\); holonomi \(\Phi=\sum_x\theta_x\bmod2\pi\).</dd>
+<dt>Parameter</dt><dd>Jenis \(\alpha\) (konstan, acak, halus), besaran, \(N\), benih.</dd>
+<dt>Hasil</dt><dd>Energi naif dan kovarian sebelum/sesudah, holonomi, beda konfigurasi (yang berubah walaupun fisikanya tidak).</dd>
+<dt>Status</dt><dd><span class="st st-num">numerik</span> pada presisi mesin; identitas yang diuji <span class="st st-inv">eksak</span> secara aljabar.</dd>
+<dt>Hubungan</dt><dd>Versi kisi dua dimensi dengan \(U(1)\) dan \(SU(2)\) di 5.9a; koneksi dan holonomi kontinu di <a href="diferensial.html#bundle">fase 3.6</a>.</dd>
+</dl>
+</figure>
+</div>
+</section>

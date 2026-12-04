@@ -114,6 +114,26 @@ function run(SY) {
   });
 
   const PRESETS = { bebas: ['(vx^2+vy^2)/2', 2, [1, 0, 0.3, 0.5], 'E px py Lz'], sentral: ['(vx^2+vy^2)/2 + 1/sqrt(x^2+y^2)', 2, [1, 0, 0, 1.1], 'E Lz'], grav: ['(vx^2+vy^2)/2 - y', 2, [0, 0, 1, 2], 'E px'], aniso: ['(vx^2+vy^2)/2 - (x^2+4*y^2)/2', 2, [1, 0.5, 0, 0.3], 'E'], magnet: ['(vx^2+vy^2)/2 + (x*vy - y*vx)/2', 2, [1, 0, 0, 1], 'E Lz'] };
+  check('5.5', 'Noether: δL = 0 terdeteksi tepat untuk generator yang diharapkan (5 Lagrangian); muatannya kekal (drift < 1e−8), yang lain tidak (> 1e−3)', tick => {
+    for (const k in PRESETS) { const [src, nd, s0, want] = PRESETS[k], S = SY.lagrangian(src, nd), tr = SY.integrateL(S, s0, 8, 0.005);
+      for (const gk of ['E', 'px', 'py', 'Lz']) { tick(); const sym = SY.symmetryTest(S, gk).sym, c = tr.map(p => p.c[gk]), dr = Math.max.apply(null, c) - Math.min.apply(null, c);
+        if (sym !== want.split(' ').includes(gk)) return k + ' ' + gk + ' simetri'; if (sym && dr > 1e-8) return k + ' ' + gk + ' drift ' + dr; if (!sym && dr < 1e-3) return k + ' ' + gk + ' kebetulan kekal'; } }
+  });
+  check('5.5', 'Euler–Lagrange dari hyper-dual: osilator x(t) = cos t; Lagrangian singular ditolak; topi Meksiko: satu nilai eigen nol (Goldstone), suku pemecah h memberinya massa', tick => {
+    tick(); const S = SY.lagrangian('vx^2/2 - x^2/2', 1), tr = SY.integrateL(S, [1, 0], 6, 0.01); if (Math.abs(tr[tr.length - 1].s[0] - Math.cos(6)) > 1e-8) return 'osilator';
+    tick(); let threw = false; try { SY.lagrangian('x*vx', 1).rhs(0, [0.3, 0.2]); } catch (e) { threw = true; } if (!threw) return 'singular';
+    tick(); const r = SY.potentialMin('0.5*(a^2+b^2-1)^2', [0.8, 0.5]); if (Math.abs(r.eig[0]) > 1e-10 || !close(r.eig[1], 4, 1e-10) || !close(Math.hypot(r.z[0], r.z[1]), 1, 1e-12)) return 'Goldstone';
+    tick(); const r2 = SY.potentialMin('0.5*(a^2+b^2-1)^2 + 0.05*a', [0.3, 0.6]); if (r2.eig[0] < 1e-3) return 'pemecah';
+  });
+  check('5.5', 'Gauge lokal pada rantai: energi naif invarian global tetapi tidak lokal; energi kovarian invarian lokal; holonomi Σθ invarian', tick => {
+    const R = SY.rng(3), N = 8, psi = [...Array(N)].map(() => [R() - 0.5, R() - 0.5]), th = [...Array(N)].map(() => R());
+    tick(); const gl = SY.ringGauge(psi, null, new Array(N).fill(1.3)); if (!close(SY.ringEnergy(psi), SY.ringEnergy(gl.psi), 1e-12)) return 'global';
+    const al = [...Array(N)].map(() => 6 * R()), lo = SY.ringGauge(psi, th, al);
+    tick(); if (close(SY.ringEnergy(psi), SY.ringEnergy(lo.psi), 1e-3)) return 'naif lokal';
+    tick(); if (!close(SY.ringEnergy(psi, th), SY.ringEnergy(lo.psi, lo.th), 1e-12)) return 'kovarian';
+    tick(); if (!close(th.reduce((a, b) => a + b, 0), lo.th.reduce((a, b) => a + b, 0), 1e-12)) return 'holonomi';
+  });
+
   return out;
 }
 const api = { run: run };
