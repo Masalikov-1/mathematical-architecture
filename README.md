@@ -68,6 +68,7 @@ Topologi aljabar dan geometri global, dibangun dalam sepuluh subfase (satu commi
 - **4.5 Kohomologi dan de Rham:** H^k lewat jalur SNF terpisah dan koefisien universal, cup product (T² vs S¹∨S¹∨S², ℝP² atas ℤ₂), bentuk tertutup vs eksak, periode di torus.
 - **4.6 Geometri global:** Gauss–Bonnet pada lima permukaan dan tudung bertepi, kipas geodesik dengan medan Jacobi dan titik konjugat, lokus potong torus datar, Hopf–Rinow, Bonnet–Myers, Cartan–Hadamard.
 - **4.7 Teori Morse:** titik kritis lewat jet hyper-dual dan Newton, indeks, deteksi titik merosot (bukan fungsi Morse), Betti sublevel, ketaksamaan Morse lemah dan kuat.
+- **4.8 Kelas karakteristik:** Chern–Weil untuk bundle U(1) atas S² (c₁ bulat di bawah deformasi koneksi), kelas Stiefel–Whitney permukaan lewat formula Wu, tabel w, e, c, p.
 
 ## Uji
 

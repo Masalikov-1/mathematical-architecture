@@ -4,6 +4,16 @@ Perubahan penting proyek ini, per subfase, terbaru di atas. Fase 1–3 (halaman 
 
 Status hasil di halaman topologi: **eksak** (aritmetika bilangan bulat, rasional, ℤ₂), **numerik** (kuadratur atau ODE, toleransi disebut), **teorema** (dikutip dari teorema yang disebut).
 
+## 4.8 Kelas karakteristik — 2026-12-04
+
+Ditambahkan
+- Tafel 4.8a Chern–Weil untuk bundle U(1) atas S²: kerapatan kelengkungan berubah dengan koneksi, c₁ tetap bulat; lilitan fungsi transisi.
+- Tafel 4.8b kelas Stiefel–Whitney permukaan lewat formula Wu (tabel cup ℤ₂ → v₁ → w₁, w₂), diperiksa terhadap orientabilitas dan χ mod 2.
+- Tabel kelas karakteristik baku (TS², TT², TℝP², pita Möbius, bundle Hopf, TCP²).
+
+Validasi
+- `npm test`: 66 uji lulus. Uji asap keempat halaman lulus.
+
 ## 4.7 Teori Morse — 2026-12-04
 
 Ditambahkan

@@ -1,0 +1,72 @@
+<section class="band chap" id="karakteristik" data-nav="4.8 Kelas karakteristik">
+<div class="wrap prose">
+<h2>4.8 Kelas karakteristik</h2>
+<p class="lead">Bundle vektor yang secara lokal sama (setiap bundle lokal adalah hasil kali) dapat terpelintir secara global. Kelas karakteristik adalah kelas kohomologi yang mengukur pelintiran itu: alami terhadap tarik-balik, dan nol untuk bundle trivial.</p>
+<div class="cols2">
+<div>
+<h3>Definisi</h3>
+<p><b>Bundle vektor</b> \(\pi\colon E\to M\) berpangkat \(k\) (3.6): serat \(\mathbb R^k\) atau \(\mathbb C^k\), trivial lokal, fungsi transisi bernilai \(GL_k\). <b>Kelas karakteristik</b> \(c(E)\in H^*(M)\) memenuhi kealamian \(c(f^*E)=f^*c(E)\); maka bundle isomorfik punya kelas sama, dan kelas tak nol membuktikan ketaktrivialan.</p>
+<ul>
+<li><b>Stiefel–Whitney</b> \(w_i(E)\in H^i(M;\mathbb Z_2)\), bundle real. \(w_1=0\) ⇔ terorientasikan; \(w_2=0\) (dengan \(w_1=0\)) ⇔ punya struktur spin.</li>
+<li><b>Euler</b> \(e(E)\in H^k(M;\mathbb Z)\), bundle real terorientasi berpangkat \(k\): hambatan bagi seksi yang tak pernah nol; \(\langle e(TM),[M]\rangle=\chi(M)\); reduksi mod 2 adalah \(w_k\).</li>
+<li><b>Chern</b> \(c_i(E)\in H^{2i}(M;\mathbb Z)\), bundle kompleks. Untuk bundle garis atas \(S^2\), \(c_1[S^2]\in\mathbb Z\) sama dengan lilitan fungsi transisi \(S^1\to U(1)\) di khatulistiwa.</li>
+<li><b>Pontryagin</b> \(p_i(E)=(-1)^ic_{2i}(E\otimes\mathbb C)\in H^{4i}(M;\mathbb Z)\), bundle real. Teorema signatur Hirzebruch: \(\sigma(M^4)=\tfrac13p_1[M]\).</li>
+</ul>
+</div>
+<div>
+<h3>Teori Chern–Weil</h3>
+<p>Untuk koneksi \(\nabla\) dengan kelengkungan \(F\) (3.6), polinomial invarian \(P(F)\) menghasilkan bentuk tertutup, dan kelas de Rham-nya tidak bergantung pada \(\nabla\): dua koneksi berbeda memberi bentuk yang berselisih bentuk eksak (transgresi). Untuk bundle \(U(1)\): \(c_1=\big[\tfrac{i}{2\pi}F\big]\), dan bila \(F=-i\,f\,dA\) dengan \(f\) real, \(\tfrac1{2\pi}\int_{S^2}f\,dA\in\mathbb Z\).</p>
+<p><b>Kelengkungan lagi bukan invarian topologis.</b> Kerapatan \(f\) berubah titik demi titik ketika koneksi diubah; hanya integralnya yang bulat dan tetap. Bundle trivial dapat punya \(F\neq0\) di mana-mana, asalkan integralnya nol.</p>
+<p><b>Klasifikasi.</b> Bundle \(U(1)\) atas \(S^2\) ↔ \([S^1,U(1)]=\pi_1(U(1))=\mathbb Z\) lewat fungsi transisi \(e^{in\varphi}\). Bundle Hopf \(S^3\to S^2\) memberi \(|c_1|=1\); \(TS^2\) sebagai bundle garis kompleks memberi \(c_1=2=\chi(S^2)\).</p>
+<p><b>Penerapan (korespondensi).</b> Dalam fisika, kuantisasi muatan monopol Dirac adalah pernyataan bahwa \(c_1\) bulat; fluks magnet total melalui bola sama dengan \(2\pi n\) dalam satuan yang sesuai.</p>
+</div>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Bundle</th><th>Kelas</th><th>Nilai</th><th>Yang dibuktikan</th></tr></thead>
+<tbody>
+<tr><td>\(TS^2\)</td><td>\(e\), \(w_2\)</td><td>\(e[S^2]=2\), \(w_2=0\)</td><td>tidak ada medan vektor tanpa nol (bola berbulu); \(TS^2\) tak trivial walaupun \(w_1=w_2=0\)</td></tr>
+<tr><td>\(TT^2\)</td><td>semua</td><td>0</td><td>konsisten dengan \(TT^2\) trivial (terparalelkan)</td></tr>
+<tr><td>\(T\mathbb{RP}^2\)</td><td>\(w=(1+a)^3\)</td><td>\(w_1=a\), \(w_2=a^2\neq0\)</td><td>tak terorientasi, jadi tidak dapat disematkan di \(\mathbb R^3\) (hiperpermukaan tertutup di \(\mathbb R^3\) bersisi dua, sehingga \(w_1=0\)); imersi tetap ada (permukaan Boy)</td></tr>
+<tr><td>pita Möbius \(\to S^1\)</td><td>\(w_1\)</td><td>generator \(H^1(S^1;\mathbb Z_2)\)</td><td>bundle garis real tak trivial</td></tr>
+<tr><td>bundle Hopf \(\to S^2\)</td><td>\(c_1\)</td><td>\(\pm1\) (konvensi tanda)</td><td>tak trivial; \(S^3\) bukan \(S^2\times S^1\)</td></tr>
+<tr><td>\(T\mathbb{CP}^2\)</td><td>\(p_1\)</td><td>\(p_1[\mathbb{CP}^2]=3\)</td><td>\(\sigma(\mathbb{CP}^2)=1=p_1/3\) (Hirzebruch)</td></tr>
+</tbody></table></div>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="tp-chern">
+<h3>Tafel 4.8a · Chern–Weil untuk bundle \(U(1)\) atas \(S^2\)</h3>
+<p class="cap">Muatan \(n\) menentukan bundle; \(\varepsilon\) dan \(k\) mengubah koneksi dengan menambah \(\eta=\varepsilon\,\mathrm{Re}\big((x+iy)^k\big)(x\,dy-y\,dx)\), bentuk-1 mulus global. Warna bola: kerapatan kelengkungan \(f\). Grafik bawah: argumen terangkat fungsi transisi \(g(\varphi)=e^{in\varphi}\) di khatulistiwa.</p>
+<div class="params" id="cw-par"></div>
+<div class="kbar">f: <i></i> negatif · nol · positif</div>
+<div class="dv2">
+<div><div class="cv drag c2"><canvas id="cw-cv" aria-label="Kerapatan kelengkungan pada bola"></canvas><span class="cvlab">seret untuk memutar</span></div><div class="cv c1"><canvas id="cw-cv2" aria-label="Lilitan fungsi transisi"></canvas></div></div>
+<div class="ro" id="cw-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(a_N=\tfrac n2(1-\cos\theta)\,d\varphi+\eta\), \(f\,dA=da_N\), \(f=\tfrac n2+\varepsilon(k+2)\sin^k\theta\cos\theta\cos k\varphi\); \(c_1=\tfrac1{2\pi}\int f\,dA\); \(a_S=a_N-n\,d\varphi\), transisi \(e^{in\varphi}\).</dd>
+<dt>Parameter</dt><dd>Muatan \(n\in\{-3,\dots,3\}\), deformasi \(\varepsilon\), mode sudut \(k\).</dd>
+<dt>Hasil</dt><dd>\(\int f\,dA\), \(c_1\) dan jaraknya ke bilangan bulat, rentang \(f\), lilitan transisi.</dd>
+<dt>Invarian</dt><dd>\(c_1=n\) untuk setiap \(\varepsilon,k\): bagian \(d\eta\) eksak dan berintegral nol (Stokes). Integral <span class="st st-num">numerik</span>; kebulatan <span class="st st-el">teorema</span>; lilitan <span class="st st-inv">eksak</span>.</dd>
+<dt>Hubungan</dt><dd>Lilitan dari 4.2, de Rham dari 4.5, kelengkungan bundle dari 3.6; untuk \(TS^2\) dengan koneksi Levi-Civita, \(f=K\) dan \(c_1=\chi=2\) adalah Gauss–Bonnet (4.6).</dd>
+</dl>
+</figure>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="tp-sw">
+<h3>Tafel 4.8b · Kelas Stiefel–Whitney permukaan lewat formula Wu</h3>
+<p class="cap">Untuk permukaan tertutup, kelas Wu \(v_1\) adalah satu-satunya kelas dengan \(v_1\smile x=x\smile x\) untuk semua \(x\in H^1(M;\mathbb Z_2)\). Formula Wu memberi \(w_1(TM)=v_1\) dan \(w_2(TM)=v_1^2\). Mesin menghitung tabel cup \(\mathbb Z_2\) dari triangulasi, menyelesaikan \(v_1\), lalu memeriksa hasilnya terhadap uji orientabilitas dan \(\chi\).</p>
+<div class="ctl"><span class="lbl">Permukaan</span><div class="seg" id="sw-s" role="group" aria-label="Permukaan"></div></div>
+<div class="dv2">
+<div class="cv c3"><canvas id="sw-cv" aria-label="Representatif w1"></canvas><span class="cvlab" id="sw-lab"></span></div>
+<div class="ro" id="sw-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(M_{ij}=\langle x_i\smile x_j,[M]\rangle\), \(s_i=M_{ii}\); selesaikan \(Mv=s\) atas \(\mathbb Z_2\); \(w_1=\sum v_ix_i\), \(w_2[M]=v^{\!\top}Mv\).</dd>
+<dt>Parameter</dt><dd>Permukaan tertutup dari katalog.</dd>
+<dt>Hasil</dt><dd>Tabel cup, kuadrat, \(w_1\) (digambar merah bila tak nol), \(w_2[M]\), pembanding \(\chi\bmod2\) dan uji orientasi BFS.</dd>
+<dt>Invarian</dt><dd>\(w_1,w_2\) adalah invarian homotopi untuk manifold (Wu). Perhitungan <span class="st st-inv">eksak</span> mod 2; formula Wu <span class="st st-el">teorema</span>.</dd>
+<dt>Hubungan</dt><dd>Cup \(\mathbb Z_2\) dari 4.5; orientabilitas dari 4.4; \(w_2[M]\equiv\chi\pmod2\) adalah Poincaré–Hopf mod 2.</dd>
+</dl>
+</figure>
+</div>
+</section>

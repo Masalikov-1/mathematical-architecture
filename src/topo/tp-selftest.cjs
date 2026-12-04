@@ -107,6 +107,14 @@ function run(TP) {
     tick(); const M = TP.meshTorus(24), fv = M.V.map(p => p[0]), seq = [-1.9, 0, 1, 2].map(c => { const b = TP.sublevelBetti(M, fv, c); return [b.b0, b.b1, b.b2].join(''); }).join(' ');
     if (seq !== '100 110 120 121') return 'sublevel ' + seq;
   });
+  check('4.8', 'Chern–Weil: c₁ = (1/2π)∫F bulat dan tak bergantung deformasi koneksi; e(TS²)[S²] = 2 lewat ∫K dA/2π', tick => {
+    for (const [n, e, k] of [[1, 0, 2], [1, 0.6, 2], [-2, 0.9, 3], [3, 0.4, 1]]) { tick(); const r = TP.chernNumber(n, e, k); if (!close(r.c1, n, 1e-10)) return 'c1 ' + [n, e, k] + ': ' + r.c1; }
+    for (const id of ['bola', 'elipsoid', 'bergelombang']) { tick(); if (!close(TP.gaussBonnet(id).KA / (2 * Math.PI), 2, 1e-9)) return 'e(TS²) ' + id; }
+  });
+  check('4.8', 'Stiefel–Whitney lewat formula Wu: w₁ = 0 ⇔ terorientasi, w₂[M] = χ mod 2 (S², T², ℝP², botol Klein)', tick => {
+    for (const id of ['S2', 'T2', 'RP2', 'klein']) { tick(); const K = TP.cplx(id), w = TP.wuClass(K); if (!w || w.degenerate) return id + ' tanpa kelas fundamental ℤ₂';
+      if (w.w1zero !== TP.orientable(K).orientable) return id + ' w₁'; if (w.w2 !== (((TP.CAT[id].chi % 2) + 2) % 2)) return id + ' w₂'; }
+  });
   return out;
 }
 const api = { run: run };
