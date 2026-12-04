@@ -62,6 +62,7 @@ Mesinnya ada di `src/diff/dg-*.cjs` (murni, tanpa DOM). Turunan orde 1 dan 2 dih
 Topologi aljabar dan geometri global, dibangun dalam sepuluh subfase (satu commit per subfase). Setiap hasil diberi status: **eksak** (aritmetika bilangan bulat, rasional, atau ℤ₂), **numerik** (kuadratur atau ODE dengan toleransi yang disebut), atau **teorema** (nilai yang dikutip dari teorema yang disebut).
 
 - **4.1 Topologi dasar:** laboratorium ruang topologis hingga (aksioma diperiksa tuntas, interior, closure, batas, T₀/T₁/T₂, kontinuitas), tangga ekuivalensi isometri → homotopi, penjelajah 13 ruang dengan poligon fundamental (botol Klein ditandai sebagai imersi).
+- **4.2 Homotopi dan π₁:** lilitan dan homotopi eksplisit di ℝ²∖{0} dan torus, kalkulator π₁ dari triangulasi (pohon perentang + Tietze) dengan uji Hurewicz, kata di grup bebas F₂, retrak deformasi dengan rumus H.
 
 ## Uji
 

@@ -4,6 +4,18 @@ Perubahan penting proyek ini, per subfase, terbaru di atas. Fase 1–3 (halaman 
 
 Status hasil di halaman topologi: **eksak** (aritmetika bilangan bulat, rasional, ℤ₂), **numerik** (kuadratur atau ODE, toleransi disebut), **teorema** (dikutip dari teorema yang disebut).
 
+## 4.2 Homotopi dan grup fundamental — 2026-12-04
+
+Ditambahkan
+- Mesin `src/topo/tp-geo.cjs` (loop dan lilitan, liputan, Gauss–Bonnet, medan Jacobi, Morse, Chern–Weil, de Rham), dipasang lengkap.
+- Tafel 4.2a loop di ℝ²∖{0} dan torus dengan homotopi eksplisit (rumus H, min |H| > 0), sudut terangkat.
+- Tafel 4.2b kalkulator π₁ dari triangulasi: presentasi mentah, Tietze, abelianisasi lewat SNF, uji Hurewicz; kata di F₂ (komutator tak trivial di π₁, nol di H₁).
+- Tafel 4.2c retrak deformasi dengan tiga syarat diperiksa; sifat yang tidak dipertahankan ekuivalensi homotopi.
+- Batas algoritmik dicatat: masalah kata dan masalah ketrivialan tak terputuskan.
+
+Validasi
+- `npm test`: 53 uji lulus. Uji asap keempat halaman lulus.
+
 ## 4.1 Topologi dasar — 2026-12-04
 
 Ditambahkan

@@ -1,0 +1,88 @@
+<section class="band chap" id="homotopi" data-nav="4.2 Homotopi">
+<div class="wrap prose">
+<h2>4.2 Homotopi dan grup fundamental</h2>
+<p class="lead">Homotopi melonggarkan homeomorfisme: dua peta dianggap sama bila yang satu dapat dideformasi kontinu menjadi yang lain. Kelas homotopi loop membentuk grup, dan grup itu mendeteksi lubang berdimensi satu.</p>
+<h3>Definisi</h3>
+<div class="cols2">
+<div>
+<p><b>Homotopi</b> antara \(f,g\colon X\to Y\): peta kontinu \(H\colon X\times[0,1]\to Y\) dengan \(H(\cdot,0)=f\), \(H(\cdot,1)=g\). Untuk lintasan \(\gamma_0,\gamma_1\) dari \(x_0\) ke \(x_1\), homotopi <em>rel ujung</em> menambah syarat \(H(0,t)=x_0\), \(H(1,t)=x_1\) untuk semua \(t\).</p>
+<p><b>Grup fundamental</b> \(\pi_1(X,x_0)\): kelas homotopi rel ujung dari loop berbasis \(x_0\), dengan operasi \([\alpha][\beta]=[\alpha\cdot\beta]\) (jalankan \(\alpha\) lalu \(\beta\), masing-masing dengan kecepatan ganda). Identitas: loop konstan. Invers: \(\bar\alpha(s)=\alpha(1-s)\). Aksioma grup berlaku sampai homotopi, karena reparametrisasi \([0,1]\to[0,1]\) yang mempertahankan ujung homotopik dengan identitas.</p>
+<p><b>Titik basis.</b> Lintasan \(h\) dari \(x_0\) ke \(x_1\) memberi isomorfisme \([\gamma]\mapsto[\bar h\cdot\gamma\cdot h]\). Pada ruang terhubung lintasan, \(\pi_1\) tidak bergantung titik basis sampai isomorfisme, tetapi isomorfismenya bergantung pada kelas \(h\) kecuali grupnya abelian.</p>
+</div>
+<div>
+<p><b>Fungtorialitas.</b> Peta \(f\colon(X,x_0)\to(Y,y_0)\) menginduksi homomorfisme \(f_*[\gamma]=[f\circ\gamma]\), dengan \((g\circ f)_*=g_*f_*\) dan \(\mathrm{id}_*=\mathrm{id}\). Akibatnya homeomorfisme memberi isomorfisme \(\pi_1\).</p>
+<p><b>Ekuivalensi homotopi</b> \(f\colon X\to Y\): ada \(g\colon Y\to X\) dengan \(g\circ f\simeq\mathrm{id}_X\) dan \(f\circ g\simeq\mathrm{id}_Y\). <b>Retrak deformasi</b> \(A\subseteq X\): homotopi \(H\colon X\times[0,1]\to X\) dengan \(H(x,0)=x\), \(H(x,1)\in A\), dan \(H(a,t)=a\) untuk \(a\in A\). <b>Kontraktibel</b>: ekuivalen homotopi dengan titik. <b>Terhubung sederhana</b>: terhubung lintasan dan \(\pi_1\) trivial.</p>
+<p>Ekuivalensi homotopi mempertahankan \(\pi_n\) dan \(H_n\), tetapi <em>tidak</em> mempertahankan dimensi atau kekompakan: anulus (dimensi 2) ≃ \(S^1\) (dimensi 1), dan \(\mathbb R^2\) (tak kompak) ≃ titik.</p>
+</div>
+</div>
+<div class="box thm"><b>Teorema</b>
+<ul>
+<li>\(\pi_1(S^1)\cong\mathbb Z\), lewat bilangan lilitan; buktinya memakai liputan \(\mathbb R\to S^1\) (4.3).</li>
+<li>\(\pi_1(X\times Y)\cong\pi_1(X)\times\pi_1(Y)\); jadi \(\pi_1(T^2)\cong\mathbb Z^2\).</li>
+<li><b>Seifert–van Kampen.</b> Bila \(X=U\cup V\) dengan \(U,V,U\cap V\) buka, terhubung lintasan, memuat \(x_0\): \(\pi_1(X)\cong\pi_1(U)*_{\pi_1(U\cap V)}\pi_1(V)\). Akibatnya \(\pi_1(S^1\vee S^1)=F_2\) (grup bebas, tidak abelian), \(\pi_1(S^n)=0\) untuk \(n\ge2\), dan menempelkan sel-2 sepanjang kata \(w\) menambah relasi \(w=1\).</li>
+<li><b>Hurewicz (\(n=1\)).</b> Untuk \(X\) terhubung lintasan, \(H_1(X;\mathbb Z)\cong\pi_1(X)^{\mathrm{ab}}=\pi_1/[\pi_1,\pi_1]\). Homologi melupakan urutan: komutator \(aba^{-1}b^{-1}\) tak trivial di \(F_2\) tetapi nol di \(H_1\).</li>
+</ul></div>
+<p>Dari van Kampen, setiap kompleks-2 punya presentasi \(\pi_1\) yang dapat dihitung: generator adalah sisi di luar pohon perentang 1-kerangka, relasi adalah batas tiap segitiga. Mesin di bawah melakukan persis itu, lalu menyederhanakan dengan transformasi Tietze. <b>Batasnya jujur:</b> memutuskan apakah presentasi berhingga sembarang mendefinisikan grup trivial tidak dapat diputuskan secara algoritmik (Adyan 1955, Rabin 1958; masalah kata: Novikov 1955, Boone 1959). Bila mesin tidak mengenali grupnya, ia menampilkan presentasi tanpa menebak nama.</p>
+<p><b>Grup homotopi tinggi</b> \(\pi_n(X)=[S^n,X]_*\) abelian untuk \(n\ge2\). Mereka tidak sejalan dengan homologi: \(\pi_3(S^2)\cong\mathbb Z\) (fibrasi Hopf) padahal \(H_3(S^2)=0\), dan \(\pi_n(S^1)=0\) untuk \(n\ge2\) karena liputan universalnya \(\mathbb R\) kontraktibel. Halaman ini menghitung \(\pi_1\) saja; nilai \(\pi_n\) untuk \(n\ge2\) dikutip.</p>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="tp-loop">
+<h3>Tafel 4.2a · Loop, lilitan, dan homotopi eksplisit</h3>
+<p class="cap">Mode bidang tertusuk: seret titik sudut loop; titik merah adalah lubang \(0\notin X\). Mode torus: pilih kelas \((m,n)\) dan goyangan. Penggeser \(t\) menjalankan homotopi yang rumusnya tertulis di bawah, menuju loop baku di kelas yang sama. Kanan: sudut terangkat (bidang) atau loop pada torus di \(\mathbb R^3\).</p>
+<div class="ctl"><span class="lbl">Ruang</span><div class="seg" id="lp-m" role="group" aria-label="Ruang"></div></div>
+<div class="ctl" id="lp-prew"><span class="lbl">Loop awal</span><div class="seg" id="lp-pre" role="group" aria-label="Loop awal"></div></div>
+<div class="params" id="lp-par"></div>
+<div class="dv2">
+<div class="cv drag c3"><canvas id="lp-cv" aria-label="Loop dan homotopinya"></canvas><span class="cvlab" id="lp-lab">seret titik sudut</span></div>
+<div><div class="cv drag c1"><canvas id="lp-cv2" aria-label="Sudut terangkat atau torus"></canvas></div><div class="ro" id="lp-ro" aria-live="polite"></div></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>Bidang: \(w=\frac{\theta(1)-\theta(0)}{2\pi}\), \(\theta\) angkatan kontinu dari \(\arg\gamma\); \(H(s,t)=r(s)^{1-t}\big(\cos\Theta,\sin\Theta\big)\), \(\Theta=(1-t)\theta(s)+t(\theta(0)+2\pi ws)\). Torus: \(H(s,t)=(1-t)\tilde\gamma(s)+t\,(m,n)s \bmod \mathbb Z^2\).</dd>
+<dt>Parameter</dt><dd>Titik sudut loop, atau \((m,n)\), amplitudo dan frekuensi goyangan; parameter homotopi \(t\).</dd>
+<dt>Hasil</dt><dd>Bilangan lilitan atau kelas \((m,n)\), status homotopi, nilai minimum \(|H|\) (harus positif).</dd>
+<dt>Invarian</dt><dd>\(w\) dan \((m,n)\) konstan sepanjang homotopi: keduanya bilangan bulat yang bergantung kontinu pada \(t\). Hasilnya <span class="st st-inv">eksak</span>: angkatan sudut dijumlah dari selisih sudut tiap ruas (masing-masing kurang dari \(\pi\)), lalu dibulatkan; aman selama loop tidak menyentuh 0.</dd>
+<dt>Hubungan</dt><dd>Angkatan \(\theta\) dan \(\tilde\gamma\) adalah angkatan ke liputan universal \(\mathbb R\to S^1\) dan \(\mathbb R^2\to T^2\) (4.3). Ini homotopi bebas (titik basis ikut bergerak); karena \(\pi_1\) kedua ruang abelian, kelas bebas sama dengan kelas berbasis.</dd>
+</dl>
+</figure>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="tp-pi1">
+<h3>Tafel 4.2b · Kalkulator \(\pi_1\) dari triangulasi</h3>
+<p class="cap">Pilih ruang. Kiri: 1-kerangka dengan pohon perentang (tinta tebal) dan sisi generator (biru putus-putus). Kanan: presentasi mentah, presentasi setelah Tietze, abelianisasinya, dan \(H_1\) dari homologi (4.4) sebagai uji Hurewicz. Di bawah: kata dalam \(F_2=\pi_1(S^1\vee S^1)\).</p>
+<div class="ctl"><span class="lbl">Ruang</span><div class="seg" id="pi-s" role="group" aria-label="Ruang"></div></div>
+<div class="dv2">
+<div class="cv c2"><canvas id="pi-cv" aria-label="1-kerangka dan pohon perentang"></canvas></div>
+<div class="ro" id="pi-ro" aria-live="polite"></div>
+</div>
+<div class="expr"><label>kata di ⟨a, b⟩ <input id="pi-w" value="abAB" spellcheck="false" autocomplete="off" aria-label="Kata; huruf besar berarti invers"></label></div>
+<p class="small">Huruf besar adalah invers: A = a⁻¹, B = b⁻¹.</p>
+<div class="ro" id="pi-wro" aria-live="polite"></div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(\pi_1(K)=\langle\,e\notin T\;\mid\;e_{01}e_{12}e_{02}^{-1}\text{ untuk tiap }[v_0v_1v_2]\,\rangle\), dengan \(e\in T\) (pohon) diset 1; \(\pi_1^{\mathrm{ab}}=\mathbb Z^{g}/\langle\text{baris relasi}\rangle\) lewat bentuk normal Smith.</dd>
+<dt>Parameter</dt><dd>Kompleks simplisial dari katalog; kata di grup bebas.</dd>
+<dt>Hasil</dt><dd>Banyak generator dan relasi sebelum dan sesudah Tietze, presentasi, nama grup bila dikenali, abelianisasi, \(H_1\).</dd>
+<dt>Invarian</dt><dd>\(\pi_1\) adalah invarian homotopi. Hasil <span class="st st-inv">eksak</span>: semua langkah kombinatorik. Pengenalan nama terbatas pada pola baku; selain itu yang dilaporkan hanya presentasinya.</dd>
+<dt>Hubungan</dt><dd>Uji Hurewicz menghubungkan 4.2 dengan 4.4; generator dan relasi \(\pi_1(\Sigma_g)\) sama dengan kata batas poligon fundamental (4.1).</dd>
+</dl>
+</figure>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="tp-retract">
+<h3>Tafel 4.2c · Retrak deformasi</h3>
+<p class="cap">Setiap ruang diberi homotopi \(H\) eksplisit. Titik sampel diwarnai menurut posisi awalnya; himpunan \(A\) yang tetap diam ditandai kuning. Penggeser \(t\) menjalankan \(H(\cdot,t)\).</p>
+<div class="ctl"><span class="lbl">Ruang</span><div class="seg" id="rt-s" role="group" aria-label="Ruang"></div></div>
+<div class="params" id="rt-par"></div>
+<div class="dv2">
+<div class="cv drag c2"><canvas id="rt-cv" aria-label="Retrak deformasi"></canvas><span class="cvlab" id="rt-lab"></span></div>
+<div class="ro" id="rt-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>Anulus: \(H(re^{i\varphi},t)=((1-t)r+\tfrac32t)e^{i\varphi}\). Bidang tertusuk: \(H(x,t)=(1-t)x+t\,x/|x|\). Pita Möbius: \(H((\varphi,u),t)=(\varphi,(1-t)u)\). Cakram: \(H(x,t)=(1-t)x\).</dd>
+<dt>Parameter</dt><dd>Ruang, \(t\in[0,1]\).</dd>
+<dt>Hasil</dt><dd>Pemeriksaan tiga syarat retrak deformasi pada sampel, dan daftar sifat yang dipertahankan dan yang tidak.</dd>
+<dt>Invarian</dt><dd>Inklusi \(A\hookrightarrow X\) adalah ekuivalensi homotopi, jadi \(\pi_1\) dan \(H_n\) sama. Ketiga syarat dibuktikan oleh rumus; pemeriksaan sampel hanya <span class="st st-num">bukti komputasional</span>.</dd>
+<dt>Hubungan</dt><dd>Anulus, silinder, pita Möbius, dan \(\mathbb R^2\setminus\{0\}\) semuanya ≃ \(S^1\), tetapi pita Möbius tidak homeomorfik dengan anulus (batasnya satu komponen, bukan dua): ekuivalensi homotopi lebih lemah daripada homeomorfisme.</dd>
+</dl>
+</figure>
+</div>
+</section>

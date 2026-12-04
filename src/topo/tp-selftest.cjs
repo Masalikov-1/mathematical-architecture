@@ -21,6 +21,28 @@ function run(TP) {
     tick(); if (!TP.continuous([0, 1], S, 2, S).ok || TP.continuous([1, 0], S, 2, S).ok) return 'kontinuitas peta Sierpiński';
     for (const id in F) { if (id === 'bukan') continue; tick(); if (!TP.topoCheck(F[id].n, top(id)).ok) return 'generate ' + id; }
   });
+  check('4.2', 'Grup bebas: identitas, invers, komposisi; komutator tak trivial di F₂ tetapi trivial setelah abelianisasi', tick => {
+    const a = 1, b = 2;
+    tick(); if (TP.freeReduce([a, -a, b, -b]).length) return 'a a⁻¹ b b⁻¹ = e';
+    tick(); const c = TP.freeReduce([a, b, -a, -b]); if (c.length !== 4) return 'komutator tereduksi bebas';
+    tick(); const ab = TP.wordAb([a, b, -a, -b]); if (ab[0] || ab[1]) return 'abelianisasi komutator';
+    tick(); const w = [a, b, b, -a], wi = TP.invW(w); if (TP.freeReduce(w.concat(wi)).length) return 'w·w⁻¹ = e';
+    tick(); if (TP.freeReduce([a].concat([b], [-a])).length !== 3) return 'asosiatif/komposisi';
+  });
+  check('4.2', 'π₁ dari kompleks: S¹ ≅ ℤ, S² trivial, T² ≅ ℤ×ℤ, S¹∨S¹ ≅ F₂, ℝP² ≅ ℤ/2, botol Klein; π₁ ab = H₁', tick => {
+    const want = { S1: 'ℤ', S2: 'trivial {e}', T2: 'ℤ × ℤ', delapan: 'grup bebas F2', RP2: 'ℤ/2', klein: 'grup botol Klein ⟨a, b | a²b²⟩', disk: 'trivial {e}', mobius: 'ℤ', wedge: 'grup bebas F2' };
+    for (const id in want) { tick(); const p = TP.pi1(TP.cplx(id)); if (p.name !== want[id]) return id + ': ' + p.name;
+      const C = TP.chain(TP.cplx(id)), H1 = TP.homology(C)[1] || { betti: 0, torsion: [] }; const rel = p.rels; const M = rel.map(r => TP.wordAb(r.map(x => Math.sign(x) * Math.min(Math.abs(x), 2))));
+      if (p.ngen <= 2) { const D = rel.length ? TP.snf(rel.map(r => { const e = new Array(p.ngen).fill(0); r.forEach(x => (e[Math.abs(x) - 1] += Math.sign(x))); return e; })) : []; const free = p.ngen - D.filter(d => d).length, tors = D.filter(d => d > 1);
+        if (free !== H1.betti || tors.join() !== H1.torsion.join()) return id + ': abelianisasi π₁ ≠ H₁'; } }
+  });
+  check('4.2', 'Homotopi: lilitan, homotopi di ℝ²∖{0} tidak melewati 0, homotopi torus menutup', tick => {
+    const P = [[1, 0], [0.3, 1.4], [-1.2, 0.2], [0.1, -0.9], [1.3, 0.4], [0.2, 1.1], [-0.9, 0], [0, -1.2]];
+    tick(); if (TP.winding(P, [0, 0]) !== 2) return 'lilitan 2';
+    for (let t = 0; t <= 1; t += 0.1) { tick(); const H = TP.punctHomotopy(P, t); if (Math.min(...H.map(q => Math.hypot(q[0], q[1]))) < 1e-6) return 'melewati titik asal'; }
+    const f = TP.torusLoop(2, -1, 1, 3);
+    for (let t = 0; t <= 1; t += 0.25) { tick(); const h = TP.torusHomotopy(f, 2, -1, t), d = [h(1)[0] - h(0)[0], h(1)[1] - h(0)[1]]; if (Math.abs(d[0] - 2) > 1e-12 || Math.abs(d[1] + 1) > 1e-12) return 'kelas berubah'; }
+  });
   return out;
 }
 const api = { run: run };
