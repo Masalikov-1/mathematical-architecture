@@ -4,6 +4,15 @@ Perubahan penting proyek ini, per subfase, terbaru di atas. Fase 1–3 (halaman 
 
 Status hasil di halaman topologi: **eksak** (aritmetika bilangan bulat, rasional, ℤ₂), **numerik** (kuadratur atau ODE, toleransi disebut), **teorema** (dikutip dari teorema yang disebut).
 
+## 4.3 Ruang liput — 2026-12-04
+
+Ditambahkan
+- Tafel 4.3 angkatan lintasan: ℝ → S¹, z ↦ zⁿ, ℝ²/L → T² (indeks |det L|, grup dek lewat SNF), dan (0,3) → S¹ sebagai homeomorfisme lokal yang bukan liputan.
+- Tabel liputan baku dengan p_*π₁ dan grup dek; korespondensi Galois.
+
+Validasi
+- `npm test`: 54 uji lulus. Uji asap keempat halaman lulus.
+
 ## 4.2 Homotopi dan grup fundamental — 2026-12-04
 
 Ditambahkan

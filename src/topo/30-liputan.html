@@ -1,0 +1,49 @@
+<section class="band chap" id="liputan" data-nav="4.3 Ruang liput">
+<div class="wrap prose">
+<h2>4.3 Ruang liput</h2>
+<p class="lead">Ruang liput "membuka gulungan" sebuah ruang: secara lokal ia salinan ruang dasar yang ditumpuk berlapis, secara global lapisan-lapisan itu tersambung sedemikian rupa sehingga mengelilingi loop dapat memindahkan kita ke lapisan lain. Cara perpindahan itu adalah grup fundamental.</p>
+<h3>Definisi</h3>
+<div class="cols2">
+<div>
+<p><b>Peta liput</b> \(p\colon E\to X\): kontinu, surjektif, dan setiap \(x\in X\) punya lingkungan buka \(U\) yang <em>terliput rata</em>: \(p^{-1}(U)=\bigsqcup_\alpha V_\alpha\), dengan setiap \(p|_{V_\alpha}\colon V_\alpha\to U\) homeomorfisme. Serat \(p^{-1}(x)\) diskret; pada \(X\) terhubung banyaknya konstan dan disebut banyak lembar.</p>
+<p><b>Bukan liputan:</b> \(p\colon(0,3)\to S^1\), \(t\mapsto e^{2\pi it}\), adalah homeomorfisme lokal yang surjektif, tetapi seratnya berisi 2 atau 3 titik tergantung \(x\); titik \(1\in S^1\) tidak punya lingkungan terliput rata. Homeomorfisme lokal saja tidak cukup.</p>
+<p><b>Angkatan lintasan dan homotopi.</b> Untuk lintasan \(\gamma\) di \(X\) dan \(e_0\in p^{-1}(\gamma(0))\) ada angkatan tunggal \(\tilde\gamma\) dengan \(p\circ\tilde\gamma=\gamma\), \(\tilde\gamma(0)=e_0\). Homotopi juga terangkat secara tunggal.</p>
+</div>
+<div>
+<p><b>Akibat.</b> \(p_*\colon\pi_1(E,e_0)\to\pi_1(X,x_0)\) injektif; loop \(\gamma\) terangkat menjadi loop tertutup tepat bila \([\gamma]\in p_*\pi_1(E)\); banyak lembar sama dengan indeks \([\pi_1(X):p_*\pi_1(E)]\) bila \(E\) terhubung lintasan.</p>
+<p><b>Liputan universal</b> \(\tilde X\): terhubung sederhana. Ada bila \(X\) terhubung, terhubung lintasan lokal, dan semilokal terhubung sederhana. <b>Transformasi dek</b> (homeomorfisme \(h\) dengan \(p\circ h=p\)) dari liputan universal membentuk grup \(\cong\pi_1(X)\).</p>
+<p><b>Korespondensi Galois.</b> Liputan terhubung \((E,e_0)\) sampai isomorfisme ↔ subgrup \(H\le\pi_1(X,x_0)\). Liputan normal (dek bertindak transitif pada serat) ↔ subgrup normal, dengan \(\mathrm{Deck}\cong\pi_1(X)/H\).</p>
+</div>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Liputan</th><th>Lembar</th><th>\(p_*\pi_1(E)\)</th><th>Dek</th></tr></thead>
+<tbody>
+<tr><td>\(\mathbb R\to S^1\), \(t\mapsto e^{2\pi it}\) (universal)</td><td>\(\infty\)</td><td>\(0\)</td><td>\(\mathbb Z\) (translasi \(t\mapsto t+k\))</td></tr>
+<tr><td>\(S^1\to S^1\), \(z\mapsto z^n\)</td><td>\(n\)</td><td>\(n\mathbb Z\)</td><td>\(\mathbb Z/n\) (rotasi \(2\pi/n\))</td></tr>
+<tr><td>\(\mathbb R^2\to T^2\) (universal)</td><td>\(\infty\)</td><td>\(0\)</td><td>\(\mathbb Z^2\)</td></tr>
+<tr><td>\(\mathbb R^2/L\to T^2\), \(L\le\mathbb Z^2\) berindeks hingga</td><td>\(|\det L|\)</td><td>\(L\)</td><td>\(\mathbb Z^2/L\)</td></tr>
+<tr><td>\(S^2\to\mathbb{RP}^2\) (antipoda; universal)</td><td>2</td><td>\(0\)</td><td>\(\mathbb Z/2\)</td></tr>
+<tr><td>\(T^2\to K\) (botol Klein)</td><td>2</td><td>subgrup berindeks 2</td><td>\(\mathbb Z/2\)</td></tr>
+<tr><td>pohon reguler derajat 4 \(\to S^1\vee S^1\) (universal)</td><td>\(\infty\)</td><td>\(0\)</td><td>\(F_2\)</td></tr>
+</tbody></table></div>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="tp-cover">
+<h3>Tafel 4.3 · Angkatan lintasan dan subgrup liputan</h3>
+<p class="cap">Pilih liputan. Loop di ruang dasar (bawah, tinta) diangkat mulai dari lembar yang dipilih (biru); titik kuning adalah serat di atas titik basis. Untuk \(\mathbb R^2/L\to T^2\), gambar menunjukkan bidang \(\mathbb R^2\): titik kuning adalah \(L\), jajar genjang abu-abu adalah daerah fundamental \(\mathbb R^2/L\).</p>
+<div class="ctl"><span class="lbl">Liputan</span><div class="seg" id="cv-m" role="group" aria-label="Liputan"></div></div>
+<div class="params" id="cv-par"></div>
+<div class="dv2">
+<div class="cv drag c3"><canvas id="cv-cv" aria-label="Ruang liput dan angkatan"></canvas><span class="cvlab" id="cv-lab"></span></div>
+<div class="ro" id="cv-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(\mathbb R\to S^1\): \(\tilde\gamma(s)=k+\theta(s)/2\pi\). \(z\mapsto z^n\): \(\tilde\psi(s)=(\theta(s)+2\pi k)/n\). \(\mathbb R^2/L\to T^2\): angkatan garis lurus \(s\,(m,n)\); tertutup ⇔ \((m,n)\in L\) ⇔ \(L^{-1}(m,n)\in\mathbb Z^2\).</dd>
+<dt>Parameter</dt><dd>Lilitan \(w\) atau kelas \((m,n)\), lembar awal \(k\), derajat \(n\), matriks \(L\), kemajuan angkatan \(u\).</dd>
+<dt>Hasil</dt><dd>Lembar akhir, tertutup atau tidak, \(p_*\pi_1(E)\), indeks, grup dek, banyak serat.</dd>
+<dt>Invarian</dt><dd>Lembar akhir hanya bergantung pada kelas homotopi loop (angkatan homotopi). Hasil <span class="st st-inv">eksak</span>: aritmetika bilangan bulat \(w \bmod n\) dan keanggotaan kisi; gambar hanya ilustrasi.</dd>
+<dt>Hubungan</dt><dd>\(\pi_1(S^1)\cong\mathbb Z\) dari 4.2 dibuktikan di sini: lilitan = lembar akhir angkatan ke \(\mathbb R\). Banyak lembar \(n\) memberi \(\chi(E)=n\,\chi(X)\) untuk liputan berhingga kompleks sel (4.4).</dd>
+</dl>
+</figure>
+</div>
+</section>

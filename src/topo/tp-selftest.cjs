@@ -43,6 +43,11 @@ function run(TP) {
     const f = TP.torusLoop(2, -1, 1, 3);
     for (let t = 0; t <= 1; t += 0.25) { tick(); const h = TP.torusHomotopy(f, 2, -1, t), d = [h(1)[0] - h(0)[0], h(1)[1] - h(0)[1]]; if (Math.abs(d[0] - 2) > 1e-12 || Math.abs(d[1] + 1) > 1e-12) return 'kelas berubah'; }
   });
+  check('4.3', 'Ruang liput: angkatan loop berakhir di t₀ + w; liput n-lipat menutup ⇔ n | w; kisi dan indeks', tick => {
+    for (const w of [-2, -1, 0, 1, 3]) { tick(); const th = Array.from({ length: 201 }, (_, i) => 0.4 + 2 * Math.PI * w * i / 200 + 0.3 * Math.sin(6 * Math.PI * i / 200)); const L = TP.liftCircle(th, 2); if (!close(L[L.length - 1] - L[0], w, 1e-12)) return 'monodromi w=' + w; }
+    tick(); const r = TP.inLattice([[2, 0], [0, 1]], [3, 1]); if (r.member || r.index !== 2) return 'kisi 2Z×Z';
+    tick(); if (!TP.inLattice([[1, -1], [1, 1]], [1, 1]).member || TP.inLattice([[1, -1], [1, 1]], [1, 0]).member) return 'kisi diagonal';
+  });
   return out;
 }
 const api = { run: run };
