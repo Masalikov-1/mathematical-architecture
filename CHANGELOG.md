@@ -6,6 +6,15 @@ Status hasil di halaman topologi: **eksak** (aritmetika bilangan bulat, rasional
 
 Status hasil di halaman simetri (fase 5): **eksak** (pemeriksaan tuntas, pecahan), **numerik** (floating point, toleransi disebut), **demonstrasi visual**, **interpretasi fisika**, **teorema** (dikutip).
 
+## 5.3 Teori representasi — 2026-12-05
+
+Ditambahkan
+- Mesin `src/sym/sy-rep.cjs`: representasi dari bayangan pembangkit (diperiksa homomorfisme), katalog irrep, tabel karakter, proyektor isotipik, rata-rata Schur, induksi, spin-j dan Clebsch–Gordan, partisi dan rumus hook, U_q(𝔰𝔩₂), aljabar Hopf ℂ[G].
+- Tafel 5.3a–d: reduksi dan blok diagonal, tabel karakter dan Frobenius, hasil kali tensor, pengantar grup kuantum (eksploratif).
+
+Validasi
+- `npm test`: 80 uji lulus. Uji asap Playwright pada kelima halaman (1280 dan 390 px, semua tombol mode diklik): tanpa galat konsol, tanpa luapan horizontal, tanpa widget gagal.
+
 ## 5.2 Grup dan aljabar Lie — 2026-12-05
 
 Ditambahkan

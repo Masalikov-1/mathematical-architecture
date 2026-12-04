@@ -66,6 +66,34 @@ function run(SY) {
     tick(); if (SY.sl2InImage(SY.C([[-2, 0], [0, -0.5]])).inImage) return 'diag(−2,−½)';
   });
 
+  check('5.3', 'Tabel karakter lengkap (Σd² = |G|, #irrep = #kelas, d | |G|, ortogonalitas baris dan kolom ≤ 1e−12) untuk 13 grup; setiap irrep diperiksa homomorfisme', tick => {
+    for (const [id, p] of [['Z', 6], ['D', 4], ['D', 5], ['S3'], ['S4'], ['A4'], ['A5'], ['Q8'], ['V4'], ['Z2Z4'], ['Z3Z4'], ['Z7Z3'], ['O']]) { tick(); const T = SY.charTable(SY.build(id, p)); if (!T.complete || !T.divides || T.rowOrth > 1e-12 || T.colOrth > 1e-12) return id + (p || ''); }
+    tick(); const T = SY.charTable(g('A5')), ph = (1 + Math.sqrt(5)) / 2; if (!T.rows.some(r => r.some(z => close(z[0], ph, 1e-12))) || !T.rows.some(r => r.some(z => close(z[0], 1 - ph, 1e-12)))) return 'A₅ rasio emas';
+  });
+  check('5.3', 'Uraian: S₄ Sym²(std) = 1 ⊕ 2 ⊕ 3, Λ²(std) = 3′, reguler = Σ d_i ρ_i; χ_{V⊗W} = χ_V χ_W; χ_{V*} = conj χ_V; proyektor isotipik berpangkat m_i d_i', tick => {
+    const S4 = g('S4'), irr = SY.irreps(S4), std = irr.find(r => r.name === 'standar'), m = R => SY.decompose(S4, R, irr);
+    tick(); const s = m(SY.symAlt(std)); if (s.some(d => d.err > 1e-10) || s.map(d => Math.round(d.m)).join() !== '1,0,1,0,1') return 'Sym² ' + s.map(d => d.m.toFixed(2));
+    tick(); if (m(SY.symAlt(std, true)).map(d => Math.round(d.m)).join() !== '0,0,0,1,0') return 'Λ²';
+    tick(); if (m(SY.regularRep(S4)).some((d, i) => Math.round(d.m) !== irr[i].dim)) return 'reguler';
+    tick(); const T = SY.tensor(std, irr[4]), c1 = SY.char(T), c2 = SY.char(std).map((z, k) => SY.cmulS(z, SY.char(irr[4])[k])); if (SY.maxDiff(c1, c2) > 1e-12) return '⊗';
+    tick(); const Z3 = SY.Zn(3), w = SY.irreps(Z3)[1]; if (SY.maxDiff(SY.char(SY.dual(Z3, w)), SY.char(w).map(SY.cconjS)) > 1e-12) return 'dual';
+    tick(); const P = SY.projector(S4, SY.regularRep(S4), std); if (Math.abs(SY.rankC(P) - 9) > 0) return 'pangkat proyektor';
+  });
+  check('5.3', 'Lemma Schur (perataan), reciprositas Frobenius A₄ ⊂ S₄, spin-j ([J_x,J_y] = iJ_z, J² = j(j+1)), Clebsch–Gordan, diagram Young, U_q(𝔰𝔩₂), Hopf', tick => {
+    const S3 = g('S3'), irr = SY.irreps(S3), R = SY.rng(4), rnd = (a, b) => SY.C([...Array(a)].map(() => [...Array(b)].map(() => R() - 0.5)), [...Array(a)].map(() => [...Array(b)].map(() => R() - 0.5)));
+    tick(); if (SY.cnorm(SY.schurAverage(S3, irr[2], irr[0], rnd(1, 2))) > 1e-12) return 'Schur 0';
+    tick(); const A = SY.schurAverage(S3, irr[2], irr[2], rnd(2, 2)); if (SY.cdist(A, SY.csc(SY.ceye(2), [A.r[0][0], A.i[0][0]])) > 1e-12) return 'Schur skalar';
+    const S4 = g('S4'), H = SY.allSubgroups(S4).find(K => K.length === 12), sub = SY.makeGroup({ name: 'A₄ ⊂ S₄', gid: 'A4', gens: H.map(h => S4.el[h]), mul: SY.pmul, key: p => p.join(','), id: SY.pid(4), kind: 'perm', deg: 4 });
+    const irrH = SY.irreps(sub), irrG = SY.irreps(S4), mapH = sub.el.map(p => S4.el.findIndex(q => q.join() === p.join()));
+    for (const r of irrH) for (const s of irrG) { tick(); const ind = SY.induceChar(S4, mapH, SY.char(r)), res = mapH.map(i => SY.char(s)[i]); if (!close(SY.inner(S4, ind, SY.char(s))[0], SY.inner(sub, SY.char(r), res)[0], 1e-10)) return 'Frobenius'; }
+    for (let j2 = 1; j2 <= 6; j2++) { tick(); const J = SY.spinJ(j2), jj = j2 / 2; if (SY.cdist(SY.cbr(J.Jx, J.Jy), SY.csc(J.Jz, [0, 1])) > 1e-12 || SY.cdist(SY.cadd(SY.cadd(SY.cmul(J.Jx, J.Jx), SY.cmul(J.Jy, J.Jy)), SY.cmul(J.Jz, J.Jz)), SY.csc(SY.ceye(J.d), jj * (jj + 1))) > 1e-12) return 'spin ' + j2; }
+    tick(); if (SY.cgDecompose(2, 2).join() !== '4,2,0' || SY.cgDecompose(1, 2).join() !== '3,1') return 'CG';
+    for (const th of [0.3, 1.7, 2.9]) { tick(); if (!close(SY.chiSpin(2, th) * SY.chiSpin(3, th), SY.cgDecompose(2, 3).reduce((s, J) => s + SY.chiSpin(J, th), 0), 1e-12)) return 'karakter CG'; }
+    for (let n = 1; n <= 6; n++) { tick(); const P = SY.partitions(n); if (P.reduce((s, l) => s + SY.fLambda(l) ** 2, 0) !== SY.fact(n)) return 'Σf² ' + n; for (const d of [2, 3]) if (P.reduce((s, l) => s + SY.fLambda(l) * SY.dimGL(l, d), 0) !== Math.pow(d, n)) return 'Schur–Weyl ' + n; }
+    for (const q of [0.6, 1.5, 2.2]) { tick(); const r1 = SY.uqRelations(SY.uqModule(3, q), q), r2 = SY.uqRelations(SY.uqTensor(SY.uqModule(1, q), SY.uqModule(2, q)), q); if (Math.max(r1.KEK, r1.KFK, r1.EF, r2.KEK, r2.KFK, r2.EF) > 1e-11) return 'U_q ' + q; }
+    tick(); const h = SY.hopfGroupAlgebra(S4); if (!h.antipode || !h.dualCoassoc || !h.dualAntipode || h.dualCocommutative || !SY.hopfGroupAlgebra(SY.Zn(5)).dualCocommutative) return 'Hopf';
+  });
+
   return out;
 }
 const api = { run: run };

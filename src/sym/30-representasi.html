@@ -1,0 +1,104 @@
+<section class="band chap" id="representasi" data-nav="5.3 Representasi">
+<div class="wrap prose">
+<h2>5.3 Teori representasi</h2>
+<p class="lead">Representasi membuat grup bertindak secara linear: setiap unsur menjadi matriks, dan perkalian grup menjadi perkalian matriks. Pertanyaannya lalu menjadi aljabar linear: ruang bagian mana yang tidak berubah, dan menjadi potongan tak tereduksi apa ruang itu terurai.</p>
+<div class="cols2">
+<div>
+<h3>Definisi</h3>
+<p><b>Representasi</b> grup \(G\) pada ruang vektor \(V\): homomorfisme \(\rho:G\to GL(V)\), jadi \(\rho(gh)=\rho(g)\rho(h)\). Untuk aljabar Lie: \(\rho([X,Y])=[\rho(X),\rho(Y)]\). <b>Subruang invarian</b>: \(\rho(g)W\subseteq W\) untuk semua \(g\). <b>Tak tereduksi</b>: tidak ada subruang invarian selain \(0\) dan \(V\). <b>Intertwiner</b> \(T:V\to W\): \(T\rho_V(g)=\rho_W(g)T\).</p>
+<p><b>Karakter</b> \(\chi_\rho(g)=\operatorname{tr}\rho(g)\): fungsi kelas (konstan pada kelas konjugasi). Untuk \(G\) hingga dan atas \(\mathbb C\): \(\langle\chi,\psi\rangle=\frac1{|G|}\sum_g\overline{\chi(g)}\psi(g)\).</p>
+<p><b>Konstruksi</b>: jumlah langsung \(\rho\oplus\sigma\), hasil kali tensor \((\rho\otimes\sigma)(g)=\rho(g)\otimes\sigma(g)\) dengan \(\chi_{\rho\otimes\sigma}=\chi_\rho\chi_\sigma\), dual \(\rho^*(g)=\rho(g^{-1})^{\top}\) dengan \(\chi_{\rho^*}=\overline{\chi_\rho}\), kuadrat simetris dan alternating \(\chi_{S^2/\Lambda^2}(g)=\tfrac12(\chi(g)^2\pm\chi(g^2))\), induksi dari subgrup.</p>
+</div>
+<div>
+<h3>Teorema (grup hingga, atas \(\mathbb C\))</h3>
+<ul>
+<li><b>Maschke</b>: setiap representasi adalah jumlah langsung representasi tak tereduksi (rata-ratakan hasil kali dalam atas \(G\)).</li>
+<li><b>Lemma Schur</b>: intertwiner antar representasi tak tereduksi adalah nol atau isomorfisme; dari \(V\) ke dirinya sendiri, kelipatan skalar identitas.</li>
+<li><b>Ortogonalitas</b>: \(\langle\chi_i,\chi_j\rangle=\delta_{ij}\); \(\sum_i\overline{\chi_i(g)}\chi_i(h)=|C_G(g)|\) bila \(g\sim h\), selain itu 0.</li>
+<li>Banyak irrep = banyak kelas konjugasi; \(\sum d_i^2=|G|\); \(d_i\) membagi \(|G|\).</li>
+<li><b>Frobenius</b>: \(\langle\mathrm{Ind}_H^G\chi,\psi\rangle_G=\langle\chi,\mathrm{Res}_H\psi\rangle_H\).</li>
+</ul>
+<div class="box warn"><b>Batas teorema hingga</b><p>Semua ini memakai penjumlahan atas \(G\). Untuk grup Lie kompak, rata-rata diganti integral Haar dan hasilnya bertahan (Peter–Weyl), dengan tak hingga banyak irrep. Untuk grup tak kompak tidak: \(\mathbb R\) lewat \(t\mapsto\begin{pmatrix}1&amp;t\\0&amp;1\end{pmatrix}\) punya garis invarian tanpa komplemen invarian, dan \(SL(2,\mathbb R)\) maupun grup Lorentz tidak punya representasi uniter berdimensi hingga yang tak trivial. Atas medan berkarakteristik \(p\) yang membagi \(|G|\), Maschke juga gagal.</p></div>
+</div>
+</div>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="sy-rep">
+<h3>Tafel 5.3a · Representasi, subruang invarian, dan reduksi</h3>
+<p class="cap">Pilih grup dan representasi. Proyektor isotipik \(P_i=\frac{d_i}{|G|}\sum_g\overline{\chi_i(g)}\rho(g)\) memotong ruang menjadi komponen invarian. Kiri: matriks unsur terpilih pada basis asal. Kanan: matriks yang sama pada basis yang disusun dari bayangan proyektor, sehingga terlihat blok diagonal. Untuk representasi real berdimensi 3 tersedia orbit 3D.</p>
+<div class="ctl"><span class="lbl">Grup</span><div class="seg" id="rp-g" role="group" aria-label="Grup"></div></div>
+<div class="ctl"><label>Representasi <select id="rp-r" aria-label="Representasi"></select></label><label>Unsur <select id="rp-e" aria-label="Unsur"></select></label><span class="lbl">Tampilan</span><div class="seg" id="rp-v" role="group" aria-label="Tampilan"></div></div>
+<div class="dv2">
+<div class="cv drag c3"><canvas id="rp-cv" aria-label="Matriks representasi sebelum dan sesudah reduksi"></canvas><span class="cvlab" id="rp-lab"></span></div>
+<div class="ro" id="rp-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(\rho(gh)=\rho(g)\rho(h)\); \(m_i=\langle\chi_i,\chi_\rho\rangle\); \(P_i\) seperti di atas; rata-rata Schur \(\bar T=\frac1{|G|}\sum_g\rho_W(g)T\rho_V(g)^{-1}\).</dd>
+<dt>Parameter</dt><dd>Grup, representasi (irrep, permutasi, reguler, kuadrat tensor), unsur, tampilan.</dd>
+<dt>Hasil</dt><dd>Sisa homomorfisme atas semua pasangan, karakter per kelas, kelipatan, rank proyektor, blok diagonal, uji Schur.</dd>
+<dt>Status</dt><dd>Pemeriksaan homomorfisme dan kelipatan <span class="st st-inv">eksak</span> untuk tabel hingga (dihitung dalam floating point lalu dibulatkan; sisa ditampilkan); orbit <span class="st st-vis">demonstrasi visual</span>.</dd>
+<dt>Hubungan</dt><dd>Aksi pada objek (5.1c) memberi representasi permutasi; \(\mathrm{Ad}\) (5.2) adalah representasi; spinor (5.4) dan spin (5.8) adalah representasi \(SU(2)\).</dd>
+</dl>
+</figure>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="sy-char">
+<h3>Tafel 5.3b · Tabel karakter, ortogonalitas, induksi</h3>
+<p class="cap">Tabel dibangun dari katalog irrep yang masing-masing diperiksa sebagai homomorfisme, lalu kelengkapannya diuji dengan \(\sum d_i^2=|G|\). Kanvas menampilkan dua matriks Gram ortogonalitas. Bagian bawah menginduksi karakter linear dari subgrup siklik \(\langle g\rangle\) dan memeriksa timbal balik Frobenius.</p>
+<div class="ctl"><span class="lbl">Grup</span><div class="seg" id="ch-g" role="group" aria-label="Grup"></div></div>
+<div class="scroll" id="ch-tab"></div>
+<div class="ctl"><label>Pembangkit subgrup siklik g <select id="ch-h" aria-label="Unsur pembangkit"></select></label></div>
+<div class="params" id="ch-par"></div>
+<div class="dv2">
+<div class="cv c2"><canvas id="ch-cv" aria-label="Matriks Gram ortogonalitas"></canvas><span class="cvlab">kiri ⟨χᵢ, χⱼ⟩ · kanan Σᵢ χᵢ(c)χᵢ(c′)* / |C(c)|</span></div>
+<div class="ro" id="ch-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(\mathrm{Ind}_H^G\chi(g)=\frac1{|H|}\sum_{x\in G}\chi^\circ(x^{-1}gx)\), dengan \(\chi^\circ=0\) di luar \(H\); karakter \(\langle g\rangle\): \(\chi_j(g^k)=e^{2\pi ijk/m}\).</dd>
+<dt>Parameter</dt><dd>Grup, pembangkit \(g\) (orde \(m\)), indeks \(j\).</dd>
+<dt>Hasil</dt><dd>Tabel, galat ortogonalitas baris dan kolom, \(\sum d^2\), keterbagian, karakter terinduksi dan uraiannya, dua sisi Frobenius.</dd>
+<dt>Status</dt><dd><span class="st st-inv">eksak</span> untuk grup di katalog (bilangan aljabar ditampilkan dalam bentuk akar bila dikenali). <span class="st st-el">teorema</span> yang diperiksa hanya berlaku untuk grup hingga.</dd>
+<dt>Hubungan</dt><dd>Kelas konjugasi dari 5.1a; tabel \(A_4\) dan \(A_5\) muncul lagi sebagai grup simetri tetrahedron dan ikosahedron; sistem sejenis untuk grup kompak adalah teori bobot (Tafel 5.3c, 5.9b).</dd>
+</dl>
+</figure>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="sy-tensorrep">
+<h3>Tafel 5.3c · Hasil kali tensor: grup hingga dan spin \(SU(2)\)</h3>
+<p class="cap">Mode grup hingga: urai \(\rho\otimes\sigma\), \(S^2\rho\), \(\Lambda^2\rho\), dan \(\rho^*\) dengan karakter. Mode spin: \(V_{j_1}\otimes V_{j_2}=\bigoplus_{J=|j_1-j_2|}^{j_1+j_2}V_J\) (Clebsch–Gordan) dibaca dari diagram bobot, lalu diuji dua cara: identitas karakter pada sudut acak dan nilai eigen Casimir \(J^2\) yang dihitung pada ruang tensor.</p>
+<div class="ctl"><span class="lbl">Mode</span><div class="seg" id="tr-m" role="group" aria-label="Mode"></div></div>
+<div id="tr-fin"><div class="ctl"><span class="lbl">Grup</span><div class="seg" id="tr-g" role="group" aria-label="Grup"></div></div>
+<div class="ctl"><label>ρ <select id="tr-a" aria-label="Representasi pertama"></select></label><label>σ <select id="tr-b" aria-label="Representasi kedua"></select></label></div></div>
+<div class="params" id="tr-par"></div>
+<div class="dv2">
+<div class="cv c2"><canvas id="tr-cv" aria-label="Diagram bobot atau kelipatan"></canvas><span class="cvlab" id="tr-lab"></span></div>
+<div class="ro" id="tr-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(\chi_{\rho\otimes\sigma}=\chi_\rho\chi_\sigma\); \(\chi_j(\theta)=\sum_{m=-j}^{j}e^{im\theta}\); \(\vec J_{\rm tot}=\vec J\otimes1+1\otimes\vec J\); \(J^2V_J=J(J+1)V_J\) (dengan \(\hbar=1\)).</dd>
+<dt>Parameter</dt><dd>Grup dan dua irrep, atau \(2j_1,2j_2\).</dd>
+<dt>Hasil</dt><dd>Kelipatan, dimensi, uji karakter, spektrum Casimir dengan kelipatannya, aturan \(SO(2)\): muatan bertambah.</dd>
+<dt>Status</dt><dd>Uraian karakter <span class="st st-inv">eksak</span> (hingga); Casimir <span class="st st-num">numerik</span>; aturan Clebsch–Gordan <span class="st st-el">teorema</span>.</dd>
+<dt>Hubungan</dt><dd>Komposisi spin dua partikel (5.8); \(3\otimes\bar3=8\oplus1\) untuk \(SU(3)\) (5.9b); tensor dan simetri Young (5.4a).</dd>
+</dl>
+</figure>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="sy-quantum">
+<h3>Tafel 5.3d · Pengantar grup kuantum dan aljabar Hopf (eksploratif)</h3>
+<p class="cap">Bagian ini konseptual dan eksploratif, bukan mesin simbolik. Ia membangun representasi berdimensi \(n\) dari \(U_q(\mathfrak{sl}_2)\) untuk \(q\) real positif, memeriksa relasi pendefinisian secara numerik, dan memperlihatkan bahwa koproduk \(\Delta\) tidak kokomutatif: menukar faktor tensor bukan peta modul untuk \(q\neq1\). Untuk perbandingan, aljabar grup \(\mathbb C[G]\) adalah aljabar Hopf kokomutatif.</p>
+<div class="params" id="qg-par"></div>
+<div class="dv2">
+<div class="cv c2"><canvas id="qg-cv" aria-label="Bilangan bulat kuantum"></canvas><span class="cvlab">[k]_q = (qᵏ − q⁻ᵏ)/(q − q⁻¹) terhadap q, untuk k = 1…6</span></div>
+<div class="ro" id="qg-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(KEK^{-1}=q^2E\), \(KFK^{-1}=q^{-2}F\), \([E,F]=\frac{K-K^{-1}}{q-q^{-1}}\); \(\Delta K=K\otimes K\), \(\Delta E=E\otimes K+1\otimes E\), \(\Delta F=F\otimes1+K^{-1}\otimes F\) (konvensi Kassel). Konvensi lain menukar letak \(K\) atau memakai \(K^{1/2}\).</dd>
+<dt>Parameter</dt><dd>\(q\) real positif, dimensi \(n\), dimensi faktor kedua \(n'\).</dd>
+<dt>Hasil</dt><dd>Sisa relasi pada \(V_n\) dan \(V_n\otimes V_{n'}\), ukuran ketidak-kokomutatifan, limit \(q\to1\), sifat Hopf \(\mathbb C[G]\) dan dualnya.</dd>
+<dt>Status</dt><dd><span class="st st-num">numerik</span> pada representasi konkret; tidak ada klaim tentang teori umum (matriks R universal, akar satuan, kategori modul).</dd>
+<dt>Hubungan</dt><dd>Untuk \(q=1\) kembali ke \(\mathfrak{sl}_2\) (Tafel 5.2) dengan \(K\to1\), \(H=\lim(K-K^{-1})/(q-q^{-1})\). Asal historis: Drinfeld dan Jimbo (1985), dari model terintegralkan dalam fisika statistik; jalinan dan invarian simpul adalah penerapan lain yang tidak dibahas di laboratorium ini.</dd>
+</dl>
+</figure>
+</div>
+</section>
