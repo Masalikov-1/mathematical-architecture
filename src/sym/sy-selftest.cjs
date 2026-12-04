@@ -94,6 +94,26 @@ function run(SY) {
     tick(); const h = SY.hopfGroupAlgebra(S4); if (!h.antipode || !h.dualCoassoc || !h.dualAntipode || h.dualCocommutative || !SY.hopfGroupAlgebra(SY.Zn(5)).dualCocommutative) return 'Hopf';
   });
 
+  check('5.4', 'Aljabar Clifford: relasi e_a e_b + e_b e_a = 2g_ab eksak untuk 10 signature; dimensi klasifikasi = 2ⁿ; matriks Pauli, Dirac, Weyl, Majorana, kuaternion memenuhi relasi', tick => {
+    for (const [p, q] of [[0, 1], [0, 2], [2, 0], [3, 0], [1, 3], [3, 1], [0, 3], [1, 1], [4, 0], [2, 2]]) { tick(); if (SY.cliffRelations(SY.cliff(p, q)) !== 0 || !SY.classify(p, q).ok) return 'Cl(' + p + ',' + q + ')'; }
+    for (const k in SY.GAMMA) { tick(); if (SY.gammaCheck(SY.GAMMA[k]) > 1e-14) return k; }
+    tick(); if (!SY.GAMMA.majorana.mats.every(M => SY.isReal(M))) return 'Majorana real';
+  });
+  check('5.4', 'Spinor: γ⁵² = 1, {γ⁵, γ^μ} = 0, [S^{μν}, γ⁵] = 0; di basis Weyl S^{μν} blok-diagonal (spinor Weyl invarian), di basis Dirac tidak', tick => {
+    for (const k of ['dirac', 'weyl']) { tick(); const c = SY.spinorChecks(SY.GAMMA[k]); if (c.g5sq > 1e-14 || c.anti > 1e-14 || c.comm > 1e-14 || c.proj > 1e-14) return k; }
+    tick(); if (SY.spinorChecks(SY.GAMMA.weyl).blockDiag > 1e-14 || SY.spinorChecks(SY.GAMMA.dirac).blockDiag < 0.5) return 'blok';
+  });
+  check('5.4', 'Rotasi dalam empat bahasa (Rodrigues, kuaternion qvq̄, rotor RvR̃, adjoin SU(2)) sama; ±U rotasi sama; θ = 2π memberi −1, 4π memberi +1', tick => {
+    const R = SY.rng(8); for (let k = 0; k < 20; k++) { tick(); const r = SY.rotationConsistency([2 * R() - 1, 2 * R() - 1, 2 * R() - 1], 8 * R()); if (Math.max(r.quat, r.rotor, r.su2, r.minusU, r.qmap, r.rmap) > 1e-12) return 'konsistensi'; }
+    tick(); if (SY.rotorOf([0, 0, 1], 2 * Math.PI)[0] > -1 + 1e-12 || SY.rotorOf([0, 0, 1], 4 * Math.PI)[0] < 1 - 1e-12) return '2π/4π';
+  });
+  check('5.4', 'Tensor: V⊗V = (trace) ⊕ (antisimetris) ⊕ (simetris tanpa trace) dengan norma tiap bagian invarian rotasi; ε_ijk invarian: R⊗R⊗R ε = det(R) ε', tick => {
+    const R0 = SY.rng(2), T = [0, 1, 2].map(() => [0, 1, 2].map(() => 2 * R0() - 1)), parts = M => { const tr = (M[0][0] + M[1][1] + M[2][2]) / 3, A = M.map((r, i) => r.map((v, j) => (v - M[j][i]) / 2)), S = M.map((r, i) => r.map((v, j) => (v + M[j][i]) / 2 - (i === j ? tr : 0))); const n = X => Math.sqrt(X.flat().reduce((s, v) => s + v * v, 0)); return [tr, n(A), n(S)]; };
+    for (let k = 0; k < 10; k++) { tick(); const Rm = SY.rodrigues([R0(), R0() - 0.5, 1], 6 * R0()), T2 = SY.rmul(SY.rmul(Rm, T), SY.rT(Rm)), a = parts(T), b = parts(T2); if (a.some((v, i) => !close(v, b[i], 1e-12))) return 'bagian'; }
+    tick(); const Rm = SY.rodrigues([1, 2, 3], 0.9); let m = 0; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) for (let l = 0; l < 3; l++) { let s = 0; for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) for (let c = 0; c < 3; c++) s += Rm[i][a] * Rm[j][b] * Rm[l][c] * SY.eps3(a, b, c); m = Math.max(m, Math.abs(s - SY.eps3(i, j, l))); } if (m > 1e-12) return 'ε';
+  });
+
+  const PRESETS = { bebas: ['(vx^2+vy^2)/2', 2, [1, 0, 0.3, 0.5], 'E px py Lz'], sentral: ['(vx^2+vy^2)/2 + 1/sqrt(x^2+y^2)', 2, [1, 0, 0, 1.1], 'E Lz'], grav: ['(vx^2+vy^2)/2 - y', 2, [0, 0, 1, 2], 'E px'], aniso: ['(vx^2+vy^2)/2 - (x^2+4*y^2)/2', 2, [1, 0.5, 0, 0.3], 'E'], magnet: ['(vx^2+vy^2)/2 + (x*vy - y*vx)/2', 2, [1, 0, 0, 1], 'E Lz'] };
   return out;
 }
 const api = { run: run };

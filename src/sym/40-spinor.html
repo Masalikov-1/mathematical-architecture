@@ -1,0 +1,83 @@
+<section class="band chap" id="spinor" data-nav="5.4 Tensor &amp; spinor">
+<div class="wrap prose">
+<h2>5.4 Tensor, aljabar Clifford, dan spinor</h2>
+<p class="lead">Tensor didefinisikan oleh cara komponennya berubah, bukan oleh susunannya di kertas. Aljabar Clifford mengubah metrik menjadi aturan perkalian, dan dari sana muncul spinor: representasi grup peliput ganda yang tidak turun ke grup rotasi.</p>
+<div class="cols2">
+<div>
+<h3>Tensor</h3>
+<p>Tensor tipe \((r,s)\) pada \(V\) adalah unsur \(V^{\otimes r}\otimes(V^*)^{\otimes s}\), atau peta multilinear dari \(s\) vektor dan \(r\) kovektor. Di bawah perubahan basis \(A\in GL(V)\):
+\[T'^{i}{}_{j}=A^i{}_kT^k{}_l(A^{-1})^l{}_j,\quad T'_{ij}=(A^{-1})^k{}_i(A^{-1})^l{}_jT_{kl},\quad T'^{ij}=A^i{}_kA^j{}_lT^{kl}.\]
+Tiga hukum ini berbeda walaupun ketiganya disimpan sebagai tabel \(3\times3\). Hanya untuk \(A\) ortogonal ketiganya berimpit. Kontraksi yang sah selalu memasangkan indeks atas dengan indeks bawah; \(\operatorname{tr}T^i{}_i\) invarian, sedangkan "trace" \(\sum_iT_{ii}\) tidak, kecuali lewat metrik \(g^{ij}T_{ij}\).</p>
+<div class="box warn"><b>Tensor bukan matriks biasa</b><p>Matriks adalah tabel bilangan setelah basis dipilih. Tipe tensor menentukan hukum perubahan, kontraksi yang boleh, dan invariannya. Bentuk bilinear \(T_{ij}\) dan endomorfisme \(T^i{}_j\) bisa punya tabel yang sama di satu basis dan berbeda di basis lain.</p></div>
+<p><b>Simetri indeks</b>: \(V\otimes V=S^2V\oplus\Lambda^2V\). Di bawah \(SO(3)\) bagian simetris terurai lagi menjadi trace dan bagian simetris tanpa trace: \(3\otimes3=1\oplus3\oplus5\). Untuk \(V^{\otimes k}\) di bawah \(GL(d)\times S_k\): \(V^{\otimes k}=\bigoplus_{\lambda\vdash k}S_\lambda V\otimes M_\lambda\) (dualitas Schur–Weyl), dengan \(\lambda\) diagram Young berbaris paling banyak \(d\).</p>
+</div>
+<div>
+<h3>Aljabar Clifford dan spinor</h3>
+<p><b>Konvensi halaman ini</b>: \(Cl(p,q)\) dibangkitkan \(e_1,\dots,e_n\) (\(n=p+q\)) dengan
+\[e_ae_b+e_be_a=2g_{ab},\qquad g=\mathrm{diag}(\underbrace{+1,\dots,+1}_{p},\underbrace{-1,\dots,-1}_{q}).\]
+Sebagian buku memakai tanda kebalikan (\(e_a^2=-g_{aa}\)); dengan konvensi itu label \(p\) dan \(q\) bertukar. Dimensi \(2^n\), basis blade \(e_{a_1}\cdots e_{a_k}\) dengan \(a_1\lt\dots\lt a_k\).</p>
+<p><b>Spin(n)</b>: hasil kali sejumlah genap vektor satuan; \(\psi\mapsto R\psi\), \(v\mapsto RvR^{-1}\). Peta \(R\mapsto(v\mapsto RvR^{-1})\) adalah homomorfisme \(2:1\) ke \(SO(n)\), dengan kernel \(\{\pm1\}\). Untuk \(n=3\): \(Spin(3)\cong SU(2)\cong\) kuaternion satuan \(\cong S^3\).</p>
+<p><b>Struktur spin</b> pada manifold berorientasi \(M\): angkatan bundle kerangka \(SO(n)\) ke bundle \(Spin(n)\). Ada jika dan hanya jika kelas Stiefel–Whitney \(w_2(M)=0\) (selain \(w_1=0\)), dan bila ada, pilihan-pilihannya dihitung oleh \(H^1(M;\mathbb Z_2)\). Contoh: semua \(S^n\) dan semua 3-manifold terorientasi punya struktur spin; \(\mathbb{CP}^n\) spin jika dan hanya jika \(n\) ganjil, jadi \(\mathbb{CP}^2\) tidak; \(\mathbb{RP}^n\) spin jika dan hanya jika \(n\equiv3\pmod4\). Kelas karakteristik dibahas di <a href="topologi.html#karakteristik">Topologi 4.8</a>.</p>
+</div>
+</div>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="sy-tensor">
+<h3>Tafel 5.4a · Hukum transformasi tensor dan uraian Young</h3>
+<p class="cap">Satu tabel \(T\) yang sama ditafsirkan sebagai tipe \((1,1)\), \((0,2)\), dan \((2,0)\), lalu diubah oleh \(A\). Gambar: bagian simetris tipe \((0,2)\) sebagai permukaan \(T_{ij}x^ix^j=1\) (atau sumbu utamanya bila tak definit) dan bagian antisimetris sebagai vektor aksial; bayangan sebelum perubahan tampak samar. Di bawah: hitungan Schur–Weyl untuk \(V^{\otimes k}\).</p>
+<div class="ctl"><span class="lbl">Perubahan A</span><div class="seg" id="tn-a" role="group" aria-label="Jenis perubahan basis"></div><span class="lbl">Tensor</span><div class="seg" id="tn-t" role="group" aria-label="Tensor"></div></div>
+<div class="params" id="tn-par"></div>
+<div class="dv2">
+<div class="cv drag c3"><canvas id="tn-cv" aria-label="Kuadrik dan vektor aksial tensor"></canvas><span class="cvlab" id="tn-lab"></span></div>
+<div class="ro" id="tn-ro" aria-live="polite"></div>
+</div>
+<div class="params" id="tn-ypar"></div>
+<div class="ro" id="tn-yg" aria-live="polite"></div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>Tiga hukum di atas; \(T=\tfrac13(\operatorname{tr}T)I+T_{(ij)}^{0}+T_{[ij]}\); \(\varepsilon'_{ijk}=\det(A^{-1})\,\varepsilon_{ijk}\) bila \(\varepsilon\) diperlakukan sebagai tensor \((0,3)\); \(d^k=\sum_{\lambda\vdash k}f^\lambda\dim S_\lambda(\mathbb C^d)\).</dd>
+<dt>Parameter</dt><dd>Jenis \(A\) (rotasi, skala, geser, refleksi) dan besarannya; tensor contoh; \(k\) dan \(d\) untuk Young.</dd>
+<dt>Hasil</dt><dd>Komponen tiap tipe, invarian yang bertahan atau gagal, uraian \(1\oplus3\oplus5\), sifat \(\varepsilon\), tabel partisi dengan \(f^\lambda\) (rumus hook) dan \(\dim S_\lambda\).</dd>
+<dt>Status</dt><dd>Perubahan komponen <span class="st st-num">numerik</span>; Schur–Weyl <span class="st st-inv">eksak</span> (bilangan bulat); kuadrik <span class="st st-vis">demonstrasi visual</span>.</dd>
+<dt>Hubungan</dt><dd>Metrik dan tensor kelengkungan di <a href="diferensial.html#metrik">fase 3</a>; representasi \(S^2\), \(\Lambda^2\) di 5.3c; tensor medan \(F_{\mu\nu}\) di 5.7 dan 5.9.</dd>
+</dl>
+</figure>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="sy-clifford">
+<h3>Tafel 5.4b · Aljabar Clifford \(Cl(p,q)\) dan matriks gamma</h3>
+<p class="cap">Tabel perkalian blade dengan tanda konvensi di atas, klasifikasi sebagai aljabar matriks real, dan pemeriksaan himpunan matriks gamma. Matriks gamma fisika dengan \(\eta=\mathrm{diag}(+,-,-,-)\) membangkitkan \(Cl(1,3)\cong M_2(\mathbb H)\); dengan \(\eta=\mathrm{diag}(-,+,+,+)\) (konvensi halaman 5.7) aljabar yang setara adalah \(Cl(3,1)\cong M_4(\mathbb R)\). Keduanya tidak isomorfik sebagai aljabar real, walaupun kompleksifikasinya sama dan grup spinnya isomorfik.</p>
+<div class="params" id="cl-par"></div>
+<div class="ctl"><span class="lbl">Himpunan gamma</span><div class="seg" id="cl-g" role="group" aria-label="Himpunan matriks gamma"></div></div>
+<div class="dv2">
+<div class="cv c2"><canvas id="cl-cv" aria-label="Tabel perkalian blade"></canvas><span class="cvlab" id="cl-lab"></span></div>
+<div class="ro" id="cl-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(e_ae_b+e_be_a=2g_{ab}\); \(\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}\); \(\gamma^5=i\gamma^0\gamma^1\gamma^2\gamma^3\); \(S^{\mu\nu}=\tfrac i4[\gamma^\mu,\gamma^\nu]\); \(P_\pm=\tfrac12(1\pm\gamma^5)\).</dd>
+<dt>Parameter</dt><dd>\(p,q\) (\(n\le5\)), himpunan gamma (Dirac, Weyl, Majorana, Pauli, kuaternion).</dd>
+<dt>Hasil</dt><dd>Tabel blade, sisa relasi Clifford, \(e_a^2\), \(I^2\) dan sentralitas pseudoskalar, klasifikasi dengan cek dimensi real, sisa antikomutator gamma, sifat \(\gamma^5\), keblokdiagonalan generator Lorentz.</dd>
+<dt>Status</dt><dd>Tabel blade dan tanda <span class="st st-inv">eksak</span> (bilangan bulat); klasifikasi <span class="st st-el">teorema</span> (periodisitas 8, Lawson–Michelsohn) dengan cek dimensi; matriks gamma <span class="st st-num">numerik</span>.</dd>
+<dt>Hubungan</dt><dd>\(Cl(3,0)\) dan matriks Pauli (5.8); \(Cl(0,2)\cong\mathbb H\) memberi rotasi pada Tafel 5.4c; spinor Weyl kiri dalam Model Standar (5.9b).</dd>
+</dl>
+</figure>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="sy-spin">
+<h3>Tafel 5.4c · \(Spin(3)\cong SU(2)\to SO(3)\): empat bahasa untuk satu rotasi</h3>
+<p class="cap">Rotasi dengan sumbu \(n\) dan sudut \(\theta\) ditulis sebagai matriks Rodrigues, kuaternion \(q=\cos\tfrac\theta2+\sin\tfrac\theta2\,n\), rotor Clifford, dan matriks \(U\in SU(2)\). Sisipan kanan bawah melacak \(q\) pada lingkaran besar di \(S^3\): setelah \(\theta=2\pi\) kerangka kembali sama, tetapi \(q\) dan \(U\) baru sampai di \(-1\).</p>
+<div class="params" id="sp-par"></div>
+<div class="dv2">
+<div class="cv drag c3"><canvas id="sp-cv" aria-label="Kerangka berputar dan angkatan di SU(2)"></canvas><span class="cvlab" id="sp-lab"></span></div>
+<div class="ro" id="sp-ro" aria-live="polite"></div>
+</div>
+<div class="box warn"><b>Apa yang berganti tanda</b><p>Yang berganti tanda setelah \(2\pi\) adalah vektor di ruang representasi spinor, \(\psi\mapsto-\psi\), bukan benda geometris di \(\mathbb R^3\). Tidak ada benda biasa yang "harus diputar dua kali" untuk kembali; rotasi sebesar \(2\pi\) adalah identitas di \(SO(3)\). Besaran yang bilinear dalam \(\psi\) (seperti \(\psi^\dagger\vec\sigma\psi\)) tidak berubah; tanda relatif hanya muncul bila satu bagian keadaan diputar dan bagian lain tidak, seperti pada eksperimen interferometri neutron (Rauch dkk. 1975; Werner dkk. 1975). Trik sabuk atau piring memperagakan fakta topologis lain, \(\pi_1(SO(3))=\mathbb Z_2\) (loop \(2\pi\) tidak dapat dikerutkan, loop \(4\pi\) dapat), bukan tanda spinor itu sendiri.</p></div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(R(n,\theta)=I+\sin\theta\,[n]_\times+(1-\cos\theta)[n]_\times^2\); \(U=e^{-i\theta\,n\cdot\vec\sigma/2}\); \(R_{ij}=\tfrac12\operatorname{tr}(\sigma_iU\sigma_jU^\dagger)\); rotor \(R=e^{-\theta B/2}\) dengan \(B\) bivektor satuan bidang rotasi.</dd>
+<dt>Parameter</dt><dd>Sudut sumbu \((\vartheta,\varphi)\), sudut rotasi \(\theta\in[0,4\pi]\).</dd>
+<dt>Hasil</dt><dd>Keempat bentuk, sisa konsistensi antar-jalur, \(\|R(-U)-R(U)\|\), \(U(2\pi)=-I\), \(U(4\pi)=I\).</dd>
+<dt>Status</dt><dd>Konsistensi <span class="st st-num">numerik</span>; \(\ker(SU(2)\to SO(3))=\{\pm I\}\) <span class="st st-el">teorema</span>; sisipan <span class="st st-vis">demonstrasi visual</span>; catatan eksperimen <span class="st st-phy">interpretasi fisika</span>.</dd>
+<dt>Hubungan</dt><dd>Ruang liput \(S^3\to\mathbb{RP}^3\cong SO(3)\) di <a href="topologi.html#liputan">Topologi 4.3</a>; spin-½ dan bola Bloch (5.8); \(SL(2,\mathbb C)\to SO^+(1,3)\) (5.7).</dd>
+</dl>
+</figure>
+</div>
+</section>
