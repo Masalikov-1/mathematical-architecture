@@ -1,0 +1,69 @@
+<section class="band chap" id="topologi" data-nav="4.1 Topologi">
+<div class="wrap prose">
+<h2>4.1 Topologi dasar</h2>
+<p class="lead">Topologi menyimpan hanya satu informasi tentang ruang: himpunan mana yang "buka". Dari situ saja lahir kontinuitas, kekompakan, keterhubungan, dan ekuivalensi yang jauh lebih longgar daripada kesebangunan.</p>
+<h3>Definisi</h3>
+<div class="cols2">
+<div>
+<p><b>Ruang topologis</b> \((X,\mathcal T)\): keluarga \(\mathcal T\) subhimpunan yang memuat \(\varnothing\) dan \(X\), tertutup terhadap gabungan sembarang dan irisan berhingga. Anggota \(\mathcal T\) disebut buka; komplemennya tertutup. <b>Lingkungan</b> \(x\) adalah himpunan yang memuat buka berisi \(x\).</p>
+<p><b>Interior, closure, batas</b>: \(\operatorname{int}A=\bigcup\{U\in\mathcal T:U\subseteq A\}\), \(\overline A=X\setminus\operatorname{int}(X\setminus A)\), \(\partial A=\overline A\setminus\operatorname{int}A\).</p>
+<p><b>Kontinu</b>: \(f^{-1}(V)\) buka untuk setiap \(V\) buka. <b>Homeomorfisme</b>: bijeksi kontinu dengan invers kontinu.</p>
+</div>
+<div>
+<p><b>Topologi turunan.</b> Subruang: \(\{U\cap A\}\). Hasil kali: dibangkitkan oleh \(U\times V\). Hasil bagi \(X/{\sim}\): \(V\) buka bila prapetanya di \(X\) buka; inilah cara merekatkan sisi persegi menjadi torus, botol Klein, atau \(\mathbb{RP}^2\).</p>
+<p><b>Kompak</b>: setiap tutupan buka punya subtutupan berhingga (di \(\mathbb R^n\): tertutup dan terbatas, Heine–Borel). <b>Terhubung</b>: tidak dapat dipecah menjadi dua buka tak kosong yang saling asing. <b>Terhubung lintasan</b>: dua titik dihubungkan kurva kontinu. Lintasan ⇒ terhubung, tetapi tidak sebaliknya: kurva sinus topologis \(\{(x,\sin\frac1x)\}\cup\{0\}\times[-1,1]\) terhubung tanpa terhubung lintasan.</p>
+<p><b>Aksioma pemisahan dan keterhitungan</b>: \(T_0\), \(T_1\), Hausdorff \(T_2\); terhitung pertama (basis lokal terhitung) dan kedua (basis terhitung).</p>
+</div>
+</div>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="tp-finite">
+<h3>Tafel 4.1a · Laboratorium ruang topologis hingga</h3>
+<p class="cap">Pada himpunan hingga, setiap aksioma dapat diperiksa tuntas. Centang subhimpunan yang buka; mesin memeriksa aksioma dan menyebut gabungan atau irisan yang hilang. Ketuk titik untuk memilih himpunan \(A\). Diagram adalah praurutan spesialisasi \(x\le y\iff x\in\overline{\{y\}}\).</p>
+<div class="ctl"><span class="lbl">Contoh</span><div class="seg" id="fi-pre" role="group" aria-label="Contoh topologi"></div></div>
+<div class="dv2">
+<div><div class="cv drag c2"><canvas id="fi-cv" aria-label="Titik-titik ruang hingga dan diagram spesialisasi"></canvas><span class="cvlab">ketuk titik untuk memilih A</span></div><div class="cx-tools" id="fi-sets"></div><p><button class="btn" type="button" id="fi-gen">lengkapi menjadi topologi terkecil</button></p></div>
+<div class="ro" id="fi-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(\operatorname{int}A\), \(\overline A\), \(\partial A\) seperti di atas; \(T_0,T_1,T_2\); kontinuitas lewat prapeta.</dd>
+<dt>Parameter</dt><dd>Keluarga buka, himpunan \(A\), peta \(f\colon X\to X\).</dd>
+<dt>Hasil</dt><dd>Status aksioma, \(\operatorname{int}A\), \(\overline A\), \(\partial A\), komponen, pemisahan, kontinuitas \(f\).</dd>
+<dt>Invarian</dt><dd>Semua sifat di atas dipertahankan homeomorfisme. Hasilnya <span class="st st-inv">eksak</span>: pemeriksaan tuntas atas semua subhimpunan.</dd>
+<dt>Hubungan</dt><dd>Lingkaran semu 4 titik ekuivalen homotopi lemah dengan \(S^1\) (McCord 1966): topologi hingga pun dapat "melihat" lubang (4.2, 4.4).</dd>
+</dl>
+</figure>
+</div>
+<div class="wrap prose">
+<h3>Ekuivalensi: dari kaku ke longgar</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Ekuivalensi</th><th>Yang dipertahankan</th><th>Contoh setara</th><th>Contoh tidak setara</th></tr></thead>
+<tbody>
+<tr><td>Isometri</td><td>jarak; maka panjang, sudut, kelengkungan</td><td>dua bola berjari-jari sama</td><td>bola jari-jari 1 dan 2</td></tr>
+<tr><td>Kesebangunan geometris (grup Klein)</td><td>invarian grup: bentuk modulo E(n), Sim(n), …</td><td>dua segitiga sebangun (Sim)</td><td>segitiga dan persegi</td></tr>
+<tr><td>Difeomorfisme</td><td>struktur mulus, dimensi, orientabilitas</td><td>bola dan elipsoid</td><td>bola \(S^7\) baku dan bola eksotis Milnor (homeomorfik, tidak difeomorfik)</td></tr>
+<tr><td>Homeomorfisme</td><td>himpunan buka; kekompakan, keterhubungan, dimensi, batas</td><td>silinder dan anulus; cangkir dan torus</td><td>anulus dan lingkaran</td></tr>
+<tr><td>Ekuivalensi homotopi</td><td>\(\pi_n\), \(H_n\), \(H^n\), \(\chi\)</td><td>anulus, silinder, pita Möbius, \(\mathbb R^2\setminus\{0\}\), \(S^1\)</td><td>\(S^1\) dan \(S^2\)</td></tr>
+</tbody></table></div>
+<p>Setiap baris menyiratkan baris di bawahnya (isometri Riemann adalah difeomorfisme, Myers–Steenrod 1939), tidak sebaliknya. <b>Mengapa bentuk berbeda bisa homeomorfik:</b> homeomorfisme boleh meregang dan menekuk tanpa merobek atau merekatkan. Silinder \(S^1\times[0,1]\) dan anulus \(1\le r\le2\) homeomorfik lewat peta eksplisit \(h(\varphi,z)=(1+z)(\cos\varphi,\sin\varphi)\): kontinu, bijektif, dengan invers \(h^{-1}(x,y)=(\arg(x,y),\,|(x,y)|-1)\) yang juga kontinu. Peta inilah buktinya, bukan animasi di bawah.</p>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="tp-space">
+<h3>Tafel 4.1b · Penjelajah ruang</h3>
+<p class="cap">Pilih ruang. Kanvas kiri: gambar di \(\mathbb R^3\) (sematan, atau imersi bila sematan mustahil). Kanan: poligon fundamental dengan identifikasi sisi, yaitu definisi ruang sebagai topologi hasil bagi. Tabel: invarian menurut teorema; 4.4 dan 4.9 menghitungnya ulang dari triangulasi.</p>
+<div class="ctl"><span class="lbl">Ruang</span><div class="seg" id="sp-s" role="group" aria-label="Ruang"></div></div>
+<div class="params" id="sp-par"></div>
+<div class="dv2">
+<div class="cv drag c3"><canvas id="sp-cv" aria-label="Ruang di R3"></canvas><span class="cvlab" id="sp-lab">seret untuk memutar</span></div>
+<div><svg class="poly-svg" id="sp-poly" viewBox="0 0 320 320" role="img" aria-label="Poligon fundamental"></svg><div class="ro" id="sp-ro" aria-live="polite"></div></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(X=P/{\sim}\) untuk poligon \(P\) dan identifikasi sisi menurut kata sisi; silinder → anulus: \(h_t(\varphi,z)\) interpolasi ke \((1+z)(\cos\varphi,\sin\varphi,0)\).</dd>
+<dt>Parameter</dt><dd>Ruang; deformasi \(t\) (silinder dan anulus).</dd>
+<dt>Hasil</dt><dd>Dimensi, kekompakan, batas, orientabilitas, \(\chi\), \(\pi_1\), homologi, tipe homotopi.</dd>
+<dt>Invarian</dt><dd>Kolom tabel adalah invarian homeomorfisme (dimensi, kompak, batas, orientabilitas) atau homotopi (\(\chi\), \(\pi_1\), \(H_n\)).</dd>
+<dt>Hubungan</dt><dd>Poligon fundamental adalah kompleks sel (CW) yang dihitung di 4.4; botol Klein dan \(\mathbb{RP}^2\) tidak dapat disematkan di \(\mathbb R^3\) (setiap permukaan tertutup di \(\mathbb R^3\) terorientasi).</dd>
+</dl>
+</figure>
+</div>
+</section>

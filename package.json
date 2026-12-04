@@ -4,6 +4,6 @@
   "private": true,
   "type": "module",
   "description": "The Mathematical Architecture of Transformation, Geometry & Invariance",
-  "scripts": { "build": "node build.mjs", "test": "node --test tests/engine.test.mjs tests/dg.test.mjs" },
+  "scripts": { "build": "node build.mjs", "test": "node --test tests/engine.test.mjs tests/dg.test.mjs tests/tp.test.mjs" },
   "devDependencies": { "katex": "0.16.47" }
 }

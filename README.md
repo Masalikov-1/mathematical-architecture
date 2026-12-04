@@ -5,10 +5,11 @@ Penjelajahan interaktif berbahasa Indonesia: dari Program Erlangen Felix Klein (
 **Halaman langsung:** https://masalikov-1.github.io/mathematical-architecture/
 **Laboratorium (fase 2):** https://masalikov-1.github.io/mathematical-architecture/lab.html
 **Geometri diferensial (fase 3):** https://masalikov-1.github.io/mathematical-architecture/diferensial.html
+**Topologi aljabar dan geometri global (fase 4):** https://masalikov-1.github.io/mathematical-architecture/topologi.html
 
 ## Isi
 
-- Peta arsitektur (jaringan 18 struktur) dan 14 bab, dari prasyarat grup sampai sintesis.
+- Peta arsitektur (jaringan 21 struktur) dan 14 bab, dari prasyarat grup sampai sintesis.
 - Setiap bab memuat prasyarat, intuisi, definisi, teorema dan bukti, derivasi, latihan dengan solusi, hubungan, aplikasi, dan bacaan lanjut.
 - 15 visualisasi interaktif (Tafel 1–15), dengan kode warna tetap: biru = objek awal, merah = objek hasil transformasi, kuning = yang invarian.
 - Daftar referensi akademis di akhir halaman.
@@ -56,13 +57,19 @@ Geometri diferensial interaktif, dibangun dalam delapan subfase (satu commit per
 
 Mesinnya ada di `src/diff/dg-*.cjs` (murni, tanpa DOM). Turunan orde 1 dan 2 dihitung eksak dengan bilangan hyper-dual; ekspresi diurai tanpa `eval`.
 
+## Fase 4: Algebraic Topology & Global Geometry Laboratory (`topologi.html`)
+
+Topologi aljabar dan geometri global, dibangun dalam sepuluh subfase (satu commit per subfase). Setiap hasil diberi status: **eksak** (aritmetika bilangan bulat, rasional, atau ℤ₂), **numerik** (kuadratur atau ODE dengan toleransi yang disebut), atau **teorema** (nilai yang dikutip dari teorema yang disebut).
+
+- **4.1 Topologi dasar:** laboratorium ruang topologis hingga (aksioma diperiksa tuntas, interior, closure, batas, T₀/T₁/T₂, kontinuitas), tangga ekuivalensi isometri → homotopi, penjelajah 13 ruang dengan poligon fundamental (botol Klein ditandai sebagai imersi).
+
 ## Uji
 
 ```bash
-npm test           # 20 uji mesin fase 2 + 27 uji mesin geometri diferensial fase 3
+npm test           # uji mesin fase 2, geometri diferensial fase 3, dan topologi fase 4
 ```
 
-Rangkaian yang lebih ringan (`src/lab/selftest.cjs`, `src/diff/dg-selftest.cjs`) juga dapat dijalankan langsung di halaman, bagian *Validasi*.
+Rangkaian yang lebih ringan (`src/lab/selftest.cjs`, `src/diff/dg-selftest.cjs`, `src/topo/tp-selftest.cjs`) juga dapat dijalankan langsung di halaman, bagian *Validasi*.
 
 ## Struktur repo
 
@@ -70,11 +77,14 @@ Rangkaian yang lebih ringan (`src/lab/selftest.cjs`, `src/diff/dg-selftest.cjs`)
 index.html          halaman arsitektur (mandiri, tanpa server)
 lab.html            The Universal Invariance Laboratory (mandiri)
 diferensial.html    Differential Invariance & Geometric Structures (mandiri)
+topologi.html       Algebraic Topology & Global Geometry Laboratory (mandiri)
 src/                sumber halaman arsitektur: bagian HTML per bab dan js/ per visualisasi
 src/lab/            sumber laboratorium: engine.cjs, selftest.cjs, bagian HTML, js/
 src/diff/           sumber fase 3: dg-core/forms/struct/inv.cjs, dg-selftest.cjs, bagian HTML, js/
+src/topo/           sumber fase 4: tp-core/geo/inv.cjs, tp-selftest.cjs, bagian HTML, js/
 tests/              uji node:test untuk mesin
-build.mjs           menyusun index.html, lab.html, dan diferensial.html, merender rumus dengan KaTeX
+build.mjs           menyusun index.html, lab.html, diferensial.html, dan topologi.html, merender rumus dengan KaTeX
+CHANGELOG.md        catatan perubahan per subfase
 package.json        dependensi build (KaTeX)
 .nojekyll           GitHub Pages menyajikan berkas apa adanya
 ```
@@ -83,7 +93,7 @@ package.json        dependensi build (KaTeX)
 
 ```bash
 npm install
-npm run build      # menulis ulang index.html, lab.html, dan diferensial.html
+npm run build      # menulis ulang index.html, lab.html, diferensial.html, dan topologi.html
 ```
 
 Rumus ditulis di `src/*.html` dengan `\( ... \)` untuk inline dan `\[ ... \]` untuk display. Build gagal bila ada rumus yang tidak bisa dirender.

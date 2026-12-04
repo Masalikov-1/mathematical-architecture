@@ -43,18 +43,26 @@ const lab = page([path.join(SRC, '00-head.html')].concat(files(path.join(SRC, 'l
 fs.writeFileSync(path.join(ROOT, 'index.html'), index);
 fs.writeFileSync(path.join(ROOT, 'lab.html'), lab);
 let msg = 'build: ' + BUILD + ' | index: ' + (index.length / 1024).toFixed(0) + ' KB | lab: ' + (lab.length / 1024).toFixed(0) + ' KB';
-/* Fase 3: diferensial.html. Navigasi disusun dari <section … data-nav="…"> yang ada, jadi tiap subfase membangun halaman yang konsisten. */
-const DIFF = path.join(SRC, 'diff');
-if (fs.existsSync(DIFF)) {
+/* Halaman bertahap (fase 3, 4): navigasi disusun dari <section … data-nav="…"> yang ada, jadi tiap subfase membangun halaman yang konsisten. */
+function subpage(dirName, outName, title, jsFiles) {
+  const DIR = path.join(SRC, dirName);
+  if (!fs.existsSync(DIR) || !files(DIR, '.html').length) return;
   const labCss = read(path.join(SRC, 'lab', '00-top.html')).match(/<style>[\s\S]*?<\/style>/)[0];
-  let body = files(DIFF, '.html').map(read).join('\n');
+  const diffCss = dirName === 'diff' ? '' : (read(path.join(SRC, 'diff', '00-top.html')).match(/<style>[\s\S]*?<\/style>/) || [''])[0];
+  let body = files(DIR, '.html').map(read).join('\n');
   const nav = [];
   body.replace(/<section[^>]*\bid="([^"]+)"[^>]*\bdata-nav="([^"]+)"/g, (m, id, lb) => { nav.push('<a href="#' + id + '">' + lb + '</a>'); return m; });
-  body = body.replace('<!--NAV-->', nav.join('')).replace('<!--LABCSS-->', labCss);
-  const dgjs = ['dg-core.cjs', 'dg-forms.cjs', 'dg-struct.cjs', 'dg-inv.cjs', 'dg-selftest.cjs'].map(f => path.join(DIFF, f)).filter(f => fs.existsSync(f));
-  const dpage = pageFrom(read(path.join(SRC, '00-head.html')) + '\n' + body, [core, path.join(SRC, 'js', '02-net.js')].concat(dgjs, files(path.join(DIFF, 'js'), '.js')), 'Invariansi Diferensial &amp; Struktur Geometris');
-  fs.writeFileSync(path.join(ROOT, 'diferensial.html'), dpage);
-  msg += ' | diferensial: ' + (dpage.length / 1024).toFixed(0) + ' KB';
+  body = body.replace('<!--NAV-->', nav.join('')).replace('<!--LABCSS-->', labCss).replace('<!--DIFFCSS-->', diffCss);
+  const js = jsFiles.filter(f => fs.existsSync(f)).concat(fs.existsSync(path.join(DIR, 'js')) ? files(path.join(DIR, 'js'), '.js') : []);
+  const pg = pageFrom(read(path.join(SRC, '00-head.html')) + '\n' + body, js, title);
+  fs.writeFileSync(path.join(ROOT, outName), pg);
+  msg += ' | ' + outName.replace('.html', '') + ': ' + (pg.length / 1024).toFixed(0) + ' KB';
 }
+const DIFF = path.join(SRC, 'diff'), TOPO = path.join(SRC, 'topo'), NET = path.join(SRC, 'js', '02-net.js');
+subpage('diff', 'diferensial.html', 'Invariansi Diferensial &amp; Struktur Geometris',
+  [core, NET].concat(['dg-core.cjs', 'dg-forms.cjs', 'dg-struct.cjs', 'dg-inv.cjs', 'dg-selftest.cjs'].map(f => path.join(DIFF, f))));
+subpage('topo', 'topologi.html', 'Topologi Aljabar &amp; Geometri Global',
+  [core, NET].concat(['dg-core.cjs', 'dg-forms.cjs', 'dg-struct.cjs'].map(f => path.join(DIFF, f)), [path.join(DIFF, 'js', '00-dcore.js')],
+    ['tp-core.cjs', 'tp-geo.cjs', 'tp-inv.cjs', 'tp-selftest.cjs'].map(f => path.join(TOPO, f))));
 console.log(msg + ' | rumus: ' + n + ' | galat: ' + errs);
 if (errs) process.exit(1);
