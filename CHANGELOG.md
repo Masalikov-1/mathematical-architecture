@@ -4,6 +4,14 @@ Perubahan penting proyek ini, per subfase, terbaru di atas. Fase 1–3 (halaman 
 
 Status hasil di halaman topologi: **eksak** (aritmetika bilangan bulat, rasional, ℤ₂), **numerik** (kuadratur atau ODE, toleransi disebut), **teorema** (dikutip dari teorema yang disebut).
 
+## 4.7 Teori Morse — 2026-12-04
+
+Ditambahkan
+- Tafel 4.7 laboratorium Morse: fungsi diketik di torus atau bola, titik kritis lewat jet hyper-dual dan Newton, indeks, deteksi titik merosot, sublevel M^c pada mesh, grafik Betti sublevel, ketaksamaan Morse, Reeb.
+
+Validasi
+- `npm test`: 64 uji lulus. Uji asap keempat halaman lulus.
+
 ## 4.6 Geometri diferensial global — 2026-12-04
 
 Ditambahkan

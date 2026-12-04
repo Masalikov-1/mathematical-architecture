@@ -98,6 +98,15 @@ function run(TP) {
     for (const v of [[0, 1], [0.6, 0.8 / Math.sin(1.2)], [1, 0]]) { tick(); const r = TP.jacobiRay(DG.CH.sph, [1.2, 0.3], v, 4, 900); if (!r.conj || Math.abs(r.conj.s - Math.PI) > 1e-5) return 'konjugat ' + (r.conj && r.conj.s); }
     tick(); if (TP.flatTorusCut([0.3, 0.9]).inj !== 0.5) return 'inj';
   });
+  check('4.7', 'Morse: indeks titik kritis, deteksi titik merosot, Betti sublevel, ketaksamaan lemah/kuat, Σ(−1)^k c_k = χ', tick => {
+    for (const [s, F, c] of [['torus', 'x', [1, 2, 1]], ['torus', 'x+0.3*z', [1, 2, 1]], ['bola', 'z', [1, 0, 1]], ['bola', 'x^2-y^2+0.3*z', [2, 2, 2]]]) {
+      tick(); const cp = TP.criticalPoints(s, F), cc = [0, 0, 0]; if (cp.some(p => p.degenerate)) return s + ' ' + F + ' merosot'; cp.forEach(p => cc[p.index]++);
+      if (cc.join() !== c.join()) return s + ' ' + F + ': ' + cc; const chi = TP.SURFM[s].chi, mi = TP.morseInequalities(cc, s === 'torus' ? [1, 2, 1] : [1, 0, 1]);
+      if (!mi.weak.every(Boolean) || !mi.strong.every(Boolean) || mi.euler[0] !== chi) return 'ketaksamaan ' + s; }
+    tick(); if (!TP.criticalPoints('torus', 'z').every(p => p.degenerate)) return 'tinggi torus vertikal harus merosot';
+    tick(); const M = TP.meshTorus(24), fv = M.V.map(p => p[0]), seq = [-1.9, 0, 1, 2].map(c => { const b = TP.sublevelBetti(M, fv, c); return [b.b0, b.b1, b.b2].join(''); }).join(' ');
+    if (seq !== '100 110 120 121') return 'sublevel ' + seq;
+  });
   return out;
 }
 const api = { run: run };

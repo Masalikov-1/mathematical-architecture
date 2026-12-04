@@ -1,0 +1,41 @@
+<section class="band chap" id="morse" data-nav="4.7 Morse">
+<div class="wrap prose">
+<h2>4.7 Teori Morse</h2>
+<p class="lead">Sebuah fungsi pada manifold dapat membaca topologinya. Naikkan permukaan air \(c\) pada \(f\); bentuk daerah \(\{f\le c\}\) hanya berubah ketika air melewati titik kritis, dan setiap perubahan adalah penempelan satu sel.</p>
+<div class="cols2">
+<div>
+<h3>Definisi</h3>
+<p><b>Titik kritis</b> \(p\): \(df_p=0\). <b>Tak merosot</b>: Hessian \(\big(\partial_i\partial_jf(p)\big)\) invertibel (syarat ini tidak bergantung koordinat di titik kritis). <b>Indeks</b> \(\lambda\): banyak nilai eigen negatif Hessian. <b>Fungsi Morse</b>: semua titik kritis tak merosot.</p>
+<p><b>Lemma Morse.</b> Di sekitar titik kritis tak merosot berindeks \(\lambda\) ada koordinat dengan \(f=f(p)-x_1^2-\cdots-x_\lambda^2+x_{\lambda+1}^2+\cdots+x_n^2\). Akibatnya titik kritis tak merosot terisolasi.</p>
+<p><b>Tidak setiap fungsi mulus adalah fungsi Morse.</b> Fungsi konstan; \(x^3\) di 0; tinggi torus yang direbahkan (seluruh lingkaran atas dan bawah kritis dan merosot). Tetapi fungsi Morse padat dan terbuka dalam \(C^\infty(M)\): gangguan kecil yang generik membuat fungsi apa pun menjadi Morse, misalnya tinggi dalam hampir semua arah.</p>
+</div>
+<div>
+<h3>Teorema</h3>
+<p><b>Tanpa nilai kritis.</b> Bila \(f^{-1}[a,b]\) kompak tanpa titik kritis, \(M^a=\{f\le a\}\) retrak deformasi dari \(M^b\) dan keduanya difeomorfik.</p>
+<p><b>Melewati titik kritis</b> berindeks \(\lambda\) (satu-satunya pada level \(c\)): \(M^{c+\varepsilon}\simeq M^{c-\varepsilon}\cup e^\lambda\). Maka \(M\) ekuivalen homotopi dengan kompleks CW yang punya satu sel-\(\lambda\) per titik kritis berindeks \(\lambda\).</p>
+<p><b>Ketaksamaan Morse</b> (\(c_\lambda\) = banyak titik kritis berindeks \(\lambda\), \(b_\lambda\) Betti atas medan apa pun): lemah \(c_\lambda\ge b_\lambda\); kuat \(\sum_{i\le k}(-1)^{k-i}c_i\ge\sum_{i\le k}(-1)^{k-i}b_i\); dan \(\sum(-1)^\lambda c_\lambda=\chi(M)\).</p>
+<p><b>Reeb.</b> Manifold tertutup dengan fungsi Morse yang hanya punya dua titik kritis homeomorfik dengan bola. (Homeomorfik, bukan difeomorfik: bola eksotis Milnor punya fungsi seperti itu.)</p>
+</div>
+</div>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="tp-morse">
+<h3>Tafel 4.7 · Laboratorium Morse</h3>
+<p class="cap">Pilih permukaan dan fungsi \(f(x,y,z)\) (dibatasi ke permukaan tersemat). Titik kritis dicari dengan jet hyper-dual eksak dari \(f\circ X\) dan dihaluskan dengan Newton. Geser \(c\): daerah biru adalah \(M^c=\{f\le c\}\) pada mesh. Grafik bawah: \(b_0,b_1,b_2\) dari \(M^c\) terhadap \(c\), dengan nilai kritis bertanda.</p>
+<div class="ctl"><span class="lbl">Contoh</span><div class="seg" id="mo-pre" role="group" aria-label="Contoh fungsi"></div></div>
+<div class="expr"><label>f(x, y, z) = <input id="mo-f" spellcheck="false" autocomplete="off" aria-label="Fungsi f"></label></div>
+<div class="params" id="mo-par"></div>
+<div class="dv2">
+<div><div class="cv drag c3"><canvas id="mo-cv" aria-label="Permukaan dan sublevel"></canvas><span class="cvlab">seret untuk memutar · ● min · ◆ pelana · ▲ maks</span></div><div class="cv c1"><canvas id="mo-cv2" aria-label="Betti sublevel terhadap c"></canvas></div></div>
+<div class="ro" id="mo-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(\nabla(f\circ X)(u,v)=0\); indeks = banyak nilai eigen negatif \(\mathrm{Hess}(f\circ X)\); merosot bila \(|\det\mathrm{Hess}|\lt 10^{-7}(1+|\mathrm{tr}|)^2\). Sublevel: subkompleks penuh mesh pada verteks dengan \(f\le c\).</dd>
+<dt>Parameter</dt><dd>Permukaan (torus tegak, bola), ekspresi \(f\), level \(c\).</dd>
+<dt>Hasil</dt><dd>Daftar titik kritis (nilai, indeks, nilai eigen), vektor \(c_\lambda\), ketaksamaan Morse, \(\sum(-1)^\lambda c_\lambda\) vs \(\chi\), Betti sublevel.</dd>
+<dt>Invarian</dt><dd>\(b_\lambda\) dan \(\chi\) topologis; \(c_\lambda\) bergantung \(f\) tetapi dibatasi bawah oleh \(b_\lambda\). Titik kritis <span class="st st-num">numerik</span> (Newton, \(|\nabla|\lt 10^{-9}\)); Betti mesh sublevel <span class="st st-inv">eksak</span> untuk mesh itu, sebagai <span class="st st-num">bukti komputasional</span> tentang \(M^c\).</dd>
+<dt>Hubungan</dt><dd>Sel yang ditempel adalah kompleks CW dari 4.4; \(\sum(-1)^\lambda c_\lambda=\chi\) adalah Poincaré–Hopf untuk \(\nabla f\) (4.6); torus tegak memberi \(c=(1,2,1)=b\), fungsi Morse sempurna.</dd>
+</dl>
+</figure>
+</div>
+</section>

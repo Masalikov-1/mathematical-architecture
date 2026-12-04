@@ -67,6 +67,7 @@ Topologi aljabar dan geometri global, dibangun dalam sepuluh subfase (satu commi
 - **4.4 Homologi dan χ:** mesin homologi simplisial (bentuk normal Smith atas ℤ, Betti ℚ dan ℤ₂, torsi, representatif siklus), uji permukaan lewat link verteks, klasifikasi permukaan, pembangun permukaan sel Σ_g,b dan N_k,b.
 - **4.5 Kohomologi dan de Rham:** H^k lewat jalur SNF terpisah dan koefisien universal, cup product (T² vs S¹∨S¹∨S², ℝP² atas ℤ₂), bentuk tertutup vs eksak, periode di torus.
 - **4.6 Geometri global:** Gauss–Bonnet pada lima permukaan dan tudung bertepi, kipas geodesik dengan medan Jacobi dan titik konjugat, lokus potong torus datar, Hopf–Rinow, Bonnet–Myers, Cartan–Hadamard.
+- **4.7 Teori Morse:** titik kritis lewat jet hyper-dual dan Newton, indeks, deteksi titik merosot (bukan fungsi Morse), Betti sublevel, ketaksamaan Morse lemah dan kuat.
 
 ## Uji
 
