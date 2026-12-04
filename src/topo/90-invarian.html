@@ -1,0 +1,67 @@
+<section class="band chap" id="invarian-t" data-nav="4.9 Mesin invarian">
+<div class="wrap prose">
+<h2>4.9 Mesin invarian topologis</h2>
+<p class="lead">Mesin ini menyusun profil invarian dua ruang dan membandingkannya. Aturannya keras: perbedaan pada satu invarian adalah bukti; kesamaan pada semua invarian yang dihitung bukan bukti, kecuali ada teorema klasifikasi untuk kelas ruang tersebut.</p>
+<div class="cols2">
+<div>
+<p><b>Tiga jenis asal.</b> Setiap sel tabel diberi asal: <span class="st st-inv">eksak</span> dihitung dari kompleks dengan aritmetika bilangan bulat; <span class="st st-el">teorema</span> dikutip dari teorema untuk ruang itu (misalnya kekompakan bidang tertusuk); "tidak dihitung" bila mesin tidak punya cara yang sah. Halaman ini tidak memakai nilai numerik dalam kesimpulan topologis.</p>
+<p><b>Dua tingkat invarian.</b> Invarian homotopi (\(\chi\), \(H_k\), \(H^k\), \(\pi_1\), gelanggang cup) dan invarian homeomorfisme yang bukan invarian homotopi (dimensi, kekompakan, banyak komponen batas, orientabilitas untuk manifold, genus). Perbedaan tingkat pertama memisahkan tipe homotopi; perbedaan tingkat kedua saja hanya memisahkan kelas homeomorfisme.</p>
+</div>
+<div>
+<p><b>Empat kesimpulan yang mungkin.</b></p>
+<ul>
+<li><b>Tidak ekuivalen homotopi</b>: suatu invarian homotopi berbeda.</li>
+<li><b>Tidak homeomorfik</b>: invarian homotopi sama (sejauh dihitung), invarian homeomorfisme berbeda.</li>
+<li><b>Homeomorfik (teorema)</b>: keduanya permukaan kompak terhubung yang lolos uji permukaan, dan tripel (orientabilitas, \(\chi\), batas) sama.</li>
+<li><b>Tidak dapat disimpulkan</b>: semua sama, tetapi tidak ada teorema yang menutup celahnya. Contoh: graf theta dan buket dua lingkaran (ekuivalen homotopi, tidak homeomorfik, dan mesin tidak dapat membedakannya).</li>
+</ul>
+<p><b>Batas π₁.</b> Dua presentasi grup hanya dibandingkan bila keduanya bernama baku; masalah isomorfisme grup berpresentasi hingga tidak dapat diputuskan.</p>
+</div>
+</div>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="tp-inv">
+<h3>Tafel 4.9a · Bandingkan dua ruang</h3>
+<p class="cap">Pilih pasangan contoh, atau ruang A dan B sendiri (katalog, permukaan sel \(\Sigma_{g,b}\) dan \(N_{k,b}\), atau kompleks yang diketik). Kolom "asal" menunjukkan dari mana setiap nilai berasal.</p>
+<div class="ctl"><span class="lbl">Pasangan</span><div class="seg" id="iv-pre" role="group" aria-label="Pasangan contoh"></div></div>
+<div class="cx-tools">
+<label class="chk">A <select id="iv-a" aria-label="Ruang A"></select></label>
+<label class="chk">B <select id="iv-b" aria-label="Ruang B"></select></label>
+</div>
+<div class="expr" id="iv-cxw" hidden><label>kompleks sendiri <input id="iv-cx" value="0 2; 2 1; 0 3; 3 1; 0 4; 4 1" spellcheck="false" autocomplete="off" aria-label="Simpleks maksimal kompleks sendiri"></label></div>
+<div class="ro" id="iv-ro" aria-live="polite"></div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>Profil: \(\dim\), kompak, \(\#\partial\), \(b_0\), orientabilitas, \(\chi\), \(H_*(\mathbb Z)\), \(b_*(\mathbb Q)\), \(b_*(\mathbb Z_2)\), \(H^*(\mathbb Z)\), \(\pi_1\), genus, cup \(H^1\times H^1\to H^2\).</dd>
+<dt>Parameter</dt><dd>Dua sumber: katalog, sel \((g,k,b)\), atau kompleks simplisial.</dd>
+<dt>Hasil</dt><dd>Tabel perbandingan dengan asal setiap nilai, dan satu dari empat kesimpulan beserta alasannya.</dd>
+<dt>Invarian</dt><dd>Kesimpulan "berbeda" sahih secara logis (kontraposisi invariansi). Kesimpulan "homeomorfik" hanya lewat teorema klasifikasi permukaan kompak. Semua nilai <span class="st st-inv">eksak</span> atau <span class="st st-el">teorema</span>.</dd>
+<dt>Hubungan</dt><dd>Memakai mesin 4.2 (\(\pi_1\)), 4.4 (homologi, uji permukaan), 4.5 (kohomologi, cup).</dd>
+</dl>
+</figure>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="tp-net">
+<h3>Tafel 4.9b · Jaringan topologi aljabar dan geometri global</h3>
+<p class="cap">Ketuk simpul untuk deskripsi, hubungan, dan tautan ke eksperimen. Tujuh jenis hubungan dibedakan; jaringan sengaja tidak berbentuk rantai derivasi.</p>
+<div class="legend">
+<span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="currentColor" stroke-width="1.6"/></svg>definisi</span>
+<span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="currentColor" stroke-width="1.6" stroke-dasharray="12 5"/></svg>generalisasi</span>
+<span><svg width="34" height="10"><line x1="0" y1="3" x2="34" y2="3" stroke="currentColor" stroke-width="1.3"/><line x1="0" y1="7" x2="34" y2="7" stroke="currentColor" stroke-width="1.3"/></svg>struktural</span>
+<span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4"/></svg>representasi</span>
+<span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="currentColor" stroke-width="1.6" stroke-dasharray="8 3 2 3"/></svg>teorema</span>
+<span><svg width="40" height="10"><path d="M8 1 L1 5 L8 9z" fill="currentColor"/><line x1="8" y1="5" x2="32" y2="5" stroke="currentColor" stroke-width="1.4"/><path d="M32 1 L39 5 L32 9z" fill="currentColor"/></svg>korespondensi</span>
+<span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="currentColor" stroke-width="1.6" stroke-dasharray="1.5 4"/></svg>aplikasi</span>
+</div>
+<div class="scroll"><svg class="net" id="tn-svg" viewBox="0 0 900 700" width="900" height="700" role="img" aria-label="Jaringan dua puluh tiga konsep topologi aljabar dan geometri global dengan tujuh jenis hubungan"></svg></div>
+<div class="info" id="tn-info" aria-live="polite"><h4>Ketuk sebuah simpul</h4><p>Misalnya <b>Karakteristik Euler</b>: ia menerima panah dari homologi (definisi lewat Betti), dari teori Morse (teorema), dan mengirim panah teorema ke Gauss–Bonnet dan klasifikasi permukaan.</p></div>
+</figure>
+</div>
+<div class="wrap prose">
+<h3>Membaca jaringan</h3>
+<ul>
+<li><b>Dua pintu masuk.</b> Topologi masuk dari Program Erlangen sebagai geometri grup terbesar, \(\mathrm{Homeo}(X)\) (generalisasi), dan dari manifold mulus fase 3 (definisi). Kompleks simplisial dan CW adalah <em>representasi</em> ruang, bukan ruangnya.</li>
+<li><b>Teorema sebagai jembatan.</b> Hurewicz (\(\pi_1\to H_1\)), koefisien universal (\(H\to H^*\)), de Rham (bentuk ↔ kohomologi), Gauss–Bonnet dan Chern–Weil (kelengkungan → kelas), Morse (fungsi → sel). Setiap jembatan punya hipotesis; tidak ada yang berlaku "secara universal".</li>
+<li><b>Lokal ke global.</b> Kelengkungan, bentuk, dan koneksi adalah data lokal; kelas karakteristik, \(\chi\), dan \(H^*\) adalah bayangan globalnya. Yang lokal berubah di bawah deformasi, yang global tidak.</li>
+</ul>
+</div>
+</section>

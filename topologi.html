@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="202612041207-4.8">
+<meta name="build" content="202612041207-4.9">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Topologi Aljabar &amp; Geometri Global</title>
 <meta name="description" content="Penjelajahan interaktif dari Program Erlangen Klein, grup transformasi, geometri proyektif, grup Lie, tensor, kuaternion, spinor, teori representasi, sampai fiber bundle dan kelengkungan.">
@@ -263,7 +263,7 @@ table.iv-tab th small,table.iv-tab td small{color:var(--mut)}
 </div>
 </header>
 <nav class="toc" aria-label="Bagian halaman">
-<a href="index.html">← Arsitektur</a><a href="lab.html">Lab invarian</a><a href="diferensial.html">Geometri diferensial</a><a href="#pengantar-t">Pengantar</a><a href="#topologi">4.1 Topologi</a><a href="#homotopi">4.2 Homotopi</a><a href="#liputan">4.3 Ruang liput</a><a href="#homologi">4.4 Homologi</a><a href="#kohomologi">4.5 Kohomologi</a><a href="#global">4.6 Geometri global</a><a href="#morse">4.7 Morse</a><a href="#karakteristik">4.8 Kelas karakteristik</a>
+<a href="index.html">← Arsitektur</a><a href="lab.html">Lab invarian</a><a href="diferensial.html">Geometri diferensial</a><a href="#pengantar-t">Pengantar</a><a href="#topologi">4.1 Topologi</a><a href="#homotopi">4.2 Homotopi</a><a href="#liputan">4.3 Ruang liput</a><a href="#homologi">4.4 Homologi</a><a href="#kohomologi">4.5 Kohomologi</a><a href="#global">4.6 Geometri global</a><a href="#morse">4.7 Morse</a><a href="#karakteristik">4.8 Kelas karakteristik</a><a href="#invarian-t">4.9 Mesin invarian</a>
 </nav>
 <main>
 
@@ -829,6 +829,74 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 </div>
 </section>
 
+<section class="band chap" id="invarian-t" data-nav="4.9 Mesin invarian">
+<div class="wrap prose">
+<h2>4.9 Mesin invarian topologis</h2>
+<p class="lead">Mesin ini menyusun profil invarian dua ruang dan membandingkannya. Aturannya keras: perbedaan pada satu invarian adalah bukti; kesamaan pada semua invarian yang dihitung bukan bukti, kecuali ada teorema klasifikasi untuk kelas ruang tersebut.</p>
+<div class="cols2">
+<div>
+<p><b>Tiga jenis asal.</b> Setiap sel tabel diberi asal: <span class="st st-inv">eksak</span> dihitung dari kompleks dengan aritmetika bilangan bulat; <span class="st st-el">teorema</span> dikutip dari teorema untuk ruang itu (misalnya kekompakan bidang tertusuk); "tidak dihitung" bila mesin tidak punya cara yang sah. Halaman ini tidak memakai nilai numerik dalam kesimpulan topologis.</p>
+<p><b>Dua tingkat invarian.</b> Invarian homotopi (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">χ</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8491em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span></span></span></span></span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, gelanggang cup) dan invarian homeomorfisme yang bukan invarian homotopi (dimensi, kekompakan, banyak komponen batas, orientabilitas untuk manifold, genus). Perbedaan tingkat pertama memisahkan tipe homotopi; perbedaan tingkat kedua saja hanya memisahkan kelas homeomorfisme.</p>
+</div>
+<div>
+<p><b>Empat kesimpulan yang mungkin.</b></p>
+<ul>
+<li><b>Tidak ekuivalen homotopi</b>: suatu invarian homotopi berbeda.</li>
+<li><b>Tidak homeomorfik</b>: invarian homotopi sama (sejauh dihitung), invarian homeomorfisme berbeda.</li>
+<li><b>Homeomorfik (teorema)</b>: keduanya permukaan kompak terhubung yang lolos uji permukaan, dan tripel (orientabilitas, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">χ</span></span></span></span>, batas) sama.</li>
+<li><b>Tidak dapat disimpulkan</b>: semua sama, tetapi tidak ada teorema yang menutup celahnya. Contoh: graf theta dan buket dua lingkaran (ekuivalen homotopi, tidak homeomorfik, dan mesin tidak dapat membedakannya).</li>
+</ul>
+<p><b>Batas π₁.</b> Dua presentasi grup hanya dibandingkan bila keduanya bernama baku; masalah isomorfisme grup berpresentasi hingga tidak dapat diputuskan.</p>
+</div>
+</div>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="tp-inv">
+<h3>Tafel 4.9a · Bandingkan dua ruang</h3>
+<p class="cap">Pilih pasangan contoh, atau ruang A dan B sendiri (katalog, permukaan sel <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord">Σ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">b</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> dan <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">b</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span>, atau kompleks yang diketik). Kolom "asal" menunjukkan dari mana setiap nilai berasal.</p>
+<div class="ctl"><span class="lbl">Pasangan</span><div class="seg" id="iv-pre" role="group" aria-label="Pasangan contoh"></div></div>
+<div class="cx-tools">
+<label class="chk">A <select id="iv-a" aria-label="Ruang A"></select></label>
+<label class="chk">B <select id="iv-b" aria-label="Ruang B"></select></label>
+</div>
+<div class="expr" id="iv-cxw" hidden><label>kompleks sendiri <input id="iv-cx" value="0 2; 2 1; 0 3; 3 1; 0 4; 4 1" spellcheck="false" autocomplete="off" aria-label="Simpleks maksimal kompleks sendiri"></label></div>
+<div class="ro" id="iv-ro" aria-live="polite"></div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>Profil: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mop">dim</span></span></span></span>, kompak, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">#</span><span class="mord" style="margin-right:0.0556em;">∂</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, orientabilitas, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">χ</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1757em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∗</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathbb">Z</span><span class="mclose">)</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1757em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∗</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathbb">Q</span><span class="mclose">)</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1757em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∗</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathbb">Z</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6887em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∗</span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathbb">Z</span><span class="mclose">)</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, genus, cup <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span>.</dd>
+<dt>Parameter</dt><dd>Dua sumber: katalog, sel <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">b</span><span class="mclose">)</span></span></span></span>, atau kompleks simplisial.</dd>
+<dt>Hasil</dt><dd>Tabel perbandingan dengan asal setiap nilai, dan satu dari empat kesimpulan beserta alasannya.</dd>
+<dt>Invarian</dt><dd>Kesimpulan "berbeda" sahih secara logis (kontraposisi invariansi). Kesimpulan "homeomorfik" hanya lewat teorema klasifikasi permukaan kompak. Semua nilai <span class="st st-inv">eksak</span> atau <span class="st st-el">teorema</span>.</dd>
+<dt>Hubungan</dt><dd>Memakai mesin 4.2 (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>), 4.4 (homologi, uji permukaan), 4.5 (kohomologi, cup).</dd>
+</dl>
+</figure>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="tp-net">
+<h3>Tafel 4.9b · Jaringan topologi aljabar dan geometri global</h3>
+<p class="cap">Ketuk simpul untuk deskripsi, hubungan, dan tautan ke eksperimen. Tujuh jenis hubungan dibedakan; jaringan sengaja tidak berbentuk rantai derivasi.</p>
+<div class="legend">
+<span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="currentColor" stroke-width="1.6"/></svg>definisi</span>
+<span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="currentColor" stroke-width="1.6" stroke-dasharray="12 5"/></svg>generalisasi</span>
+<span><svg width="34" height="10"><line x1="0" y1="3" x2="34" y2="3" stroke="currentColor" stroke-width="1.3"/><line x1="0" y1="7" x2="34" y2="7" stroke="currentColor" stroke-width="1.3"/></svg>struktural</span>
+<span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4"/></svg>representasi</span>
+<span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="currentColor" stroke-width="1.6" stroke-dasharray="8 3 2 3"/></svg>teorema</span>
+<span><svg width="40" height="10"><path d="M8 1 L1 5 L8 9z" fill="currentColor"/><line x1="8" y1="5" x2="32" y2="5" stroke="currentColor" stroke-width="1.4"/><path d="M32 1 L39 5 L32 9z" fill="currentColor"/></svg>korespondensi</span>
+<span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="currentColor" stroke-width="1.6" stroke-dasharray="1.5 4"/></svg>aplikasi</span>
+</div>
+<div class="scroll"><svg class="net" id="tn-svg" viewBox="0 0 900 700" width="900" height="700" role="img" aria-label="Jaringan dua puluh tiga konsep topologi aljabar dan geometri global dengan tujuh jenis hubungan"></svg></div>
+<div class="info" id="tn-info" aria-live="polite"><h4>Ketuk sebuah simpul</h4><p>Misalnya <b>Karakteristik Euler</b>: ia menerima panah dari homologi (definisi lewat Betti), dari teori Morse (teorema), dan mengirim panah teorema ke Gauss–Bonnet dan klasifikasi permukaan.</p></div>
+</figure>
+</div>
+<div class="wrap prose">
+<h3>Membaca jaringan</h3>
+<ul>
+<li><b>Dua pintu masuk.</b> Topologi masuk dari Program Erlangen sebagai geometri grup terbesar, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">Homeo</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="mclose">)</span></span></span></span> (generalisasi), dan dari manifold mulus fase 3 (definisi). Kompleks simplisial dan CW adalah <em>representasi</em> ruang, bukan ruangnya.</li>
+<li><b>Teorema sebagai jembatan.</b> Hurewicz (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>), koefisien universal (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6887em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6887em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∗</span></span></span></span></span></span></span></span></span></span></span>), de Rham (bentuk ↔ kohomologi), Gauss–Bonnet dan Chern–Weil (kelengkungan → kelas), Morse (fungsi → sel). Setiap jembatan punya hipotesis; tidak ada yang berlaku "secara universal".</li>
+<li><b>Lokal ke global.</b> Kelengkungan, bentuk, dan koneksi adalah data lokal; kelas karakteristik, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">χ</span></span></span></span>, dan <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6887em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6887em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∗</span></span></span></span></span></span></span></span></span></span></span> adalah bayangan globalnya. Yang lokal berubah di bawah deformasi, yang global tidak.</li>
+</ul>
+</div>
+</section>
+
 </main>
 <footer class="band foot"><div class="wrap"><p>Algebraic Topology &amp; Global Geometry Laboratory, fase 4 dari The Mathematical Architecture of Transformation, Geometry &amp; Invariance. Homologi, kohomologi, grup fundamental, dan invarian kombinatorik dihitung eksak dengan aritmetika bilangan bulat, rasional, dan ℤ₂ (bentuk normal Smith). Integral kelengkungan, geodesik, dan titik konjugat adalah perhitungan numerik dengan toleransi yang disebut. Status "teorema" berarti nilai dikutip dari teorema yang disebut, bukan dibuktikan oleh program. Kembali ke <a href="index.html">arsitektur</a>, <a href="lab.html">laboratorium invarian</a>, atau <a href="diferensial.html">geometri diferensial</a>.</p></div></footer>
 
@@ -959,7 +1027,7 @@ function netWidget(svgId,infoId,nodes,edges){
     const s=clip(a,b.x,b.y),t=clip(b,a.x,a.y);
     const g=mk('g',{'class':'eg'},gE);e.g=g;
     const ang=Math.atan2(t[1]-s[1],t[0]-s[0]);
-    const dash=e.k==='q'||e.k==='gen'?'6 4':e.k==='s'?'1.5 4':null;
+    const dash=e.k==='q'||e.k==='gen'?'6 4':e.k==='s'?'1.5 4':e.k==='gz'?'12 5':e.k==='thm'?'8 3 2 3':null;
     if(e.k==='c'){const ox=-Math.sin(ang)*2.2,oy=Math.cos(ang)*2.2;
       [1,-1].forEach(sg=>mk('line',{x1:s[0]+ox*sg,y1:s[1]+oy*sg,x2:t[0]+ox*sg-Math.cos(ang)*6,y2:t[1]+oy*sg-Math.sin(ang)*6,'class':'ed'},g));}
     else{const ln=mk('line',{x1:s[0],y1:s[1],x2:t[0],y2:t[1],'class':'ed'},g);if(dash)ln.setAttribute('stroke-dasharray',dash);}
@@ -1010,6 +1078,7 @@ widget('viz-map',()=>{
     {id:'Phi',x:340,y:600,label:'Fisika matematis',d:'Relativitas, mekanika kuantum, teori gauge, mekanika klasik.'},
     {id:'Mf',x:800,y:470,label:'Manifold mulus',lab:[['diferensial.html#manifold','atlas dan ruang singgung (fase 3)']],d:'Ruang yang lokal seperti ℝⁿ, direkatkan transisi mulus; tempat hidup medan tensor, metrik, dan bundle singgung (fase 3, 3.1).'},
     {id:'Om',x:800,y:600,label:'Bentuk diferensial',lab:[['diferensial.html#bentuk','bentuk dan Stokes (fase 3)']],d:'Seksi Λᵏ T*M; d, ∧, ⋆, integrasi, teorema Stokes, kohomologi de Rham (fase 3, 3.2).'},
+    {id:'Top',x:450,y:690,label:'Topologi aljabar, global',lab:[['topologi.html#homologi','homologi dan χ (fase 4)'],['topologi.html#global','Gauss–Bonnet (fase 4)'],['topologi.html#karakteristik','kelas karakteristik (fase 4)']],d:'Invarian yang bertahan di bawah homeomorfisme dan homotopi: π₁, homologi, kohomologi, χ, kelas karakteristik. Bayangan global dari struktur lokal (fase 4).'},
     {id:'K',x:560,y:600,label:'Kelengkungan',lab:[['diferensial.html#kelengkungan','kelengkungan dan holonomi (fase 3)']],d:'Tensor Riemann, kelengkungan Gauss, kelengkungan koneksi F, holonomi (Bab 13).'}
   ];
   const E=[
@@ -1043,7 +1112,10 @@ widget('viz-map',()=>{
     {a:'D',b:'Phi',k:'k',lab:'gauge',d:'potensial gauge = koneksi, kuat medan = kelengkungan.'},
     {a:'Mf',b:'Om',k:'k',lab:'Λᵏ',d:'bentuk-k adalah seksi Λᵏ T*M.'},
     {a:'Om',b:'K',k:'k',lab:'F=dA+A∧A',lt:0.5,dy:-8,d:'kelengkungan sebagai bentuk-2 bernilai aljabar Lie.'},
-    {a:'O',b:'Mf',k:'s',lab:'Lie',d:'grup Lie adalah manifold mulus.'}
+    {a:'O',b:'Mf',k:'s',lab:'Lie',d:'grup Lie adalah manifold mulus.'},
+    {a:'K',b:'Top',k:'thm',lab:'Gauss–Bonnet',lt:0.45,dx:46,d:'∬K dA = 2πχ; Chern–Weil: kelengkungan menentukan kelas karakteristik (fase 4).'},
+    {a:'Om',b:'Top',k:'two',lab:'de Rham',lt:0.4,dy:-8,d:'kohomologi de Rham ≅ kohomologi real: bentuk diferensial membaca topologi.'},
+    {a:'Top',b:'Phi',k:'s',lab:'kuantisasi',lt:0.5,dx:-40,d:'kebulatan c₁ dan kuantisasi muatan monopol; fase topologis.'}
   ];
   return netWidget('map-svg','map-info',N,E);
 });
@@ -2806,6 +2878,96 @@ Object.assign(TP, { torusForm: torusForm, lineIntegral: lineIntegral, curlForm: 
 if (typeof module === 'object' && module.exports) module.exports = TP;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
+/* TP (bagian 3): Topological Invariance Engine. Menyusun profil invarian sebuah ruang dan membandingkan dua ruang.
+   Setiap nilai diberi asal: 'eksak' (dihitung dari kompleks dengan aritmetika bilangan bulat), 'teorema' (nilai yang dikutip
+   dari teorema untuk ruang itu), atau 'tidak dihitung'. Kesimpulan "homeomorfik" hanya diberikan bila ada teorema klasifikasi. */
+(function (root) {
+'use strict';
+const TP = (typeof module === 'object' && module.exports) ? require('./tp-geo.cjs') : root.TP;
+
+const sup = n => String(n).split('').map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('');
+function grp(rank, tors) { const p = []; if (rank) p.push(rank === 1 ? 'ℤ' : 'ℤ' + sup(rank)); (tors || []).forEach(t => p.push('ℤ/' + t)); return p.length ? p.join(' ⊕ ') : '0'; }
+function surfPi1(g, k, b) {
+  if (b > 0) { const r = (k > 0 ? k : 2 * g) + b - 1; return r === 0 ? 'trivial {e}' : r === 1 ? 'ℤ' : 'grup bebas F' + r; }
+  if (k > 0) return k === 1 ? 'ℤ/2' : k === 2 ? 'grup botol Klein ⟨a, b | a²b²⟩' : '⟨a₁…a' + k + ' | a₁²⋯a' + k + '²⟩';
+  return g === 0 ? 'trivial {e}' : g === 1 ? 'ℤ × ℤ' : 'grup permukaan genus ' + g + ' ⟨a₁,b₁,…,a' + g + ',b' + g + ' | Π[aᵢ,bᵢ]⟩';
+}
+/* src: {cat:id} | {cw:[g,k,b]} | {cx:[[…]], name} */
+function profile(src) {
+  const P = { rows: {} }, put = (k, v, how, note) => (P.rows[k] = { v: v, how: how, note: note || '' });
+  let C = null, K = null;
+  if (src.cat) {
+    const c = TP.CAT[src.cat]; P.name = c.name; P.cat = c;
+    put('dim', c.dim, 'teorema'); put('compact', c.compact, 'teorema'); put('bd', c.bd, 'teorema'); put('orient', c.orient, 'teorema');
+    if (c.K) { K = TP.complex(c.K()); C = TP.chain(K); } else { K = TP.cplx('S1'); C = TP.chain(K); P.viaRetract = true; }
+    put('pi1', c.pi1, 'teorema');
+  } else if (src.cw) {
+    const [g, k, b] = src.cw; C = TP.surfaceCW(g, k, b); P.name = (k ? 'permukaan tak terorientasi N' + k : 'permukaan genus ' + g) + (b ? ' dengan ' + b + ' batas' : '');
+    put('dim', 2, 'teorema'); put('compact', true, 'teorema'); put('bd', b, 'teorema'); put('orient', !k, 'teorema'); put('pi1', surfPi1(g, k, b), 'teorema'); P.surface = { g: g, k: k, b: b };
+  } else {
+    K = TP.complex(src.cx); C = TP.chain(K); P.name = src.name || 'kompleks sendiri';
+    put('dim', K.dim, 'eksak'); put('compact', true, 'eksak', 'kompleks simplisial hingga selalu kompak');
+  }
+  const Hm = TP.homology(C), Co = TP.cohomology(C), how = P.viaRetract ? 'eksak (lewat retrak deformasi)' : 'eksak';
+  put('comp', Hm[0].betti, how); put('chi', TP.euler(C) * (P.viaRetract ? 1 : 1), how);
+  /* buang derajat atas yang nol agar ruang berdimensi berbeda tetapi sehomologi dibandingkan dengan benar */
+  const trim = a => { const b = a.slice(); while (b.length > 1 && (b[b.length - 1] === 0 || b[b.length - 1] === '0')) b.pop(); return b; };
+  put('H', trim(Hm.map(h => grp(h.betti, h.torsion))), how); put('bQ', trim(Hm.map(h => h.betti)), how); put('b2', trim(Hm.map(h => h.betti2)), how);
+  put('Hco', trim(Co.map(h => grp(h.rank, h.torsion))), how);
+  if (K) {
+    if (K.dim <= 2 && !P.viaRetract) { const p = TP.pi1(K); if (!P.rows.pi1) put('pi1', p.name || ('⟨' + p.ngen + ' generator | ' + p.rels.map(r => TP.wordText(r)).join(', ') + '⟩'), 'eksak (presentasi + Tietze)'); else P.pi1calc = p; }
+    if (K.dim === 2 && !P.viaRetract) { const si = TP.surfaceInfo(K); P.surfInfo = si; if (si.surface) { const o = TP.orientable(K); if (!P.rows.orient || P.rows.orient.how !== 'teorema') put('orient', o.orientable, 'eksak'); if (!P.rows.bd || P.rows.bd.how !== 'teorema') put('bd', si.b, 'eksak'); P.orientCalc = o; } }
+    if (K.dim === 2 && !P.viaRetract && Hm[2] && (Hm[2].betti || Hm[2].betti2)) P.cup = cupSummary(K, C);
+  }
+  if (P.surface) { const s = P.surface; P.rows.genus = { v: s.k ? s.k + ' (genus tak terorientasi)' : s.g, how: 'teorema' }; }
+  else if (P.rows.orient && P.rows.orient.v !== null && P.rows.dim.v === 2 && P.rows.compact.v === true && P.rows.comp.v === 1 && P.rows.bd.v !== null) {
+    const chi = P.rows.chi.v, b = P.rows.bd.v; P.rows.genus = { v: P.rows.orient.v ? (2 - chi - b) / 2 : (2 - chi - b) + ' (genus tak terorientasi)', how: 'eksak (dari χ, batas, orientasi)' };
+  }
+  P.C = C; P.K = K; P.Hm = Hm; P.Co = Co; P.key = JSON.stringify(src);
+  return P;
+}
+/* struktur cup H¹ × H¹ → H² atas Q (dan ℤ₂) pada kompleks-2 */
+function cupSummary(K, C) {
+  const out = {};
+  for (const [F, mod, nm] of [[TP.FQ, 0, 'Q'], [TP.FZ2, 2, 'Z2']]) {
+    const a = TP.reps(C, 1, F, true), z = TP.reps(C, 2, F, false);
+    if (!z.length) { out[nm] = { nonzero: false, table: [], dimH1: a.length }; continue; }
+    const tab = a.map(x => a.map(y => TP.pair(TP.cup(K, 1, x, 1, y, mod), z[0], mod)));
+    out[nm] = { nonzero: tab.some(r => r.some(v => v)), table: tab, dimH1: a.length };
+  }
+  return out;
+}
+const CANON = s => /^(trivial \{e\}|ℤ|ℤ × ℤ|ℤ\/\d+|grup bebas F\d+|grup botol Klein.*|grup permukaan genus \d+.*)$/.test(s);
+const fmt = v => (Array.isArray(v) ? v.join(', ') : v === true ? 'ya' : v === false ? 'tidak' : v === null || v === undefined ? '—' : String(v));
+const ROWS = [
+  ['dim', 'dimensi', 'homeo'], ['compact', 'kompak', 'homeo'], ['bd', 'komponen batas', 'homeo'], ['comp', 'komponen terhubung (b₀)', 'homotopi'],
+  ['orient', 'terorientasi', 'homeo'], ['chi', 'karakteristik Euler χ', 'homotopi'], ['H', 'homologi H₀, H₁, … (ℤ)', 'homotopi'], ['bQ', 'Betti atas ℚ', 'homotopi'],
+  ['b2', 'Betti atas ℤ₂', 'homotopi'], ['Hco', 'kohomologi H⁰, H¹, … (ℤ)', 'homotopi'], ['pi1', 'grup fundamental π₁', 'homotopi'], ['genus', 'genus', 'homeo']
+];
+function compare(A, B) {
+  const rows = ROWS.map(([k, name, kind]) => { const a = A.rows[k], b = B.rows[k], va = a ? fmt(a.v) : '—', vb = b ? fmt(b.v) : '—';
+    const known = a && b && a.v !== null && b.v !== null && a.v !== undefined && b.v !== undefined;
+    let same = known ? va === vb : null;
+    /* π1: nama baku saling tak isomorfik; presentasi mentah tidak dapat dibandingkan (masalah isomorfisme grup tak terputuskan) */
+    if (k === 'pi1' && known && va !== vb && (!CANON(va) || !CANON(vb))) same = null;
+    return { key: k, name: name, kind: kind, a: va, b: vb, howA: a ? a.how : 'tidak dihitung', howB: b ? b.how : 'tidak dihitung', same: same }; });
+  const cupA = A.cup && A.cup.Q, cupB = B.cup && B.cup.Q;
+  if (A.cup || B.cup) rows.push({ key: 'cup', name: 'cup H¹ × H¹ → H² (ℚ) tak nol?', kind: 'homotopi', a: cupA ? fmt(cupA.nonzero) : 'tidak ada H²', b: cupB ? fmt(cupB.nonzero) : 'tidak ada H²', howA: 'eksak', howB: 'eksak', same: cupA && cupB ? cupA.nonzero === cupB.nonzero : null });
+  const difH = rows.filter(r => r.same === false && r.kind === 'homotopi'), difT = rows.filter(r => r.same === false && r.kind === 'homeo');
+  let verdict, reason;
+  /* permukaan sah: sel (g,k,b), entri katalog berdimensi 2 yang manifold, atau kompleks yang lolos uji link verteks */
+  const surf = P => P.rows.dim.v === 2 && P.rows.compact.v === true && P.rows.comp.v === 1 && P.rows.orient && P.rows.orient.v !== null && P.rows.bd && P.rows.bd.v !== null && !!(P.surface || (P.cat && P.cat.orient !== null && P.surfInfo && P.surfInfo.surface) || (!P.cat && P.surfInfo && P.surfInfo.surface));
+  if (A.key && A.key === B.key) { verdict = 'homeo'; reason = 'Sumber yang sama: peta identitas adalah homeomorfisme. Kesimpulan ini tidak berasal dari perbandingan invarian.'; }
+  else if (difH.length) { verdict = 'beda-homotopi'; reason = 'Invarian homotopi berbeda (' + difH.map(r => r.name).join('; ') + '): ruang ini tidak ekuivalen homotopi, jadi juga tidak homeomorfik.'; }
+  else if (difT.length) { verdict = 'beda-homeo'; reason = 'Semua invarian homotopi yang dihitung sama, tetapi invarian homeomorfisme berbeda (' + difT.map(r => r.name).join('; ') + '): tidak homeomorfik. Ruang ini mungkin ekuivalen homotopi (misalnya anulus dan lingkaran).'; }
+  else if (surf(A) && surf(B)) { verdict = 'homeo'; reason = 'Keduanya permukaan kompak terhubung dengan keterorientasian, χ, dan banyak komponen batas yang sama. Menurut teorema klasifikasi permukaan kompak, keduanya homeomorfik. Kesimpulan ini datang dari teorema, bukan dari kecocokan angka saja.'; }
+  else { verdict = 'tak-tentu'; reason = 'Semua invarian yang dihitung sama. Ini TIDAK membuktikan homeomorfisme atau ekuivalensi homotopi: invarian yang sama tidak selalu cukup, dan untuk kelas ruang ini tidak ada teorema klasifikasi yang dipakai di sini.'; }
+  return { rows: rows, verdict: verdict, reason: reason };
+}
+Object.assign(TP, { grp: grp, surfPi1: surfPi1, profile: profile, cupSummary: cupSummary, compare: compare, ROWS: ROWS, fmtInv: fmt });
+if (typeof module === 'object' && module.exports) module.exports = TP;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
 /* Rangkaian validasi mesin topologi (peramban dan node). run(TP) → [{sub, name, ok, n, detail}].
    Hasil topologi kombinatorik adalah perhitungan eksak; kuadratur dan ODE adalah bukti numerik untuk teorema yang disebut. */
 (function (root) {
@@ -2922,6 +3084,12 @@ function run(TP) {
   check('4.8', 'Stiefel–Whitney lewat formula Wu: w₁ = 0 ⇔ terorientasi, w₂[M] = χ mod 2 (S², T², ℝP², botol Klein)', tick => {
     for (const id of ['S2', 'T2', 'RP2', 'klein']) { tick(); const K = TP.cplx(id), w = TP.wuClass(K); if (!w || w.degenerate) return id + ' tanpa kelas fundamental ℤ₂';
       if (w.w1zero !== TP.orientable(K).orientable) return id + ' w₁'; if (w.w2 !== (((TP.CAT[id].chi % 2) + 2) % 2)) return id + ' w₂'; }
+  });
+  check('4.9', 'Mesin invarian: kesimpulan untuk pasangan baku (T² vs K, anulus vs S¹, silinder vs anulus, T² vs S¹∨S¹∨S², ℝP² vs N₁)', tick => {
+    const want = [[{ cat: 'T2' }, { cat: 'klein' }, 'beda-homotopi'], [{ cat: 'anulus' }, { cat: 'S1' }, 'beda-homeo'], [{ cat: 'silinder' }, { cat: 'anulus' }, 'homeo'], [{ cat: 'T2' }, { cat: 'wedge' }, 'beda-homotopi'],
+      [{ cat: 'RP2' }, { cw: [0, 1, 0] }, 'homeo'], [{ cat: 'mobius' }, { cat: 'silinder' }, 'beda-homeo'], [{ cat: 'tusuk' }, { cat: 'S1' }, 'beda-homeo'], [{ cat: 'delapan' }, { cx: [[0, 2], [2, 1], [0, 3], [3, 1], [0, 4], [4, 1]], name: 'graf theta' }, 'tak-tentu'],
+      [{ cat: 'delapan' }, { cat: 'delapan' }, 'homeo'], [{ cat: 'klein' }, { cx: [[0, 1, 2], [0, 3, 4]] }, 'beda-homotopi'], [{ cat: 'T2' }, { cw: [1, 0, 0] }, 'homeo']];
+    for (const [a, b, v] of want) { tick(); const r = TP.compare(TP.profile(a), TP.profile(b)); if (r.verdict !== v) return (a.cat || a.cw) + '|' + (b.cat || b.cw) + ': ' + r.verdict; }
   });
   return out;
 }
@@ -3758,6 +3926,93 @@ widget('tp-sw', el => {
     ro.innerHTML = kv(rows);
   }
   return draw;
+});
+
+/* 4.9 Mesin invarian topologis dan jaringan tujuh jenis hubungan */
+widget('tp-inv', el => {
+  const ro = $('#iv-ro', el), sa = $('#iv-a', el), sb = $('#iv-b', el), cxw = $('#iv-cxw', el), cxi = $('#iv-cx', el);
+  const CW = [['0,0,0', 'Σ₀ = S²'], ['1,0,0', 'Σ₁ = T²'], ['2,0,0', 'Σ₂'], ['3,0,0', 'Σ₃'], ['0,0,1', 'Σ₀,₁ (cakram)'], ['0,0,2', 'Σ₀,₂ (anulus)'], ['1,0,1', 'Σ₁,₁'], ['0,1,0', 'N₁ = ℝP²'], ['0,2,0', 'N₂ = botol Klein'], ['0,3,0', 'N₃'], ['0,1,1', 'N₁,₁ (Möbius)']];
+  const opts = Object.keys(TP.CAT).map(k => '<option value="cat:' + k + '">' + esc(TP.CAT[k].name) + '</option>').join('') + CW.map(c => '<option value="cw:' + c[0] + '">sel ' + c[1] + '</option>').join('') + '<option value="cx">kompleks sendiri…</option>';
+  sa.innerHTML = opts; sb.innerHTML = opts;
+  const PRE = [['cat:T2|cat:klein', 'T² vs botol Klein'], ['cat:anulus|cat:S1', 'anulus vs S¹'], ['cat:silinder|cat:anulus', 'silinder vs anulus'], ['cat:T2|cat:wedge', 'T² vs S¹∨S¹∨S²'],
+    ['cat:RP2|cw:0,1,0', 'ℝP² vs N₁ (sel)'], ['cat:mobius|cat:silinder', 'Möbius vs silinder'], ['cat:tusuk|cat:S1', 'ℝ²∖{0} vs S¹'], ['cat:delapan|cx', 'buket vs graf theta'], ['cw:0,3,0|cw:1,0,0', 'N₃ vs T²']];
+  segBtns($('#iv-pre', el), PRE, PRE[0][0], v => { const [a, b] = v.split('|'); sa.value = a; sb.value = b; if (b === 'cx') cxi.value = '0 2; 2 1; 0 3; 3 1; 0 4; 4 1'; run(); });
+  [sa, sb].forEach(s => s.addEventListener('change', () => { setPressed($('#iv-pre', el), ''); run(); }));
+  cxi.addEventListener('change', run); cxi.addEventListener('keydown', e => { if (e.key === 'Enter') run(); });
+  const src = v => { if (v === 'cx') { const p = parseCx(cxi.value); return { cx: p.max, name: 'kompleks sendiri' }; } const [t, r] = v.split(':'); return t === 'cat' ? { cat: r } : { cw: r.split(',').map(Number) }; };
+  const how = h => (/^eksak/.test(h) ? '<span class="st st-inv">' + esc(h) + '</span>' : h === 'teorema' ? '<span class="st st-el">teorema</span>' : '<span class="st st-undef">' + esc(h) + '</span>');
+  const TITLE = { 'beda-homotopi': 'Tidak ekuivalen homotopi, maka tidak homeomorfik', 'beda-homeo': 'Tidak homeomorfik', homeo: 'Homeomorfik', 'tak-tentu': 'Tidak dapat disimpulkan' };
+  function run() {
+    cxw.hidden = sa.value !== 'cx' && sb.value !== 'cx';
+    try {
+      const A = TP.profile(src(sa.value)), B = TP.profile(src(sb.value)), r = TP.compare(A, B);
+      const tab = '<div class="scroll"><table class="kv cmp-tab iv-tab"><thead><tr><th>invarian</th><td class="v">A: ' + esc(A.name) + '</td><td class="v">asal</td><td class="v">B: ' + esc(B.name) + '</td><td class="v">asal</td><td class="v">sama?</td></tr></thead><tbody>' +
+        r.rows.map(x => '<tr><th scope="row">' + x.name + ' <small>(' + (x.kind === 'homotopi' ? 'homotopi' : 'homeo') + ')</small></th><td class="v">' + esc(x.a) + '</td><td class="v">' + how(x.howA) + '</td><td class="v">' + esc(x.b) + '</td><td class="v">' + how(x.howB) + '</td><td class="v">' + (x.same === null ? '?' : x.same ? '=' : '<b>≠</b>') + '</td></tr>').join('') + '</tbody></table></div>';
+      const beda = /^beda/.test(r.verdict);
+      ro.innerHTML = tab + '<div class="verdict' + (beda ? ' beda' : '') + '"><b>' + TITLE[r.verdict] + '</b><p>' + esc(r.reason) + '</p></div>' +
+        '<p class="small">"?" berarti nilai tidak dapat dibandingkan secara sah (misalnya presentasi π₁ tanpa nama baku) atau tidak dihitung.</p>';
+    } catch (e) { errBox(ro, e); }
+  }
+  sa.value = 'cat:T2'; sb.value = 'cat:klein'; run();
+});
+
+widget('tp-net', () => {
+  const N = [
+    { id: 'Erl', x: 120, y: 45, label: 'Program Erlangen', lab: [['index.html#erlangen', 'Bab 2'], ['index.html#hierarki', 'hierarki geometri']], d: 'Klein 1872: geometri = ruang beserta grup transformasi. Topologi adalah anggota paling longgar hierarki: grupnya Homeo(X), dan yang tersisa hanya invarian kasar.' },
+    { id: 'Top', x: 400, y: 45, label: 'Ruang topologis', lab: [['#topologi', '4.1 topologi dasar'], ['#tp-finite', 'ruang hingga']], d: 'Himpunan dengan keluarga buka. Kontinuitas, kekompakan, keterhubungan, homeomorfisme.' },
+    { id: 'Mf', x: 690, y: 45, label: 'Manifold mulus', lab: [['diferensial.html#manifold', '3.1 atlas']], d: 'Ruang topologis Hausdorff terhitung kedua dengan atlas mulus (fase 3).' },
+    { id: 'Hpt', x: 100, y: 135, label: 'Homotopi', lab: [['#tp-retract', 'retrak deformasi']], d: 'Deformasi kontinu peta; ekuivalensi homotopi melonggarkan homeomorfisme dan melupakan dimensi.' },
+    { id: 'Cx', x: 330, y: 135, label: 'Kompleks simplisial, CW', lab: [['#tp-homology', 'mesin homologi'], ['#tp-surface', 'permukaan sel']], d: 'Representasi kombinatorik ruang lewat simpleks atau sel. Triangulasi berbeda dari ruang yang sama memberi invarian yang sama.' },
+    { id: 'Om', x: 600, y: 135, label: 'Bentuk diferensial', lab: [['diferensial.html#bentuk', '3.2 bentuk dan Stokes']], d: 'Seksi Λᵏ T*M dengan d, d∘d = 0, dan teorema Stokes (fase 3).' },
+    { id: 'K', x: 820, y: 135, label: 'Kelengkungan', lab: [['diferensial.html#kelengkungan', '3.5 kelengkungan'], ['#tp-gb', 'Gauss–Bonnet']], d: 'Invarian lokal metrik atau koneksi (K, Riemann, F). Bukan invarian topologis: berubah di bawah deformasi.' },
+    { id: 'Pi1', x: 110, y: 235, label: 'Grup fundamental π₁', lab: [['#tp-loop', 'loop dan lilitan'], ['#tp-pi1', 'kalkulator π₁']], d: 'Kelas homotopi loop berbasis dengan perangkaian. Bisa tidak abelian (F₂).' },
+    { id: 'H', x: 390, y: 235, label: 'Homologi', lab: [['#tp-homology', 'mesin homologi']], d: 'Hₖ = ker ∂ / im ∂ dari kompleks rantai; Betti dan torsi lewat bentuk normal Smith.' },
+    { id: 'Hc', x: 540, y: 235, label: 'Kohomologi', lab: [['#tp-cohom', 'UCT dan cup']], d: 'Hᵏ dari kokantai, δ = ∂ᵀ. Tidak identik dengan homologi: torsi naik satu derajat (UCT).' },
+    { id: 'dR', x: 700, y: 235, label: 'Kohomologi de Rham', lab: [['#tp-derham', 'tertutup, eksak, periode']], d: 'Bentuk tertutup modulo bentuk eksak. Tertutup tidak selalu eksak; lemma Poincaré hanya lokal.' },
+    { id: 'Cov', x: 110, y: 335, label: 'Ruang liput', lab: [['#tp-cover', 'angkatan lintasan']], d: 'Peta yang lokal berlapis-lapis; angkatan lintasan dan homotopi. Cartan–Hadamard: untuk K ≤ 0, exp_p adalah liputan universal (4.6).' },
+    { id: 'Chi', x: 390, y: 335, label: 'Karakteristik Euler χ', lab: [['#tp-homology', 'χ dua cara'], ['#tp-surface', 'rumus permukaan']], d: 'χ = Σ(−1)ᵏfₖ = Σ(−1)ᵏbₖ: dari triangulasi, tetapi tidak bergantung padanya.' },
+    { id: 'Cup', x: 580, y: 335, label: 'Gelanggang cup', lab: [['#tp-cohom', 'tabel cup']], d: 'Hasil kali H^p × H^q → H^(p+q). Membedakan T² dari S¹∨S¹∨S² walaupun grupnya sama.' },
+    { id: 'GB', x: 830, y: 410, label: 'Gauss–Bonnet', lab: [['#tp-gb', 'Gauss–Bonnet'], ['#tp-global', 'geodesik global']], d: '∬K dA + ∮k_g ds = 2πχ. Kelengkungan lokal dipaksa oleh topologi; titik konjugat dan lokus potong melengkapi gambaran global (Hopf–Rinow, Bonnet–Myers).' },
+    { id: 'Cls', x: 100, y: 435, label: 'Klasifikasi permukaan', lab: [['#tp-surface', 'pembangun permukaan'], ['#tp-inv', 'mesin invarian']], d: 'Permukaan kompak terhubung ditentukan oleh orientabilitas, χ, dan banyak batas. Satu-satunya jalan halaman ini menyimpulkan homeomorfisme.' },
+    { id: 'Mor', x: 260, y: 435, label: 'Teori Morse', lab: [['#tp-morse', 'laboratorium Morse']], d: 'Titik kritis tak merosot berindeks λ menempel sel-λ. Tidak setiap fungsi mulus adalah fungsi Morse.' },
+    { id: 'PD', x: 430, y: 435, label: 'Dualitas Poincaré', lab: [['#tp-cohom', 'cup tak merosot']], d: 'Pada manifold tertutup terorientasi berdimensi n, Hᵏ ≅ Hₙ₋ₖ; pasangan cup tak merosot (atas ℤ₂ tanpa orientasi).' },
+    { id: 'Bnd', x: 690, y: 435, label: 'Bundle vektor (3.6)', lab: [['diferensial.html#bundle', '3.6 bundle']], d: 'Bundle lokal trivial yang dapat terpelintir secara global; koneksi dan kelengkungan F (fase 3).' },
+    { id: 'CW', x: 830, y: 480, label: 'Chern–Weil', lab: [['#tp-chern', 'bundle U(1) atas S²']], d: 'Polinomial invarian dalam F memberi bentuk tertutup; kelas de Rham-nya tidak bergantung koneksi.' },
+    { id: 'CC', x: 560, y: 530, label: 'Kelas karakteristik', lab: [['#tp-chern', 'c₁'], ['#tp-sw', 'Stiefel–Whitney']], d: 'w, e, c, p: kelas kohomologi alami yang mengukur pelintiran bundle.' },
+    { id: 'Data', x: 200, y: 625, label: 'Homologi persisten', lab: [['#tp-morse', 'filtrasi sublevel']], d: 'Penerapan: Betti filtrasi sublevel atau Vietoris–Rips pada data titik, dilacak lintas skala.' },
+    { id: 'Gauge', x: 780, y: 625, label: 'Kuantisasi muatan', lab: [['#tp-chern', 'c₁ bulat']], d: 'Penerapan dalam fisika: fluks monopol Dirac terkuantisasi karena c₁ bulat.' }
+  ];
+  const E = [
+    { a: 'Erl', b: 'Top', k: 'gz', lab: 'Homeo(X)', d: 'topologi sebagai geometri grup terbesar dalam hierarki Klein.' },
+    { a: 'Top', b: 'Mf', k: 'k', d: 'manifold mulus didefinisikan di atas ruang topologis.' },
+    { a: 'Top', b: 'Hpt', k: 'k', d: 'homotopi adalah peta kontinu X × [0,1] → Y.' },
+    { a: 'Top', b: 'Cx', k: 'q', lab: 'triangulasi', lt: 0.45, d: 'kompleks merepresentasikan ruang secara kombinatorik; invarian tidak bergantung pilihan representasi.' },
+    { a: 'Hpt', b: 'Pi1', k: 'k', d: 'π₁ = kelas homotopi loop.' },
+    { a: 'Pi1', b: 'Cov', k: 'two', lab: 'Galois', dx: 30, d: 'liputan terhubung ↔ subgrup π₁; dek ≅ π₁/H untuk liputan normal.' },
+    { a: 'Pi1', b: 'H', k: 'thm', lab: 'Hurewicz', d: 'H₁ ≅ π₁ᵃᵇ untuk ruang terhubung lintasan.' },
+    { a: 'Cx', b: 'H', k: 'k', lab: '∂', d: 'homologi didefinisikan dari kompleks rantai.' },
+    { a: 'H', b: 'Hc', k: 'thm', lab: 'UCT', d: 'koefisien universal: Hᵏ ≅ ℤ^(bₖ) ⊕ Tₖ₋₁; keduanya tidak identik.' },
+    { a: 'Hc', b: 'Cup', k: 'c', lab: '⌣', d: 'kohomologi membawa struktur gelanggang.' },
+    { a: 'Cup', b: 'PD', k: 'c', d: 'dualitas Poincaré = pasangan cup tak merosot pada manifold tertutup.' },
+    { a: 'H', b: 'Chi', k: 'k', lab: 'Σ(−1)ᵏbₖ', dx: 44, d: 'χ didefinisikan dari bilangan Betti.' },
+    { a: 'Mor', b: 'Chi', k: 'thm', lab: 'Σ(−1)^λ c_λ', lt: 0.62, dx: 52, dy: 8, d: 'jumlah bertanda titik kritis sama dengan χ.' },
+    { a: 'Mor', b: 'Cx', k: 'q', lab: 'sel', lt: 0.35, dx: -14, d: 'fungsi Morse memberi dekomposisi CW: satu sel-λ per titik kritis berindeks λ.' },
+    { a: 'Chi', b: 'Cls', k: 'thm', lab: 'klasifikasi', lt: 0.62, dx: -20, dy: -12, d: '(orientabilitas, χ, batas) lengkap untuk permukaan kompak terhubung.' },
+    { a: 'Mf', b: 'Om', k: 'k', d: 'bentuk-k adalah seksi Λᵏ T*M.' },
+    { a: 'Om', b: 'dR', k: 'k', lab: 'tertutup/eksak', dx: 52, d: 'H_dR = bentuk tertutup modulo bentuk eksak.' },
+    { a: 'dR', b: 'Hc', k: 'two', lab: 'de Rham', dy: -16, d: 'H_dR(M) ≅ H(M; ℝ) lewat integrasi pada rantai.' },
+    { a: 'Mf', b: 'K', k: 'k', lab: 'g → R', d: 'metrik pada manifold menentukan kelengkungan.' },
+    { a: 'K', b: 'GB', k: 'thm', lab: '∬K dA', dx: 30, d: 'integral total kelengkungan.' },
+    { a: 'Chi', b: 'GB', k: 'thm', lab: '= 2πχ', lt: 0.75, dy: -8, d: 'ruas kanan Gauss–Bonnet.' },
+    { a: 'GB', b: 'CW', k: 'gz', d: 'Gauss–Bonnet adalah kasus Chern–Weil untuk TM (kelas Euler).' },
+    { a: 'Bnd', b: 'CW', k: 'k', d: 'koneksi dan kelengkungan F pada bundle.' },
+    { a: 'Bnd', b: 'CC', k: 'k', d: 'kelas karakteristik didefinisikan untuk bundle.' },
+    { a: 'CW', b: 'CC', k: 'q', lab: 'P(F)', d: 'kelas direpresentasikan oleh bentuk kelengkungan.' },
+    { a: 'Cup', b: 'CC', k: 'c', lt: 0.4, d: 'kelas karakteristik hidup di gelanggang kohomologi; w₂ = w₁² untuk permukaan (Wu).' },
+    { a: 'CC', b: 'Gauge', k: 's', d: 'kuantisasi muatan sebagai kebulatan c₁.' },
+    { a: 'Mor', b: 'Data', k: 's', lab: 'filtrasi', dx: -30, d: 'homologi persisten melacak Betti sublevel lintas skala.' }
+  ];
+  return netWidget('tn-svg', 'tn-info', N, E);
 });
 
 }

@@ -9,7 +9,7 @@ Penjelajahan interaktif berbahasa Indonesia: dari Program Erlangen Felix Klein (
 
 ## Isi
 
-- Peta arsitektur (jaringan 21 struktur) dan 14 bab, dari prasyarat grup sampai sintesis.
+- Peta arsitektur (jaringan 22 struktur) dan 14 bab, dari prasyarat grup sampai sintesis.
 - Setiap bab memuat prasyarat, intuisi, definisi, teorema dan bukti, derivasi, latihan dengan solusi, hubungan, aplikasi, dan bacaan lanjut.
 - 15 visualisasi interaktif (Tafel 1–15), dengan kode warna tetap: biru = objek awal, merah = objek hasil transformasi, kuning = yang invarian.
 - Daftar referensi akademis di akhir halaman.
@@ -69,6 +69,7 @@ Topologi aljabar dan geometri global, dibangun dalam sepuluh subfase (satu commi
 - **4.6 Geometri global:** Gauss–Bonnet pada lima permukaan dan tudung bertepi, kipas geodesik dengan medan Jacobi dan titik konjugat, lokus potong torus datar, Hopf–Rinow, Bonnet–Myers, Cartan–Hadamard.
 - **4.7 Teori Morse:** titik kritis lewat jet hyper-dual dan Newton, indeks, deteksi titik merosot (bukan fungsi Morse), Betti sublevel, ketaksamaan Morse lemah dan kuat.
 - **4.8 Kelas karakteristik:** Chern–Weil untuk bundle U(1) atas S² (c₁ bulat di bawah deformasi koneksi), kelas Stiefel–Whitney permukaan lewat formula Wu, tabel w, e, c, p.
+- **4.9 Mesin invarian:** profil invarian dengan asal setiap nilai dan empat kesimpulan (tidak ekuivalen homotopi, tidak homeomorfik, homeomorfik lewat teorema, tidak dapat disimpulkan); jaringan 23 konsep dengan tujuh jenis hubungan; simpul baru di peta utama.
 
 ## Uji
 

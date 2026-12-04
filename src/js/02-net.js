@@ -11,7 +11,7 @@ function netWidget(svgId,infoId,nodes,edges){
     const s=clip(a,b.x,b.y),t=clip(b,a.x,a.y);
     const g=mk('g',{'class':'eg'},gE);e.g=g;
     const ang=Math.atan2(t[1]-s[1],t[0]-s[0]);
-    const dash=e.k==='q'||e.k==='gen'?'6 4':e.k==='s'?'1.5 4':null;
+    const dash=e.k==='q'||e.k==='gen'?'6 4':e.k==='s'?'1.5 4':e.k==='gz'?'12 5':e.k==='thm'?'8 3 2 3':null;
     if(e.k==='c'){const ox=-Math.sin(ang)*2.2,oy=Math.cos(ang)*2.2;
       [1,-1].forEach(sg=>mk('line',{x1:s[0]+ox*sg,y1:s[1]+oy*sg,x2:t[0]+ox*sg-Math.cos(ang)*6,y2:t[1]+oy*sg-Math.sin(ang)*6,'class':'ed'},g));}
     else{const ln=mk('line',{x1:s[0],y1:s[1],x2:t[0],y2:t[1],'class':'ed'},g);if(dash)ln.setAttribute('stroke-dasharray',dash);}
@@ -62,6 +62,7 @@ widget('viz-map',()=>{
     {id:'Phi',x:340,y:600,label:'Fisika matematis',d:'Relativitas, mekanika kuantum, teori gauge, mekanika klasik.'},
     {id:'Mf',x:800,y:470,label:'Manifold mulus',lab:[['diferensial.html#manifold','atlas dan ruang singgung (fase 3)']],d:'Ruang yang lokal seperti ℝⁿ, direkatkan transisi mulus; tempat hidup medan tensor, metrik, dan bundle singgung (fase 3, 3.1).'},
     {id:'Om',x:800,y:600,label:'Bentuk diferensial',lab:[['diferensial.html#bentuk','bentuk dan Stokes (fase 3)']],d:'Seksi Λᵏ T*M; d, ∧, ⋆, integrasi, teorema Stokes, kohomologi de Rham (fase 3, 3.2).'},
+    {id:'Top',x:450,y:690,label:'Topologi aljabar, global',lab:[['topologi.html#homologi','homologi dan χ (fase 4)'],['topologi.html#global','Gauss–Bonnet (fase 4)'],['topologi.html#karakteristik','kelas karakteristik (fase 4)']],d:'Invarian yang bertahan di bawah homeomorfisme dan homotopi: π₁, homologi, kohomologi, χ, kelas karakteristik. Bayangan global dari struktur lokal (fase 4).'},
     {id:'K',x:560,y:600,label:'Kelengkungan',lab:[['diferensial.html#kelengkungan','kelengkungan dan holonomi (fase 3)']],d:'Tensor Riemann, kelengkungan Gauss, kelengkungan koneksi F, holonomi (Bab 13).'}
   ];
   const E=[
@@ -95,7 +96,10 @@ widget('viz-map',()=>{
     {a:'D',b:'Phi',k:'k',lab:'gauge',d:'potensial gauge = koneksi, kuat medan = kelengkungan.'},
     {a:'Mf',b:'Om',k:'k',lab:'Λᵏ',d:'bentuk-k adalah seksi Λᵏ T*M.'},
     {a:'Om',b:'K',k:'k',lab:'F=dA+A∧A',lt:0.5,dy:-8,d:'kelengkungan sebagai bentuk-2 bernilai aljabar Lie.'},
-    {a:'O',b:'Mf',k:'s',lab:'Lie',d:'grup Lie adalah manifold mulus.'}
+    {a:'O',b:'Mf',k:'s',lab:'Lie',d:'grup Lie adalah manifold mulus.'},
+    {a:'K',b:'Top',k:'thm',lab:'Gauss–Bonnet',lt:0.45,dx:46,d:'∬K dA = 2πχ; Chern–Weil: kelengkungan menentukan kelas karakteristik (fase 4).'},
+    {a:'Om',b:'Top',k:'two',lab:'de Rham',lt:0.4,dy:-8,d:'kohomologi de Rham ≅ kohomologi real: bentuk diferensial membaca topologi.'},
+    {a:'Top',b:'Phi',k:'s',lab:'kuantisasi',lt:0.5,dx:-40,d:'kebulatan c₁ dan kuantisasi muatan monopol; fase topologis.'}
   ];
   return netWidget('map-svg','map-info',N,E);
 });

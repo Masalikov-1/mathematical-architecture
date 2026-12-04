@@ -4,6 +4,19 @@ Perubahan penting proyek ini, per subfase, terbaru di atas. Fase 1–3 (halaman 
 
 Status hasil di halaman topologi: **eksak** (aritmetika bilangan bulat, rasional, ℤ₂), **numerik** (kuadratur atau ODE, toleransi disebut), **teorema** (dikutip dari teorema yang disebut).
 
+## 4.9 Mesin invarian topologis — 2026-12-04
+
+Ditambahkan
+- Mesin `src/topo/tp-inv.cjs` dan Tafel 4.9a: profil invarian dua ruang dengan asal setiap nilai, empat kesimpulan; "homeomorfik" hanya lewat klasifikasi permukaan kompak (dengan uji link verteks untuk kompleks sendiri).
+- Tafel 4.9b jaringan 23 konsep dengan tujuh jenis hubungan (definisi, generalisasi, struktural, representasi, teorema, korespondensi, aplikasi).
+
+Diubah
+- `src/js/02-net.js`: gaya garis untuk generalisasi dan teorema.
+- Peta utama `index.html`: simpul "Topologi aljabar, global" dengan hubungan teorema (Gauss–Bonnet), korespondensi (de Rham), dan penerapan.
+
+Validasi
+- `npm test`: 67 uji lulus. Uji asap keempat halaman lulus.
+
 ## 4.8 Kelas karakteristik — 2026-12-04
 
 Ditambahkan

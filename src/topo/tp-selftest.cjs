@@ -115,6 +115,12 @@ function run(TP) {
     for (const id of ['S2', 'T2', 'RP2', 'klein']) { tick(); const K = TP.cplx(id), w = TP.wuClass(K); if (!w || w.degenerate) return id + ' tanpa kelas fundamental ℤ₂';
       if (w.w1zero !== TP.orientable(K).orientable) return id + ' w₁'; if (w.w2 !== (((TP.CAT[id].chi % 2) + 2) % 2)) return id + ' w₂'; }
   });
+  check('4.9', 'Mesin invarian: kesimpulan untuk pasangan baku (T² vs K, anulus vs S¹, silinder vs anulus, T² vs S¹∨S¹∨S², ℝP² vs N₁)', tick => {
+    const want = [[{ cat: 'T2' }, { cat: 'klein' }, 'beda-homotopi'], [{ cat: 'anulus' }, { cat: 'S1' }, 'beda-homeo'], [{ cat: 'silinder' }, { cat: 'anulus' }, 'homeo'], [{ cat: 'T2' }, { cat: 'wedge' }, 'beda-homotopi'],
+      [{ cat: 'RP2' }, { cw: [0, 1, 0] }, 'homeo'], [{ cat: 'mobius' }, { cat: 'silinder' }, 'beda-homeo'], [{ cat: 'tusuk' }, { cat: 'S1' }, 'beda-homeo'], [{ cat: 'delapan' }, { cx: [[0, 2], [2, 1], [0, 3], [3, 1], [0, 4], [4, 1]], name: 'graf theta' }, 'tak-tentu'],
+      [{ cat: 'delapan' }, { cat: 'delapan' }, 'homeo'], [{ cat: 'klein' }, { cx: [[0, 1, 2], [0, 3, 4]] }, 'beda-homotopi'], [{ cat: 'T2' }, { cw: [1, 0, 0] }, 'homeo']];
+    for (const [a, b, v] of want) { tick(); const r = TP.compare(TP.profile(a), TP.profile(b)); if (r.verdict !== v) return (a.cat || a.cw) + '|' + (b.cat || b.cw) + ': ' + r.verdict; }
+  });
   return out;
 }
 const api = { run: run };
