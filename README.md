@@ -64,6 +64,7 @@ Topologi aljabar dan geometri global, dibangun dalam sepuluh subfase (satu commi
 - **4.1 Topologi dasar:** laboratorium ruang topologis hingga (aksioma diperiksa tuntas, interior, closure, batas, T₀/T₁/T₂, kontinuitas), tangga ekuivalensi isometri → homotopi, penjelajah 13 ruang dengan poligon fundamental (botol Klein ditandai sebagai imersi).
 - **4.2 Homotopi dan π₁:** lilitan dan homotopi eksplisit di ℝ²∖{0} dan torus, kalkulator π₁ dari triangulasi (pohon perentang + Tietze) dengan uji Hurewicz, kata di grup bebas F₂, retrak deformasi dengan rumus H.
 - **4.3 Ruang liput:** angkatan lintasan untuk ℝ → S¹, z ↦ zⁿ, ℝ²/L → T², dan contoh homeomorfisme lokal yang bukan liputan; p_*π₁, indeks, grup dek.
+- **4.4 Homologi dan χ:** mesin homologi simplisial (bentuk normal Smith atas ℤ, Betti ℚ dan ℤ₂, torsi, representatif siklus), uji permukaan lewat link verteks, klasifikasi permukaan, pembangun permukaan sel Σ_g,b dan N_k,b.
 
 ## Uji
 

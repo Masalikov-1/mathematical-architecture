@@ -48,6 +48,30 @@ function run(TP) {
     tick(); const r = TP.inLattice([[2, 0], [0, 1]], [3, 1]); if (r.member || r.index !== 2) return 'kisi 2Z×Z';
     tick(); if (!TP.inLattice([[1, -1], [1, 1]], [1, 1]).member || TP.inLattice([[1, -1], [1, 1]], [1, 0]).member) return 'kisi diagonal';
   });
+  check('4.4', '∂∘∂ = 0 dan validitas kompleks rantai untuk seluruh katalog dan permukaan sel', tick => {
+    for (const id of ids) { tick(); if (TP.ddZero(TP.chain(TP.cplx(id)))) return id; }
+    for (const [g, k, b] of [[2, 0, 0], [3, 0, 2], [0, 3, 0], [0, 2, 1]]) { tick(); if (TP.ddZero(TP.surfaceCW(g, k, b))) return 'CW ' + [g, k, b]; }
+  });
+  check('4.4', 'Homologi: tabel Betti (titik, S¹, S², T²) atas ℚ; torsi ℤ botol Klein dan ℝP²; ketergantungan koefisien', tick => {
+    const B = { titik: [1], S1: [1, 1], S2: [1, 0, 1], T2: [1, 2, 1] };
+    for (const id in B) { tick(); const h = TP.homology(TP.chain(TP.cplx(id))).map(x => x.betti); if (h.join() !== B[id].join()) return id + ': ' + h; }
+    tick(); const k = TP.homology(TP.chain(TP.cplx('klein'))); if (k[1].betti !== 1 || k[1].torsion.join() !== '2' || k[2].betti !== 0 || k.map(x => x.betti2).join() !== '1,2,1') return 'Klein';
+    tick(); const r = TP.homology(TP.chain(TP.cplx('RP2'))); if (r[1].torsion.join() !== '2' || r.map(x => x.betti2).join() !== '1,1,1') return 'ℝP²';
+  });
+  check('4.4', 'χ = Σ(−1)^k f_k = Σ(−1)^k b_k; permukaan sel χ = 2 − 2g − b dan 2 − k − b; orientabilitas', tick => {
+    for (const id of ids) { tick(); const C = TP.chain(TP.cplx(id)), h = TP.homology(C); const chiB = h.reduce((s, x, i) => s + (i % 2 ? -x.betti : x.betti), 0), chiB2 = h.reduce((s, x, i) => s + (i % 2 ? -x.betti2 : x.betti2), 0);
+      if (TP.euler(C) !== chiB || chiB !== chiB2 || chiB !== TP.CAT[id].chi) return id; }
+    for (let g = 0; g < 4; g++) for (let b = 0; b < 3; b++) { tick(); if (TP.euler(TP.surfaceCW(g, 0, b)) !== 2 - 2 * g - b) return 'Σ' + g + ',' + b; }
+    for (let k = 1; k < 4; k++) for (let b = 0; b < 3; b++) { tick(); if (TP.euler(TP.surfaceCW(0, k, b)) !== 2 - k - b) return 'N' + k + ',' + b; }
+    for (const [id, o] of [['T2', true], ['S2', true], ['klein', false], ['RP2', false], ['mobius', false], ['silinder', true]]) { tick(); if (TP.orientable(TP.cplx(id)).orientable !== o) return 'orientasi ' + id; }
+  });
+  check('4.4', 'Uji permukaan (link verteks) dan klasifikasi: katalog dikenali, kupu-kupu dan kompleks-1 ditolak', tick => {
+    const want = { S2: 'S²', T2: 'T²', klein: 'botol Klein', RP2: 'ℝP²', mobius: 'pita Möbius', silinder: 'anulus (silinder)', disk: 'cakram D²' };
+    for (const id in want) { tick(); const s = TP.surfaceInfo(TP.cplx(id)); if (!s.surface || s.name !== want[id]) return id + ': ' + (s.name || s.why); }
+    tick(); if (TP.surfaceInfo(TP.complex([[0, 1, 2], [0, 3, 4]])).surface) return 'kupu-kupu';
+    tick(); if (TP.surfaceInfo(TP.cplx('S1')).surface || TP.surfaceInfo(TP.cplx('wedge')).surface) return 'bukan dimensi 2 murni';
+    tick(); if (TP.surfaceInfo(TP.complex([[0, 1, 2], [0, 1, 3], [0, 1, 4]])).surface) return 'sisi di 3 segitiga';
+  });
   return out;
 }
 const api = { run: run };

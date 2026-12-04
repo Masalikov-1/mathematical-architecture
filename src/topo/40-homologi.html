@@ -1,0 +1,66 @@
+<section class="band chap" id="homologi" data-nav="4.4 Homologi">
+<div class="wrap prose">
+<h2>4.4 Homologi dan karakteristik Euler</h2>
+<p class="lead">Homologi mengganti pertanyaan "loop mana yang tidak dapat dikerutkan" dengan pertanyaan linear: siklus mana yang bukan batas. Jawabannya berupa grup abelian yang dapat dihitung dengan aljabar matriks bilangan bulat, di setiap dimensi.</p>
+<h3>Definisi</h3>
+<div class="cols2">
+<div>
+<p><b>Kompleks simplisial</b> \(K\): himpunan simpleks yang tertutup terhadap pengambilan sisi, dan dua simpleks berpotongan di sisi bersama (atau tidak sama sekali). Ruangnya \(|K|\) disebut <em>triangulasi</em>.</p>
+<p><b>Rantai</b> \(C_k(K;R)\): kombinasi linear formal simpleks-\(k\) berorientasi, koefisien di \(R=\mathbb Z,\mathbb Q,\mathbb Z_2\). <b>Batas</b> \[\partial[v_0,\dots,v_k]=\sum_{i=0}^{k}(-1)^i[v_0,\dots,\widehat{v_i},\dots,v_k].\] Setiap sisi-\((k-2)\) muncul dua kali dengan tanda berlawanan, jadi \(\partial\circ\partial=0\).</p>
+<p><b>Siklus</b> \(Z_k=\ker\partial_k\), <b>batas</b> \(B_k=\operatorname{im}\partial_{k+1}\subseteq Z_k\). <b>Homologi</b> \(H_k=Z_k/B_k\). Bilangan Betti \(b_k=\operatorname{rank}H_k\).</p>
+</div>
+<div>
+<p><b>Perhitungan.</b> Bentuk normal Smith \(\partial_k=U\,\mathrm{diag}(d_1,\dots,d_r,0,\dots)\,V\) dengan \(U,V\) unimodular dan \(d_1\mid d_2\mid\cdots\). Maka \(\operatorname{rank}\partial_k=r\), dan \(H_{k-1}(\mathbb Z)\cong\mathbb Z^{b_{k-1}}\oplus\bigoplus_{d_i>1}\mathbb Z/d_i\).</p>
+<p><b>Koefisien penting.</b> Atas \(\mathbb Q\) torsi hilang; atas \(\mathbb Z_2\) faktor genap menjadi nol. Untuk \(\mathbb{RP}^2\): \(H_1(\mathbb Z)=\mathbb Z/2\), \(H_1(\mathbb Q)=0\), \(H_1(\mathbb Z_2)=\mathbb Z_2\), \(H_2(\mathbb Z_2)=\mathbb Z_2\) padahal \(H_2(\mathbb Z)=0\). Teorema koefisien universal mengatur hubungan ini.</p>
+<p><b>Euler–Poincaré.</b> \(\chi=\sum_k(-1)^kf_k=\sum_k(-1)^kb_k\), atas medan apa pun. Sisi kiri bergantung triangulasi, sisi kanan tidak: itulah sebabnya \(\chi\) invarian.</p>
+</div>
+</div>
+<div class="box thm"><b>Teorema</b>
+<ul>
+<li><b>Invariansi.</b> Homologi simplisial isomorfik dengan homologi singular, yang didefinisikan tanpa triangulasi; maka \(H_k\) tidak bergantung pilihan triangulasi dan merupakan invarian homotopi (peta homotopik menginduksi homomorfisme yang sama).</li>
+<li><b>Mayer–Vietoris.</b> Untuk \(X=U\cup V\) (interior menutup \(X\)) ada barisan eksak panjang \(\cdots\to H_k(U\cap V)\to H_k(U)\oplus H_k(V)\to H_k(X)\to H_{k-1}(U\cap V)\to\cdots\).</li>
+<li><b>Klasifikasi permukaan kompak.</b> Setiap permukaan kompak terhubung homeomorfik dengan tepat satu dari \(\Sigma_{g,b}\) (bola dengan \(g\) pegangan) atau \(N_{k,b}\) (bola dengan \(k\) crosscap), dengan \(b\) cakram buka dibuang. Tripel (orientabilitas, \(\chi\), \(b\)) menentukannya: \(\chi(\Sigma_{g,b})=2-2g-b\), \(\chi(N_{k,b})=2-k-b\).</li>
+</ul></div>
+<div class="box warn"><b>Invarian yang sama bukan bukti ekuivalensi</b><p>Di luar kelas yang punya teorema klasifikasi, invarian yang sama tidak menjamin apa pun. Ruang lensa \(L(5,1)\) dan \(L(5,2)\) punya homologi dan \(\pi_1\cong\mathbb Z/5\) yang sama, tetapi tidak ekuivalen homotopi (bentuk linking berbeda; Whitehead 1941); \(L(7,1)\) dan \(L(7,2)\) bahkan ekuivalen homotopi tetapi tidak homeomorfik (Reidemeister 1935). Bola homologi Poincaré punya homologi \(S^3\), tetapi \(\pi_1\) berorde 120. Bahkan untuk permukaan, \(\chi\) saja tidak cukup: \(\chi(T^2)=\chi(K)=0\).</p></div>
+<p><b>Kompleks sel (CW)</b> membangun ruang dari sel \(e^k\) yang ditempel sepanjang batasnya; rantainya jauh lebih kecil. Torus: satu sel-0, dua sel-1 \(a,b\), satu sel-2 dengan batas \(aba^{-1}b^{-1}\), sehingga \(\partial_2=0\), \(\partial_1=0\), dan \(H=\mathbb Z,\mathbb Z^2,\mathbb Z\). Botol Klein: batas \(abab^{-1}\) memberi \(\partial_2e=2a\), maka \(H_1=\mathbb Z\oplus\mathbb Z/2\), \(H_2=0\). Homologi seluler sama dengan homologi simplisial: Tafel 4.4b membandingkan keduanya.</p>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="tp-homology">
+<h3>Tafel 4.4a · Mesin homologi simplisial</h3>
+<p class="cap">Ketik simpleks maksimal (satu per baris atau dipisah titik koma, verteks berupa bilangan) atau pilih contoh. Mesin membangun semua sisi, matriks batas, bentuk normal Smith, dan representatif siklus. Pilih generator untuk melihat siklusnya (biru, panah = orientasi koefisien).</p>
+<div class="ctl"><span class="lbl">Contoh</span><div class="seg" id="hm-pre" role="group" aria-label="Contoh kompleks"></div></div>
+<div class="expr"><label>simpleks maksimal <input id="hm-in" spellcheck="false" autocomplete="off" aria-label="Simpleks maksimal"></label></div>
+<div class="ctl"><span class="lbl">Siklus</span><div class="seg" id="hm-gen" role="group" aria-label="Generator yang ditampilkan"></div></div>
+<div class="dv2">
+<div class="cv c3"><canvas id="hm-cv" aria-label="Kompleks dan siklus representatif"></canvas><span class="cvlab" id="hm-lab"></span></div>
+<div class="ro" id="hm-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>\(\partial_k\) seperti di atas; \(b_k=f_k-\operatorname{rank}\partial_k-\operatorname{rank}\partial_{k+1}\); torsi = faktor invarian lebih dari 1 dari \(\partial_{k+1}\); \(\chi=\sum(-1)^kf_k=\sum(-1)^kb_k\).</dd>
+<dt>Parameter</dt><dd>Daftar simpleks maksimal (maksimal 60 verteks dan 400 simpleks agar tetap interaktif).</dd>
+<dt>Hasil</dt><dd>Vektor-\(f\), \(\max|\partial\partial|\), tabel \(Z_k\), \(B_k\), \(b_k(\mathbb Q)\), \(b_k(\mathbb Z_2)\), \(H_k(\mathbb Z)\), \(\chi\) dua cara, uji permukaan dan klasifikasinya.</dd>
+<dt>Invarian</dt><dd>Semua angka <span class="st st-inv">eksak</span> (aritmetika bilangan bulat, dengan penjaga luapan \(2^{52}\)). Nama permukaan berstatus <span class="st st-el">teorema</span>: ia sah hanya karena kompleks lolos uji permukaan (link setiap verteks lintasan atau siklus) dan teorema klasifikasi berlaku.</dd>
+<dt>Hubungan</dt><dd>\(H_1\) dibandingkan dengan \(\pi_1^{\mathrm{ab}}\) di 4.2; kohomologi dari matriks yang sama di 4.5; \(\chi\) muncul lagi di Gauss–Bonnet (4.6), Poincaré–Hopf, dan Morse (4.7).</dd>
+</dl>
+</figure>
+</div>
+<div class="wrap">
+<figure class="tafel wide dv" id="tp-surface">
+<h3>Tafel 4.4b · Pembangun permukaan dari sel</h3>
+<p class="cap">Pilih orientabilitas, genus \(g\) atau banyak crosscap \(k\), dan banyak batas \(b\). Poligon fundamental menampilkan kata sisi; lingkaran merah putus-putus adalah cakram yang dibuang. Homologi dihitung dari kompleks rantai seluler (bukan dikutip), lalu dibandingkan dengan triangulasi katalog bila ada.</p>
+<div class="ctl"><span class="lbl">Jenis</span><div class="seg" id="sf-o" role="group" aria-label="Orientabilitas"></div></div>
+<div class="params" id="sf-par"></div>
+<div class="dv2">
+<div><svg class="poly-svg" id="sf-svg" viewBox="0 0 320 320" role="img" aria-label="Poligon fundamental permukaan"></svg></div>
+<div class="ro" id="sf-ro" aria-live="polite"></div>
+</div>
+<dl class="spec">
+<dt>Persamaan</dt><dd>Sel: \(1+b\) sel-0, \(n_A+2b\) sel-1 (\(n_A=2g\) atau \(k\)), satu sel-2. \(\partial_2e=\sum_i c_i\) (lingkaran batas), ditambah \(2\sum_i a_i\) bila tak terorientasi; \(\partial_1\) hanya pada busur penghubung batas.</dd>
+<dt>Parameter</dt><dd>Terorientasi: \(g\in\{0,\dots,4\}\); tak terorientasi: \(k\in\{1,\dots,4\}\); \(b\in\{0,\dots,3\}\).</dd>
+<dt>Hasil</dt><dd>Kata batas, kompleks rantai, \(H_k(\mathbb Z)\), \(b_k(\mathbb Z_2)\), \(\chi\) dan rumusnya, \(\pi_1\) menurut teorema.</dd>
+<dt>Invarian</dt><dd>Homologi dan \(\chi\) <span class="st st-inv">eksak</span> dari rantai seluler; kecocokan dengan triangulasi adalah contoh teorema invariansi (simplisial = seluler = singular).</dd>
+<dt>Hubungan</dt><dd>Kata batas adalah relasi \(\pi_1\) (4.2); \(b_2(\mathbb Z)\) membedakan terorientasi (\(b=0\)); cup product di 4.5 menggambarkan bentuk interseksi pada \(H^1\).</dd>
+</dl>
+</figure>
+</div>
+</section>

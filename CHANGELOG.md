@@ -4,6 +4,16 @@ Perubahan penting proyek ini, per subfase, terbaru di atas. Fase 1–3 (halaman 
 
 Status hasil di halaman topologi: **eksak** (aritmetika bilangan bulat, rasional, ℤ₂), **numerik** (kuadratur atau ODE, toleransi disebut), **teorema** (dikutip dari teorema yang disebut).
 
+## 4.4 Homologi dan karakteristik Euler — 2026-12-04
+
+Ditambahkan
+- Tafel 4.4a mesin homologi simplisial: kompleks diketik atau dari katalog, tabel Z_k, B_k, Betti ℚ dan ℤ₂, H_k(ℤ), χ dua cara, representatif siklus digambar, uji permukaan (link verteks) dan klasifikasi.
+- Tafel 4.4b pembangun permukaan sel Σ_g,b dan N_k,b: kata batas, kompleks rantai seluler, homologi, χ, π₁ menurut teorema, perbandingan dengan triangulasi katalog, teorema Dyck.
+- Peringatan: invarian yang sama bukan bukti ekuivalensi (ruang lensa, bola homologi Poincaré, χ(T²) = χ(K)).
+
+Validasi
+- `npm test`: 58 uji lulus. Uji asap keempat halaman lulus.
+
 ## 4.3 Ruang liput — 2026-12-04
 
 Ditambahkan
